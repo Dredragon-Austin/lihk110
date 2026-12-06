@@ -1,0 +1,525 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ôn tập Vật lý 10</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lexend:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: ô li notebook header, sticky 3-tab nav, single reading column (max 860px). Practice cards use one column. */
+:root{
+  --bg:#f3f6fa; --surface:#ffffff; --fg:#13202f; --muted:#56667a; --line:#d5dde8;
+  --accent:#1b57c9; --accent-fg:#ffffff; --accent-soft:#e3ecfb;
+  --ok:#0f7a5a; --ok-soft:#dcf2ea; --bad:#b3302a; --bad-soft:#fae3e1;
+  --grid:rgba(27,87,201,.10); --code:#eef2f8;
+  --f-head:'Lexend','Be Vietnam Pro',system-ui,sans-serif;
+  --f-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1520; --surface:#162130; --fg:#e5ecf4; --muted:#9bacbf; --line:#2a3a4d;
+    --accent:#7aa8ff; --accent-fg:#0b1422; --accent-soft:#1b2c49;
+    --ok:#4ccaa0; --ok-soft:#10332a; --bad:#ff8f86; --bad-soft:#3a201e;
+    --grid:rgba(122,168,255,.10); --code:#1d2b3c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1520; --surface:#162130; --fg:#e5ecf4; --muted:#9bacbf; --line:#2a3a4d;
+  --accent:#7aa8ff; --accent-fg:#0b1422; --accent-soft:#1b2c49;
+  --ok:#4ccaa0; --ok-soft:#10332a; --bad:#ff8f86; --bad-soft:#3a201e;
+  --grid:rgba(122,168,255,.10); --code:#1d2b3c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{padding-block:28px 22px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--f-head);font-size:clamp(26px,5vw,36px);line-height:1.2;margin:6px 0 8px;font-weight:700;text-wrap:balance}
+header.top p{margin:0;color:var(--muted);max-width:60ch}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{padding:13px 14px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+main{padding-block:26px 64px}
+h2{font-family:var(--f-head);font-size:22px;line-height:1.3;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--f-head);font-size:16px;margin:22px 0 8px}
+.lead{color:var(--muted);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:14px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.chip small{opacity:.75;margin-left:4px}
+.chapter{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 20px;scroll-margin-top:70px}
+.chapter .tag{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+ul.fm{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.fm li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+ul.fm li:first-child{border-top:0}
+.fl{color:var(--muted);font-size:14px}
+code.f{font-family:var(--f-mono);font-size:15px;background:var(--code);padding:3px 8px;border-radius:6px;display:inline-block;max-width:100%;overflow-wrap:anywhere}
+ul.pts{margin:0;padding-left:20px;display:grid;gap:6px}
+.trap{background:var(--bad-soft);border-radius:10px;padding:12px 16px;margin-top:14px}
+.trap b{color:var(--bad)}
+.trap ul{margin:6px 0 0;padding-left:20px}
+.go{margin-top:14px;font-size:14px;color:var(--muted)}
+.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:9px 16px;border-radius:8px;cursor:pointer;min-height:40px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.calc{background:var(--accent-soft);border-radius:12px;padding:18px 20px;margin:0 0 20px}
+.calc .row{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.calc label{display:grid;gap:3px;font-size:13px;color:var(--muted);min-width:0}
+.calc input{font:inherit;font-family:var(--f-mono);width:110px;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.calc output{font-family:var(--f-mono);font-size:15px;display:block;overflow-wrap:anywhere}
+.stats{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:0 0 16px;font-size:14px;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;flex:1 1 140px;min-width:120px}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.q .qn{font-family:var(--f-head);font-weight:600;font-size:14px;color:var(--accent)}
+.q p.qt{margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;text-align:left;font:inherit;font-size:15px;line-height:1.5;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;min-height:44px;align-items:baseline}
+.opt b{font-family:var(--f-head);color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.exp{margin-top:12px;padding:10px 14px;border-left:3px solid var(--ok);background:var(--ok-soft);border-radius:0 8px 8px 0;font-size:15px}
+.exp.wrong{border-left-color:var(--bad);background:var(--bad-soft)}
+.fig{margin:0 0 12px;max-width:340px}
+.fig svg{width:100%;height:auto;display:block}
+.fig svg text{fill:var(--fg);font-family:var(--f-body);font-size:11px}
+.fig svg .ax{stroke:var(--fg);stroke-width:1.4;fill:none}
+.fig svg .ln{stroke:var(--accent);stroke-width:2;fill:none}
+.fig svg .gd{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.fig svg .wl{stroke:var(--muted);stroke-width:3}
+.fig svg .ar{stroke:var(--accent);stroke-width:2;fill:none}
+.fig svg .dot{fill:var(--fg)}
+.result{background:var(--accent-soft);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.result strong{font-family:var(--f-head);font-size:20px}
+.tl{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.tl .meta{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:center}
+.tl .qn{font-family:var(--f-head);font-weight:600;font-size:14px;color:var(--accent)}
+.tl .tg{font-size:12px;color:var(--muted)}
+.tl .st{margin:6px 0 10px}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent);padding:6px 0;min-height:36px}
+details .body{padding:6px 0 4px}
+details .body p{margin:6px 0}
+.final{font-weight:600;background:var(--ok-soft);border-radius:8px;padding:8px 12px;margin-top:8px}
+.done{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:10px;min-height:32px}
+.done input{width:18px;height:18px}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:13px}
+@media (max-width:560px){ul.fm li{grid-template-columns:minmax(0,1fr)}.chapter{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Kiểm tra cuối kỳ 1 · Năm học 2026 – 2027</div>
+  <h1>Ôn tập Vật lý 10</h1>
+  <p>Tổng hợp kiến thức theo 5 chương của đề cương, kèm 96 câu trắc nghiệm có giải thích và 23 bài tự luận có lời giải.</p>
+</div></header>
+
+<nav class="tabs" aria-label="Các phần"><div class="wrap">
+  <a href="#kien-thuc" data-view="kien-thuc">Kiến thức</a>
+  <a href="#trac-nghiem" data-view="trac-nghiem">Trắc nghiệm</a>
+  <a href="#tu-luan" data-view="tu-luan">Tự luận</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="v-kien-thuc" hidden>
+    <h2>Tổng hợp kiến thức</h2>
+    <p class="lead">Chọn chương để nhảy tới. Công thức dùng g ≈ 10 m/s² trừ khi đề cho khác.</p>
+    <div class="chips" id="thChips"></div>
+    <div class="calc">
+      <b>Tính nhanh hợp lực hai lực đồng quy</b>
+      <div class="row">
+        <label>F₁ (N)<input id="cF1" type="number" value="40" step="any"></label>
+        <label>F₂ (N)<input id="cF2" type="number" value="30" step="any"></label>
+        <label>Góc α (độ)<input id="cA" type="number" value="60" step="any"></label>
+      </div>
+      <output id="cOut"></output>
+    </div>
+    <div id="theory"></div>
+  </section>
+
+  <section id="v-trac-nghiem" hidden>
+    <h2>Luyện tập trắc nghiệm</h2>
+    <p class="lead">Chọn đáp án để xem đúng sai và lời giải ngay. Kết quả được lưu trên trình duyệt này.</p>
+    <div class="chips" id="mcChips"></div>
+    <div class="stats" id="mcStats"></div>
+    <div id="mcList"></div>
+  </section>
+
+  <section id="v-tu-luan" hidden>
+    <h2>Bài tập tự luận</h2>
+    <p class="lead">Tự giải trước, mở gợi ý nếu bí, cuối cùng đối chiếu lời giải. Tích vào ô “Đã làm” để theo dõi.</p>
+    <div class="chips" id="tlChips"></div>
+    <div class="stats" id="tlStats"></div>
+    <div id="tlList"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Nội dung theo Đề cương ôn tập kiểm tra cuối kỳ 1 Vật lý 10, năm học 2026 – 2027. Lời giải dùng g = 10 m/s² (hoặc 9,8 m/s² khi đề ghi rõ).</div></footer>
+
+<script>
+(function(){
+var KEY="vl10-on-tap-v1";
+var save={mc:{},tl:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.mc&&p.tl)save=p;}}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+function $(s){return document.querySelector(s);}
+var L=["A","B","C","D"];
+
+var CH=[
+ {id:1,name:"Chuyển động thẳng biến đổi đều và ném ngang",short:"Động học"},
+ {id:2,name:"Tổng hợp và phân tích lực",short:"Tổng hợp lực"},
+ {id:3,name:"Ba định luật Newton",short:"Định luật Newton"},
+ {id:4,name:"Trọng lực, lực căng dây, lực ma sát",short:"Trọng lực, ma sát"},
+ {id:5,name:"Lực đẩy Archimedes",short:"Archimedes"}
+];
+
+/* ===== LÝ THUYẾT ===== */
+var TH=[
+{c:1,intro:"Gia tốc không đổi. Chọn chiều dương theo chiều chuyển động ban đầu thì nhanh dần đều có a > 0, chậm dần đều có a < 0.",
+ f:[["Gia tốc","a = (v − v₀) / t"],["Vận tốc","v = v₀ + a·t"],["Độ dịch chuyển","d = v₀·t + ½·a·t²"],["Không có thời gian","v² − v₀² = 2·a·d"],["Quãng đường giây thứ n","Δs = v₀ + a·(n − ½)"],["Dừng hẳn","t = v₀ / |a| ; d = v₀² / (2|a|)"],["Ném ngang: thời gian rơi","h = ½·g·t² ⇒ t = √(2h/g)"],["Ném ngang: tầm xa","L = v₀·t"],["Ném ngang: tốc độ chạm đất","v = √(v₀² + (g·t)²)"]],
+ n:["Nhanh dần đều: gia tốc cùng chiều vận tốc. Chậm dần đều: gia tốc ngược chiều vận tốc.","Vận tốc là hàm bậc nhất của t, độ dịch chuyển là hàm bậc hai của t.","Đọc phương trình d = x·t + y·t²: v₀ = x, a = 2y.","Đồ thị v–t: độ dốc là gia tốc, diện tích dưới đồ thị là độ dịch chuyển.","Ném ngang là hai chuyển động: đều theo phương ngang, rơi tự do theo phương thẳng đứng."],
+ t:["Đổi km/h sang m/s bằng cách chia cho 3,6 trước khi thay số (54 km/h = 15 m/s).","Gia tốc trong d = 6t + 2t² là 4 m/s², không phải 2 m/s².","Đoạn cuối trước khi dừng: đảo chiều thời gian, coi như nhanh dần đều từ 0, dùng s = ½·|a|·t²."],
+ go:"Luyện: trắc nghiệm Câu 1–13 · tự luận Bài 1, 2, 9, 10, 20."},
+{c:2,intro:"Tổng hợp lực là thay nhiều lực bằng một lực có tác dụng giống hệt, theo quy tắc hình bình hành. Phân tích lực là việc ngược lại.",
+ f:[["Hai lực đồng quy","F² = F₁² + F₂² + 2F₁F₂·cosα"],["Giới hạn độ lớn","|F₁ − F₂| ≤ F ≤ F₁ + F₂"],["Cùng chiều (α = 0°)","F = F₁ + F₂"],["Ngược chiều (α = 180°)","F = |F₁ − F₂|"],["Vuông góc (α = 90°)","F = √(F₁² + F₂²)"],["Hai lực bằng nhau","F = 2F₁·cos(α/2)"],["Mặt phẳng nghiêng","Pₜ = P·sinα ; Pₙ = P·cosα"],["Đèn treo ở trung điểm dây","2T·sinα = P ⇒ T = P / (2·sinα)"]],
+ n:["Hợp lực lớn nhất khi hai lực cùng chiều, nhỏ nhất khi ngược chiều.","Nhiều lực: chiếu lên hai trục Ox, Oy rồi tính F = √(Fₓ² + F_y²).","Trên mặt phẳng nghiêng, Pₜ kéo vật xuống dốc, Pₙ ép vật vào mặt dốc.","Vật rắn treo bằng dây ở trạng thái cân bằng: dây treo trùng đường thẳng đứng qua trọng tâm."],
+ t:["Dấu của cosα: α = 120° thì cosα = −0,5, hợp lực nhỏ hơn trường hợp 60°.","Pₜ không phải lúc nào cũng là lực phát động, vì còn có ma sát và các lực khác."],
+ go:"Luyện: trắc nghiệm Câu 14–29 · tự luận Bài 3, 4."},
+{c:3,intro:"Ba định luật Newton liên kết lực, khối lượng và gia tốc.",
+ f:[["Định luật I","ΣF = 0 ⇒ đứng yên hoặc thẳng đều"],["Định luật II","a = F / m  hay  F = m·a"],["Định luật III","F⃗_AB = − F⃗_BA"],["Va chạm hai vật","m_A·|Δv_A| = m_B·|Δv_B|"],["Tỉ lệ","a ∝ F ; a ∝ 1/m"]],
+ n:["Quán tính là xu hướng giữ nguyên vận tốc. Khối lượng là số đo mức quán tính: m càng lớn, càng khó đổi vận tốc.","Gia tốc luôn cùng hướng với hợp lực. Hợp lực không đổi, khác 0 lên vật đứng yên thì vật chuyển động nhanh dần đều.","Khối lượng là đại lượng vô hướng, dương, không đổi và có tính cộng.","Lực và phản lực: cùng phương, ngược chiều, cùng độ lớn, cùng bản chất, đặt lên hai vật khác nhau, xuất hiện đồng thời, nên không cân bằng nhau.","Chuyển động chậm dần đều: hợp lực ngược chiều chuyển động, độ lớn không đổi.","Hợp lực tăng k lần thì gia tốc tăng k lần ngay lập tức (vận tốc thì không đổi ngay)."],
+ t:["Xe phanh gấp: người chúi về trước. Xe rẽ phải: người nghiêng sang trái.","Lực không phải nguyên nhân duy trì chuyển động. Lực là nguyên nhân làm biến đổi vận tốc.","Bài hợp lực: tính a = F/m trước, rồi dùng công thức động học để tìm s hoặc v."],
+ go:"Luyện: trắc nghiệm Câu 30–66 · tự luận Bài 5, 6, 16–23."},
+{c:4,intro:"Ba loại lực thường gặp trong bài toán chuyển động: trọng lực, lực căng dây, lực ma sát.",
+ f:[["Trọng lực","P = m·g (thẳng đứng, hướng xuống)"],["Lực ma sát trượt","F_ms = μ·N"],["Mặt ngang, không có lực chéo","N = m·g"],["Kéo vật trên mặt ngang","a = (F − μ·m·g) / m"],["Trượt xuống mặt nghiêng","a = g·(sinα − μ·cosα)"],["Kéo xiên góc α lên trên","N = P − F·sinα ; F·cosα = μ·N (đều)"],["Trượt tắt dần trên mặt ngang","a = μ·g ; s = v₀² / (2μg)"]],
+ n:["Trọng lượng là độ lớn của trọng lực. Điểm đặt ở trọng tâm của vật.","Lực căng dây có phương dọc theo dây, chiều chống lại xu hướng bị kéo dãn. Dây nhẹ thì lực căng hai đầu bằng nhau.","Ma sát trượt chỉ xuất hiện khi có trượt, tiếp tuyến với mặt tiếp xúc và ngược chiều chuyển động tương đối.","Độ lớn ma sát trượt phụ thuộc áp lực N, vật liệu và tình trạng bề mặt. Không phụ thuộc diện tích tiếp xúc.","Hệ số ma sát μ chỉ phụ thuộc vật liệu và tình trạng bề mặt, không đổi khi lực ép thay đổi.","Ma sát nghỉ giữ viên gạch đứng yên trên mặt phẳng nghiêng. Ma sát giúp ô tô thoát khỏi chỗ lầy là ma sát có ích."],
+ t:["Khi kéo xiên lên, N nhỏ hơn mg nên ma sát nhỏ hơn μ·mg.","Lực ma sát trượt không nhất thiết lớn hơn trọng lượng của vật."],
+ go:"Luyện: trắc nghiệm Câu 67–84 · tự luận Bài 7, 8, 11, 12."},
+{c:5,intro:"Vật nhúng trong chất lỏng chịu lực đẩy hướng lên bằng trọng lượng phần chất lỏng bị vật chiếm chỗ.",
+ f:[["Lực đẩy Archimedes","F_A = ρ·g·V = d·V"],["Số chỉ lực kế khi nhúng","F = P − F_A ⇒ F_A = P − F"],["Vật nổi cân bằng","F_A = P  ⇒  ρ·g·S·h_chìm = m·g"],["Trọng lượng riêng nước","d = 10 000 N/m³"],["Đổi đơn vị thể tích","1 dm³ = 10⁻³ m³ ; 1 cm³ = 10⁻⁶ m³"]],
+ n:["F_A có phương thẳng đứng, chiều từ dưới lên, điểm đặt tại trọng tâm phần chất lỏng bị chiếm chỗ.","F_A chỉ phụ thuộc khối lượng riêng chất lỏng và thể tích phần vật chìm (V).","Hai vật cùng thể tích nhúng chìm trong cùng chất lỏng thì chịu F_A bằng nhau, dù khác chất và khác độ sâu.","Nhúng vật vào nước, số chỉ lực kế giảm vì có lực đẩy Archimedes."],
+ t:["V trong công thức là thể tích phần chìm, không phải thể tích cả vật khi vật chỉ chìm một phần.","Đổi 1 g/cm³ = 1000 kg/m³ trước khi tính. Nước ở bài 14 có ρ = 997 kg/m³."],
+ go:"Luyện: trắc nghiệm Câu 85–96 · tự luận Bài 13, 14, 15."}
+];
+
+/* ===== HÌNH ===== */
+var FIG={
+ q7:'<svg viewBox="0 0 320 200" role="img" aria-label="Đồ thị vận tốc theo thời gian"><path class="ax" d="M40 175V15M40 175H305"/><path class="gd" d="M40 40H100M100 40V175M220 40V175M280 175V170"/><path class="ln" d="M40 105L100 40L220 40L280 175"/><circle class="dot" cx="40" cy="105" r="3"/><text x="8" y="22">v (m/s)</text><text x="285" y="192">t (s)</text><text x="14" y="44">40</text><text x="14" y="109">20</text><text x="94" y="190">20</text><text x="214" y="190">60</text><text x="272" y="190">80</text></svg>',
+ q28:'<svg viewBox="0 0 240 200" role="img" aria-label="Bốn lực đồng quy"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--accent)"/></marker></defs><path class="ar" marker-end="url(#ah)" d="M120 100H200"/><path class="ar" marker-end="url(#ah)" d="M120 100H84"/><path class="ar" marker-end="url(#ah)" d="M120 100V86"/><path class="ar" marker-end="url(#ah)" d="M120 100V150"/><circle class="dot" cx="120" cy="100" r="3"/><text x="204" y="96">F₁</text><text x="62" y="96">F₃</text><text x="126" y="84">F₂</text><text x="126" y="156">F₄</text></svg>',
+ tl3:'<svg viewBox="0 0 320 170" role="img" aria-label="Đèn treo ở giữa dây AB"><path class="wl" d="M20 20V70M300 20V70"/><path class="gd" d="M20 40H300"/><path class="ln" d="M20 40L160 100L300 40"/><circle class="dot" cx="160" cy="112" r="11"/><text x="8" y="14">A</text><text x="296" y="14">B</text><text x="52" y="38">α</text></svg>',
+ tl4:'<svg viewBox="0 0 280 190" role="img" aria-label="Đèn treo vào giá đỡ gồm hai thanh AB và AC"><path class="wl" d="M40 20V140"/><path class="ln" d="M40 30L170 140M40 140H170"/><circle class="dot" cx="170" cy="156" r="10"/><text x="26" y="16">C</text><text x="26" y="158">B</text><text x="176" y="136">A</text><text x="52" y="52">α</text></svg>'
+};
+
+/* ===== TRẮC NGHIỆM (ch, câu, đề, đáp án, đáp án đúng, giải thích, hình) ===== */
+var Q=[
+[1,1,"Chọn phát biểu SAI. Khi vật chuyển động thẳng nhanh dần đều thì",["vectơ gia tốc cùng phương, ngược chiều với vectơ vận tốc.","vectơ gia tốc cùng phương, cùng chiều với các vectơ vận tốc.","vận tốc tức thời biến đổi theo hàm số bậc nhất theo thời gian.","độ dịch chuyển là một hàm số bậc hai theo thời gian."],0,"Nhanh dần đều thì a cùng chiều v. Ngược chiều là chậm dần đều, nên phát biểu A sai."],
+[1,2,"Một ôtô chuyển động nhanh dần đều với vận tốc ban đầu bằng 0. Sau 1 phút ôtô đạt vận tốc 54 km/h. Gia tốc của ôtô là",["1 m/s²","0,9 m/s²","0,5 m/s²","0,25 m/s²"],3,"54 km/h = 15 m/s, t = 60 s. a = (15 − 0)/60 = 0,25 m/s²."],
+[1,3,"Một xe lửa bắt đầu dời khỏi ga và chuyển động thẳng nhanh dần đều với gia tốc 0,1 m/s². Khoảng thời gian để xe đạt được vận tốc 36 km/h là",["t = 360 s","t = 200 s","t = 300 s","t = 100 s"],3,"36 km/h = 10 m/s. t = v/a = 10/0,1 = 100 s."],
+[1,4,"Ô tô đang chạy với tốc độ 10 m/s thì tăng ga, chuyển động nhanh dần đều. Sau 20 s, ô tô đạt 14 m/s. Gia tốc a và vận tốc v của ô tô sau 40 s kể từ lúc bắt đầu tăng ga là",["a = 0,7 m/s²; v = 38 m/s","a = 0,2 m/s²; v = 18 m/s","a = 0,2 m/s²; v = 8 m/s","a = 1,4 m/s²; v = 66 m/s"],1,"a = (14 − 10)/20 = 0,2 m/s². Sau 40 s: v = 10 + 0,2·40 = 18 m/s."],
+[1,5,"Một vật chuyển động thẳng trên trục Ox có phương trình độ dịch chuyển là d = 6t + 2t² (m). Kết luận nào sau đây SAI?",["Vật chuyển động nhanh dần đều.","Gia tốc của vật là 2 m/s².","Vật chuyển động theo chiều dương của Ox.","Vận tốc ban đầu của vật là 6 m/s."],1,"So với d = v₀t + ½at²: v₀ = 6 m/s và ½a = 2 nên a = 4 m/s². Vậy “a = 2 m/s²” sai."],
+[1,6,"Một vật chuyển động thẳng có phương trình vận tốc v = 2t + 6 (m/s). Quãng đường vật đi được trong 10 s đầu là",["10 m","80 m","160 m","120 m"],2,"v₀ = 6 m/s, a = 2 m/s². s = 6·10 + ½·2·10² = 60 + 100 = 160 m."],
+[1,7,"Đồ thị vận tốc – thời gian của một vật như hình (v từ 20 m/s lên 40 m/s trong 20 s đầu, giữ 40 m/s đến 60 s, giảm về 0 lúc 80 s). Gọi a₁, a₂, a₃ là gia tốc trong các giai đoạn 0–20 s, 20–60 s, 60–80 s. Giá trị của a₁, a₂, a₃ lần lượt là",["−1 m/s²; 0; 2 m/s²","1 m/s²; 0; −2 m/s²","−1 m/s²; 2 m/s²; 0","1 m/s²; 0; 2 m/s²"],1,"a₁ = (40 − 20)/20 = 1 m/s². a₂ = 0 vì vận tốc không đổi. a₃ = (0 − 40)/20 = −2 m/s².","q7"],
+[1,8,"Một vật chuyển động nhanh dần đều với vận tốc đầu v₀ = 0. Trong giây thứ nhất vật đi được quãng đường S₁ = 10 m. Trong giây thứ hai vật đi được quãng đường S₂ bằng",["40 m","10 m","30 m","50 m"],2,"S₁ = ½a·1² = 10 nên a = 20 m/s². Giây thứ hai: S₂ = ½a(2² − 1²) = ½·20·3 = 30 m. Tỉ lệ các giây liên tiếp là 1 : 3 : 5."],
+[1,9,"Một xe chuyển động nhanh dần đều với vận tốc đầu 18 km/h. Trong giây thứ 5 xe đi được 14 m. Tính quãng đường đi được trong giây thứ 10.",["24 m","34 m","14 m","44 m"],0,"v₀ = 5 m/s. Giây thứ n: Δs = v₀ + a(n − ½). Giây 5: 5 + 4,5a = 14 nên a = 2 m/s². Giây 10: 5 + 2·9,5 = 24 m."],
+[1,10,"Một vật ở độ cao h được ném theo phương ngang với tốc độ v₀ và rơi chạm đất sau 5 s. Lấy g = 10 m/s². Vật được ném từ độ cao",["100 m","125 m","200 m","30 m"],1,"h = ½gt² = ½·10·25 = 125 m."],
+[1,11,"Một vật ở độ cao h được ném theo phương ngang với tốc độ v₀ = 50 m/s và rơi chạm đất sau 10 s. Lấy g = 10 m/s². Tầm xa của vật là",["400 m","400 m","500 m","300 m"],2,"L = v₀·t = 50·10 = 500 m. (Đề in hai phương án A và B giống nhau, đều là 400 m, đáp án đúng là C.)"],
+[1,12,"Một người đứng ở vách đá nhô ra biển và ném một hòn đá theo phương ngang xuống biển với tốc độ 18 m/s. Vách đá cao 50 m so với mặt nước biển. Lấy g = 9,8 m/s². Sau bao lâu thì hòn đá chạm vào mặt nước?",["3,2 s","4,5 s","9 s","√3 s"],0,"t = √(2h/g) = √(2·50/9,8) ≈ 3,19 s ≈ 3,2 s."],
+[1,13,"Với dữ kiện câu 12, tính tốc độ của hòn đá lúc chạm vào mặt nước.",["32 m/s","36 m/s","45 m/s","Một đáp án khác"],1,"v_y = g·t = 9,8·3,19 ≈ 31,3 m/s. v = √(18² + 31,3²) ≈ 36,1 m/s ≈ 36 m/s."],
+
+[2,14,"Khi nói về phép phân tích lực, phát biểu nào sau đây sai?",["Phân tích lực là thay thế một lực bằng hai hay nhiều lực có tác dụng giống hệt như lực đó.","Khi phân tích một lực thành hai lực thành phần phải tuân theo quy tắc hình bình hành.","Khi phân tích một lực thành hai lực thành phần thì hai lực thành phần làm thành hai cạnh của hình bình hành.","Phân tích lực là phép thay thế các lực tác dụng đồng thời vào vật bằng một lực như các lực đó"],3,"Phát biểu D là định nghĩa của tổng hợp lực, không phải phân tích lực."],
+[2,15,"Chọn phát biểu đúng. Tổng hợp lực:",["Là phân tích nhiều lực tác dụng đồng thời vào một vật bằng một lực có tác dụng giống như các lực ấy","Là thay thế các lực tác dụng đồng thời vào cùng một vật bằng một lực có tác dụng giống hệt các lực ấy","Là phân tích các lực tác dụng đồng thời vào hai vật bằng một lực có tác dụng tương tự các lực ấy","Là thay thế các lực tác dụng đồng thời vào cùng một vật bằng các lực có tác dụng bất kì."],1,"Tổng hợp lực là thay nhiều lực đồng thời tác dụng lên cùng một vật bằng một lực có tác dụng giống hệt."],
+[2,16,"Khi vật rắn được treo bằng dây và ở trạng thái cân bằng thì:",["Dây treo trùng với đường thẳng đứng đi qua trọng tâm của vật.","Các lực tác dụng lên vật luôn cùng chiều.","Lực căng của dây treo lớn hơn trọng lượng của vật.","Không có lực nào tác dụng lên vật."],0,"Cân bằng khi lực căng và trọng lực trực đối: dây treo nằm trên đường thẳng đứng đi qua trọng tâm, T = P."],
+[2,17,"Chọn câu sai. Hợp lực của hai lực thành phần F₁, F₂ có độ lớn là:",["F = F₁² + F₂² (không có căn)","|F₁ − F₂| ≤ F ≤ F₁ + F₂","F = F₁ + F₂","F = √(F₁² + F₂²)"],0,"Biểu thức ở A không có căn bậc hai nên sai ở mọi trường hợp. B đúng với mọi góc. C và D chỉ đúng trong trường hợp đặc biệt (cùng chiều, vuông góc)."],
+[2,18,"Phát biểu nào sau đây là đúng khi nói về mối quan hệ của hợp lực F⃗ của hai lực F⃗₁ và F⃗₂?",["F không bao giờ bằng F₁ hoặc F₂.","F không bao giờ nhỏ hơn F₁ hoặc F₂.","F luôn luôn lớn hơn F₁ và F₂.","Ta luôn có hệ thức |F₁ − F₂| ≤ F ≤ F₁ + F₂."],3,"Hợp lực luôn nằm trong khoảng |F₁ − F₂| đến F₁ + F₂, nên có thể bằng hoặc nhỏ hơn từng lực thành phần."],
+[2,19,"Hai người cột hai sợi dây vào đầu một chiếc xe và kéo. Lực kéo xe lớn nhất khi hai lực kéo F₁ và F₂",["vuông góc với nhau.","ngược chiều với nhau.","cùng chiều với nhau.","tạo với nhau một góc 45°."],2,"F lớn nhất bằng F₁ + F₂ khi α = 0°, tức hai lực cùng chiều."],
+[2,20,"Hai lực đồng quy F₁ và F₂ có độ lớn bằng 9 N và 12 N. Độ lớn của hợp lực F có thể bằng",["1 N","15 N","2 N","25 N"],1,"3 N ≤ F ≤ 21 N. Chỉ có 15 N nằm trong khoảng."],
+[2,21,"Độ lớn F của hợp lực F⃗ của hai lực đồng quy F⃗₁ và F⃗₂ hợp với nhau góc α là:",["F = √(F₁² + F₂² + 2F₁F₂·cosα)","F = √(F₁² + F₂² − 2F₁F₂·cosα)","F = √(F₁² + F₂² + F₁F₂·cosα)","F = √(F₁² + F₂² + 2F₁F₂)"],0,"Công thức hợp lực hai lực đồng quy có dấu cộng trước 2F₁F₂cosα, với α là góc giữa hai lực."],
+[2,22,"Cho hai lực đồng quy có độ lớn F₁ = 40 N, F₂ = 30 N. Tìm độ lớn của hợp lực khi chúng hợp nhau một góc 60°.",["7√3 N","10√37 N","3√7 N","37√10 N"],1,"F² = 40² + 30² + 2·40·30·cos60° = 1600 + 900 + 1200 = 3700. F = √3700 = 10√37 N ≈ 60,8 N."],
+[2,23,"Cho hai lực đồng quy có độ lớn F₁ = 40 N, F₂ = 30 N. Tìm độ lớn của hợp lực khi chúng hợp nhau một góc 120°.",["70 N","5√3 N","60 N","10√13 N"],3,"F² = 1600 + 900 + 2·40·30·cos120° = 2500 − 1200 = 1300. F = √1300 = 10√13 N ≈ 36,1 N."],
+[2,24,"Cho hai lực đồng quy có độ lớn F₁ = 40 N, F₂ = 30 N. Tìm độ lớn của hợp lực khi chúng ngược hướng.",["10 N","50 N","60 N","40 N"],0,"Ngược hướng: F = |40 − 30| = 10 N."],
+[2,25,"Trọng lực P⃗ tác dụng vào vật nằm trên mặt phẳng dốc nghiêng góc α. Phân tích P⃗ = P⃗ₜ + P⃗ₙ (P⃗ₜ dọc mặt dốc, P⃗ₙ vuông góc mặt dốc). Kết luận nào sau đây sai?",["Pₜ = P·sinα","P⃗ₜ có tác dụng kéo vật xuống dốc.","P⃗ₙ có tác dụng nén vật xuống mặt dốc.","P⃗ₜ luôn đóng vai trò là lực phát động."],3,"A, B, C đúng. P⃗ₜ chỉ là lực phát động khi nó thắng được ma sát, nên không phải “luôn luôn”."],
+[2,26,"Hai lực F⃗₁ và F⃗₂ có độ lớn F₁ = F₂ hợp với nhau một góc α. Hợp lực F của chúng có độ lớn",["F = F₁ + F₂","F = F₁ − F₂","F = 2F₁·cosα","F = 2F₁·cos(α/2)"],3,"Với F₁ = F₂: F² = 2F₁²(1 + cosα) = 4F₁²cos²(α/2), nên F = 2F₁·cos(α/2)."],
+[2,27,"Cho hai lực đồng quy có độ lớn bằng 8 N và 12 N. Giá trị của hợp lực không thể là giá trị nào trong các giá trị sau đây?",["19 N","4 N","21 N","7 N"],2,"4 N ≤ F ≤ 20 N. Giá trị 21 N vượt quá 20 N nên không thể."],
+[2,28,"Cho 4 lực như hình: F₁ = 7 N (sang phải), F₂ = 1 N (lên), F₃ = 3 N (sang trái), F₄ = 4 N (xuống). Hợp lực có độ lớn:",["5 N","7 N","15 N","5√2 N"],0,"Theo Ox: 7 − 3 = 4 N. Theo Oy: 1 − 4 = −3 N. F = √(4² + 3²) = 5 N.","q28"],
+[2,29,"Một vật có khối lượng 1 kg được giữ yên trên một mặt phẳng nghiêng bởi một sợi dây song song với đường dốc chính. Biết α = 60°. Cho g = 9,8 m/s². Lực ép của vật lên mặt phẳng nghiêng là",["9,8 N","4,9 N","19,6 N","8,5 N"],1,"Lực ép bằng thành phần Pₙ = P·cosα = 1·9,8·cos60° = 4,9 N."],
+
+[3,30,"Tác dụng hợp lực không đổi, khác không lên một vật đang đứng yên. Kết luận nào sau đây là ĐÚNG?",["Vật chuyển động thẳng biến đổi đều.","Vật chuyển động tròn đều.","Vật chuyển động thẳng đều.","Vật chuyển động nhanh dần đều rồi sau đó chuyển động thẳng đều."],0,"Hợp lực không đổi nên gia tốc không đổi: vật chuyển động thẳng biến đổi đều (nhanh dần đều khi bắt đầu từ trạng thái nghỉ)."],
+[3,31,"Chọn câu ĐÚNG:",["Lực là nguyên nhân gây ra chuyển động.","Lực là nguyên nhân làm biến đổi vận tốc.","Có lực tác dụng lên vật thì vật mới chuyển động.","Lực không thể cùng hướng với gia tốc."],1,"Lực là nguyên nhân làm biến đổi vận tốc, không phải nguyên nhân duy trì chuyển động. Gia tốc luôn cùng hướng với hợp lực."],
+[3,32,"Điều nào sau đây là SAI khi nói về tính chất của khối lượng?",["Khối lượng có tính chất cộng.","Khối lượng đo bằng đơn vị (kg).","Vật có khối lượng càng lớn thì mức độ quán tính càng nhỏ và ngược lại.","Khối lượng là đại lượng vô hướng, dương và không đổi đối với mỗi vật."],2,"Khối lượng càng lớn thì quán tính càng lớn."],
+[3,33,"Chọn câu trả lời ĐÚNG. Hai lực trực đối là hai lực",["Có cùng độ lớn, cùng chiều.","Có cùng giá, cùng độ lớn nhưng ngược chiều.","Có cùng độ lớn, ngược chiều.","Có cùng giá, cùng độ lớn và cùng chiều."],1,"Hai lực trực đối: cùng giá (cùng đường tác dụng), cùng độ lớn, ngược chiều."],
+[3,34,"Một hợp lực 2 N tác dụng vào một vật có khối lượng 1 kg lúc đầu đứng yên trong khoảng thời gian 2 s. Quãng đường mà vật đi được trong khoảng thời gian đó?",["4 m","0,5 m","2 m","1 m"],0,"a = F/m = 2 m/s². s = ½at² = ½·2·4 = 4 m."],
+[3,35,"Một vật có khối lượng 50 kg, bắt đầu chuyển động từ trạng thái nghỉ, sau khi đi được 50 cm thì có vận tốc 0,7 m/s. Lực đã tác dụng vào vật có giá trị",["F = 35 N","F = 24,5 N","F = 102 N","Một giá trị khác"],1,"v² = 2as nên a = 0,7²/(2·0,5) = 0,49 m/s². F = ma = 50·0,49 = 24,5 N."],
+[3,36,"Dưới tác dụng của một lực 20 N, một vật chuyển động với gia tốc 0,4 m/s². Hỏi vật đó chuyển động với gia tốc bằng bao nhiêu nếu lực tác dụng bằng 50 N?",["a = 0,5 m/s²","a = 1 m/s²","a = 2 m/s²","a = 4 m/s²"],1,"m = 20/0,4 = 50 kg. a = 50/50 = 1 m/s². Hoặc: lực tăng 2,5 lần nên a tăng 2,5 lần."],
+[3,37,"Lực F₁ tác dụng lên vật có khối lượng m₁ làm cho vật chuyển động với gia tốc a₁. Lực F₂ tác dụng lên vật có khối lượng m₂ làm cho vật chuyển động với gia tốc a₂. Biết F₂ = F₁/3 và m₁ = 0,4m₂ thì a₂/a₁ bằng",["15/2","6/5","2/15","5/6"],2,"a₂/a₁ = (F₂/m₂)/(F₁/m₁) = (F₂/F₁)·(m₁/m₂) = (1/3)·0,4 = 2/15."],
+[3,38,"Một lực không đổi tác dụng vào một vật có khối lượng 2 kg làm vận tốc của nó tăng dần từ 2 m/s đến 8 m/s trong 3 s. Hỏi lực tác dụng vào vật là bao nhiêu?",["2 N","3 N","4 N","5 N"],2,"a = (8 − 2)/3 = 2 m/s². F = ma = 2·2 = 4 N. (Đề in “2 4kg”, đáp án chỉ khớp khi m = 2 kg.)"],
+[3,39,"Chọn câu đúng. Khi một xe buýt đang chạy thì bất ngờ hãm phanh đột ngột, thì các hành khách",["ngả người về phía sau.","ngả người sang bên cạnh.","dừng lại ngay.","chúi người về phía trước."],3,"Do quán tính, người giữ nguyên vận tốc cũ nên chúi về phía trước."],
+[3,40,"Một vật đang chuyển động với vận tốc 3 m/s. Nếu bỗng nhiên các lực tác dụng lên nó mất đi thì",["Vật tiếp tục chuyển động theo hướng cũ với vận tốc 3 m/s.","Vật dừng lại ngay.","Vật đổi hướng chuyển động.","Vật chuyển động chậm dần rồi mới dừng lại."],0,"Theo định luật I, không còn lực thì vật chuyển động thẳng đều với vận tốc 3 m/s."],
+[3,41,"Chọn câu đúng?",["Nếu không chịu lực nào tác dụng thì mọi vật phải đứng yên.","Vật chuyển động được là nhờ có lực tác dụng lên nó.","Khi thấy vận tốc của vật thay đổi thì chắc chắn là có lực tác dụng lên vật.","Khi không còn lực nào tác dụng lên vật nữa, thì vật đang chuyển động thì lập tức dừng lại."],2,"Vận tốc thay đổi nghĩa là có gia tốc, nên chắc chắn có hợp lực khác 0."],
+[3,42,"Hành khách ngồi trên xe ôtô đang chuyển động, xe bất ngờ rẽ sang phải. Theo quán tính hành khách sẽ:",["Nghiêng sang phải.","Nghiêng sang trái.","Ngã về phía sau.","Chúi về phía trước."],1,"Xe đổi hướng sang phải, người có xu hướng giữ hướng cũ nên nghiêng sang trái."],
+[3,43,"Trường hợp nào sau đây có liên quan đến quán tính?",["Vật rơi tự do.","Vật rơi trong không khí.","Một người kéo một cái thùng gỗ trượt trên mặt sàn nằm ngang.","Xe ôtô đang chạy khi tắt máy xe vẫn chuyển động tiếp một đoạn nữa rồi mới dừng lại."],3,"Xe tiếp tục chạy sau khi tắt máy là do quán tính."],
+[3,44,"Tìm phát biểu đúng sau đây:",["Không có lực tác dụng, vật không chuyển động.","Ngừng tác dụng lực, vật sẽ dừng lại.","Gia tốc của vật luôn cùng hướng với hợp lực tác dụng lên vật","Khi tác dụng lực lên vật, vận tốc của vật tăng."],2,"Từ a⃗ = F⃗/m với m > 0, gia tốc luôn cùng hướng với hợp lực."],
+[3,45,"Hiện tượng nào sau đây không thể hiện tính quán tính?",["Khi bút máy bị tắt mực, ta vẩy mạnh để mực văng ra.","Viên bi có khối lượng lớn lăn xuống máng nghiêng nhanh hơn viên bi có khối lượng nhỏ.","Ôtô đang chuyển động thì tắt máy nó vẫn chạy thêm một đoạn nữa rồi mới dừng lại.","Một người đứng trên xe buýt, xe hãm phanh đột ngột, người có xu hướng bị ngã về phía trước."],1,"Viên bi lớn lăn nhanh hơn là do tác dụng của lực (trọng lực, ma sát), không phải biểu hiện của quán tính."],
+[3,46,"Đại lượng đặc trưng cho mức quán tính của một vật là",["trọng lượng.","khối lượng.","vận tốc.","lực."],1,"Khối lượng là số đo mức quán tính."],
+[3,47,"Trong chuyển động thẳng chậm dần đều thì hợp lực tác dụng vào vật",["cùng chiều với chuyển động.","cùng chiều với chuyển động và có độ lớn không đổi.","ngược chiều với chuyển động và có độ lớn giảm dần.","ngược chiều với chuyển động và có độ lớn không đổi."],3,"Gia tốc không đổi và ngược chiều vận tốc, nên hợp lực ngược chiều chuyển động và có độ lớn không đổi."],
+[3,48,"Hợp lực của tất cả các lực tác dụng lên vật",["có hướng trùng với hướng chuyển động của vật.","có hướng không trùng với hướng chuyển động của vật.","có hướng trùng với hướng của gia tốc mà vật thu được.","khi vật chuyển động thẳng đều có độ lớn thay đổi."],2,"Hợp lực luôn cùng hướng với gia tốc. Chuyển động thẳng đều thì hợp lực bằng 0."],
+[3,49,"Nếu hợp lực tác dụng vào vật có hướng không đổi và có độ lớn tăng lên 2 lần thì ngay khi đó:",["Vận tốc của vật tăng lên 2 lần.","Gia tốc của vật giảm đi 2 lần.","Gia tốc của vật tăng lên 2 lần.","Vận tốc của vật giảm đi 2 lần."],2,"a = F/m, F tăng 2 lần thì a tăng 2 lần. Vận tốc không thay đổi tức thời."],
+[3,50,"Một lực 4 N tác dụng lên vật có khối lượng 0,8 kg đang đứng yên. Bỏ qua ma sát và các lực cản. Gia tốc của vật bằng",["32 m/s²","0,005 m/s²","3,2 m/s²","5 m/s²"],3,"a = F/m = 4/0,8 = 5 m/s²."],
+[3,51,"Lần lượt tác dụng lực có độ lớn F₁ và F₂ lên một vật khối lượng m, vật thu được gia tốc có độ lớn lần lượt là a₁ và a₂. Biết 3F₁ = 2F₂. Bỏ qua mọi ma sát. Tỉ số a₂/a₁ là",["3/2","2/3","3","1/3"],0,"3F₁ = 2F₂ nên F₂/F₁ = 3/2. Cùng khối lượng nên a₂/a₁ = F₂/F₁ = 3/2."],
+[3,52,"Tác dụng vào vật có khối lượng 5 kg, đang đứng yên, một lực theo phương ngang thì vật này chuyển động nhanh dần đều với gia tốc 1 m/s². Độ lớn của lực này là",["3 N","4 N","5 N","6 N"],2,"F = ma = 5·1 = 5 N."],
+[3,53,"Một lực có độ lớn 2 N tác dụng vào một vật có khối lượng 1 kg lúc đầu đứng yên. Quãng đường mà vật đi được trong khoảng thời gian 2 s là",["2 m","0,5 m","4 m","1 m"],2,"a = 2 m/s². s = ½·2·2² = 4 m."],
+[3,54,"Một hợp lực 2 N tác dụng vào một vật có khối lượng 2 kg lúc đầu đứng yên, trong khoảng thời gian 2 s. Đoạn đường mà vật đó đi được trong khoảng thời gian đó là",["8 m","2 m","1 m","4 m"],1,"a = 2/2 = 1 m/s². s = ½·1·2² = 2 m."],
+[3,55,"Lực F truyền cho vật khối lượng m₁ gia tốc 2 m/s², truyền cho vật khối lượng m₂ gia tốc 6 m/s². Lực F sẽ truyền cho vật khối lượng m = m₁ + m₂ gia tốc",["1,5 m/s²","2 m/s²","4 m/s²","8 m/s²"],0,"m₁ = F/2, m₂ = F/6 nên m₁ + m₂ = 2F/3. a = F/(2F/3) = 1,5 m/s²."],
+[3,56,"Một xe tải chở hàng có tổng khối lượng xe và hàng là 4 tấn, khởi hành với gia tốc 0,3 m/s². Khi không chở hàng xe tải khởi hành với gia tốc 0,6 m/s². Biết lực tác dụng vào ô tô trong hai trường hợp đều bằng nhau. Khối lượng của xe lúc không chở hàng là",["1,0 tấn","1,5 tấn","2,0 tấn","2,5 tấn"],2,"F = m·a không đổi nên m₂ = m₁·a₁/a₂ = 4·0,3/0,6 = 2 tấn."],
+[3,57,"Một vật khối lượng 2 kg đang chuyển động với vận tốc 18 km/h thì bắt đầu chịu tác dụng của lực 4 N theo chiều chuyển động. Tìm đoạn đường vật đi được trong 10 s đầu tiên.",["120 m","160 m","150 m","175 m"],2,"v₀ = 5 m/s, a = 4/2 = 2 m/s². s = 5·10 + ½·2·10² = 50 + 100 = 150 m."],
+[3,58,"Một xe máy đang chuyển động với tốc độ 36 km/h thì hãm phanh, chuyển động thẳng chậm dần đều và dừng lại sau khi đi được 25 m. Thời gian để xe máy này đi hết đoạn đường 4 m cuối cùng trước khi dừng hẳn là",["0,5 s","4 s","1,0 s","2 s"],3,"v₀ = 10 m/s: |a| = v₀²/(2s) = 100/50 = 2 m/s². Đoạn 4 m cuối (đảo thời gian): 4 = ½·2·t² nên t = 2 s."],
+[3,59,"Chọn ý sai. Lực và phản lực",["Là hai lực cân bằng","Luôn xuất hiện đồng thời","Cùng phương","Cùng bản chất"],0,"Lực và phản lực đặt lên hai vật khác nhau nên không thể cân bằng nhau."],
+[3,60,"Chọn ý sai. Lực và phản lực",["Là hai lực trực đối","Cùng độ lớn","Ngược chiều nhau","Có thể tác dụng vào cùng một vật"],3,"Lực và phản lực luôn tác dụng vào hai vật khác nhau."],
+[3,61,"Một người có trọng lượng 500 N đứng trên mặt đất. Lực mà mặt đất tác dụng lên người đó có độ lớn",["Bằng 500 N","Lớn hơn 500 N","Nhỏ hơn 500 N","Bằng 250 N"],0,"Người đứng yên nên phản lực N cân bằng với trọng lực: N = P = 500 N."],
+[3,62,"Một người đi bộ, lực tác dụng để người đó chuyển động về phía trước là lực:",["Chân tác dụng vào cơ thể","Cơ thể người tác dụng vào chân","Bàn chân tác dụng vào mặt đất","Mặt đất tác dụng vào bàn chân"],3,"Bàn chân đẩy mặt đất về sau, theo định luật III mặt đất đẩy bàn chân về trước, và đó là lực làm người tiến lên."],
+[3,63,"Biểu thức nào sau đây là biểu thức của định luật III Newton:",["F_AB = −F_BA (độ lớn)","F⃗_AB = −F⃗_BA","F_AB + F_BA = 0 (độ lớn)","F⃗_AB · F⃗_BA = 0"],1,"Định luật III viết bằng vectơ: F⃗_AB = −F⃗_BA. Hai lực bằng nhau về độ lớn và ngược chiều."],
+[3,64,"Lực và phản lực:",["Tác dụng vào cùng một vật","Tác dụng vào hai vật khác nhau","Có phương khác nhau","Cùng chiều nhau."],1,"Lực và phản lực tác dụng vào hai vật khác nhau, cùng phương, ngược chiều."],
+[3,65,"Một người thực hiện động tác nằm sấp, chống tay xuống sàn nhà để nâng người lên. Hỏi sàn nhà đẩy người đó như thế nào?",["Không đẩy gì cả","Đẩy xuống","Đẩy lên","Đẩy sang bên"],2,"Tay đẩy sàn xuống thì sàn đẩy người lên (phản lực)."],
+[3,66,"Một xe A đang chuyển động với vận tốc 3,6 km/h đến đụng vào xe B đang đứng yên. Sau va chạm xe A dội lại với vận tốc 0,1 m/s, còn xe B chạy với vận tốc 0,55 m/s. Cho m_B = 200 g. Tìm m_A.",["150 g","200 g","100 g","50 g"],2,"v_A = 1 m/s. |Δv_A| = 1 + 0,1 = 1,1 m/s; |Δv_B| = 0,55 m/s. Theo định luật III: m_A·1,1 = 0,2·0,55 nên m_A = 0,1 kg = 100 g."],
+
+[4,67,"Phát biểu nào sau đây là đúng khi nói về phương, chiều của trọng lực:",["Trọng lực có phương nằm ngang và có chiều hướng về phía Trái Đất.","Trọng lực có phương thẳng đứng và có chiều hướng ra xa Trái Đất.","Trọng lực có phương nằm ngang và có chiều hướng ra xa Trái Đất.","Trọng lực có phương thẳng đứng và có chiều hướng về phía Trái Đất."],3,"Trọng lực có phương thẳng đứng, chiều hướng về phía Trái Đất."],
+[4,68,"Trọng lượng của một vật là",["Độ lớn của trọng lực tác dụng lên vật đó.","Phương của trọng lực tác dụng lên vật đó.","Chiều của trọng lực tác dụng lên vật đó.","Đơn vị của trọng lực tác dụng lên vật đó."],0,"Trọng lượng là độ lớn của trọng lực: P = mg."],
+[4,69,"Một vật có khối lượng 500 g đặt trên mặt đất, trọng lượng của vật có giá trị gần đúng là",["5 N","50 N","500 N","5000 N"],0,"P = mg = 0,5·10 = 5 N."],
+[4,70,"Một vật có khối lượng m đặt ở nơi có gia tốc trọng trường g. Phát biểu nào sau đây sai?",["Trọng lực có độ lớn được xác định bởi biểu thức P = mg.","Điểm đặt của trọng lực là trọng tâm của vật.","Trọng lực tỉ lệ nghịch với khối lượng của vật.","Trọng lực là lực hút của Trái Đất tác dụng lên vật."],2,"P = mg nên trọng lực tỉ lệ thuận với khối lượng."],
+[4,71,"Điều nào sau đây đúng khi nói về lực căng dây?",["Lực căng dây có phương dọc theo dây, chiều chống lại xu hướng bị kéo dãn.","Lực căng dây có phương dọc theo dây, cùng chiều với lực do vật kéo dãn dây.","Với những dây có khối lượng không đáng kể thì lực căng ở hai đầu dây luôn có cùng một độ lớn.","Với những dây có khối lượng không đáng kể thì lực căng ở hai đầu dây luôn khác nhau về độ lớn."],0,"Đáp án chuẩn theo sách giáo khoa là A. Lưu ý: C cũng là tính chất đúng của dây nhẹ, nhưng B và D chắc chắn sai."],
+[4,72,"Một vật lúc đầu nằm trên một mặt phẳng nhám nằm ngang. Sau khi được truyền một vận tốc đầu, vật chuyển động chậm dần vì có",["lực ma sát.","lực tác dụng ban đầu.","phản lực.","quán tính."],0,"Lực ma sát ngược chiều chuyển động làm vật chậm dần."],
+[4,73,"Trong các trường hợp dưới đây trường hợp nào ma sát có ích?",["Ma sát làm mòn lốp xe.","Ma sát làm ô tô qua được chỗ lầy.","Ma sát sinh ra giữa trục xe và bánh xe.","Ma sát sinh ra khi vật trượt trên mặt sàn."],1,"Ma sát giữa bánh xe và mặt đường giúp xe thoát lầy là ma sát có ích. Các trường hợp còn lại gây hao mòn hoặc cản trở."],
+[4,74,"Chọn câu đúng trong các câu sau đây.",["Hệ số ma sát trượt phụ thuộc vào diện tích bề mặt tiếp xúc giữa hai vật.","Hệ số ma sát trượt phụ thuộc vào bản chất bề mặt tiếp xúc giữa hai vật.","Hệ số ma sát trượt phụ thuộc áp lực lên mặt tiếp xúc.","Hệ số ma sát trượt tỉ lệ với khối lượng hai vật tiếp xúc."],1,"μ chỉ phụ thuộc vật liệu và tình trạng của hai bề mặt tiếp xúc."],
+[4,75,"Chọn câu sai.",["Lực ma sát trượt chỉ xuất hiện khi có sự trượt tương đối giữa vật này lên vật khác.","Hướng của lực ma sát trượt tiếp tuyến với mặt tiếp xúc và ngược chiều chuyển động tương đối.","Viên gạch nằm yên trên mặt phẳng nghiêng nhờ có tác dụng của lực ma sát.","Lực ma sát trượt tác dụng lên vật luôn lớn hơn trọng lượng của vật đó."],3,"Độ lớn ma sát trượt là μN, không nhất thiết lớn hơn trọng lượng."],
+[4,76,"Chọn phát biểu đúng.",["Lực ma sát trượt phụ thuộc vào diện tích hai mặt tiếp xúc.","Lực ma sát trượt phụ thuộc vào vật liệu và tình trạng của hai mặt tiếp xúc.","Lực ma sát trượt không phụ thuộc vào độ lớn của áp lực.","Lực ma sát trượt không phụ thuộc vào khối lượng của vật trượt."],1,"F_ms = μN: phụ thuộc vật liệu, tình trạng bề mặt (qua μ) và áp lực N."],
+[4,77,"Phát biểu nào sau đây không đúng khi nói về lực ma sát trượt?",["Lực ma sát trượt xuất hiện để cản trở chuyển động trượt của vật.","Lực ma sát trượt tỷ lệ với áp lực N.","Lực ma sát trượt phụ thuộc vào diện tích tiếp xúc.","Lực ma sát trượt ngược hướng với hướng chuyển động của vật trượt."],2,"Ma sát trượt không phụ thuộc diện tích tiếp xúc."],
+[4,78,"Điều gì xảy ra đối với hệ số ma sát giữa hai mặt tiếp xúc nếu lực ép giữa hai mặt tiếp xúc tăng lên?",["Tăng lên.","Giảm đi.","Không đổi.","Tùy trường hợp, có thể tăng lên hoặc giảm đi."],2,"μ chỉ phụ thuộc bản chất bề mặt nên không đổi (lực ma sát thì tăng theo N)."],
+[4,79,"Chọn câu đúng trong các câu sau đây.",["Khi vật này trượt trên một vật khác thì xuất hiện lực ma sát trượt nhằm cản trở chuyển động trượt của các vật.","Vectơ lực ma sát trượt có giá nằm trên bề mặt tiếp xúc và cùng chiều chuyển động đối với vật.","Diện tích tiếp xúc giữa các vật càng rộng thì độ lớn lực ma sát trượt càng tăng.","Độ lớn lực ma sát trượt không phụ thuộc vào khối lượng của các vật trượt."],0,"B sai vì ma sát ngược chiều chuyển động. C sai vì không phụ thuộc diện tích. D sai vì F_ms = μN, N liên quan khối lượng."],
+[4,80,"Một vật trượt có ma sát trên một mặt tiếp xúc nằm ngang. Nếu diện tích tiếp xúc của vật đó giảm 3 lần thì độ lớn lực ma sát trượt giữa vật và mặt tiếp xúc sẽ",["giảm 3 lần.","tăng 3 lần.","giảm 6 lần.","không thay đổi."],3,"F_ms = μN không phụ thuộc diện tích tiếp xúc nên không đổi."],
+[4,81,"Một vật với vận tốc đầu có độ lớn là 10 m/s trượt trên mặt phẳng ngang. Hệ số ma sát trượt giữa vật và mặt phẳng là 0,1. Hỏi vật đi được một quãng đường bao nhiêu thì dừng lại? Lấy g = 10 m/s².",["20 m","50 m","100 m","500 m"],1,"a = μg = 1 m/s². s = v₀²/(2a) = 100/2 = 50 m."],
+[4,82,"Một xe hơi chạy trên đường cao tốc nằm ngang với vận tốc có độ lớn là 15 m/s. Lực hãm có độ lớn 3000 N làm xe dừng trong 10 s. Khối lượng của xe là",["1500 kg","2000 kg","2500 kg","3000 kg"],1,"|a| = 15/10 = 1,5 m/s². m = F/|a| = 3000/1,5 = 2000 kg."],
+[4,83,"Một vật có khối lượng 2 kg chuyển động trên mặt phẳng nằm ngang với hệ số ma sát giữa vật và mặt phẳng ngang là μ = 0,1. Cho g = 10 m/s². Độ lớn của lực ma sát tác dụng lên vật bằng",["0 N","2 N","4 N","6 N"],1,"F_ms = μmg = 0,1·2·10 = 2 N."],
+[4,84,"Người ta đẩy một cái thùng có khối lượng 55 kg theo phương ngang với lực 220 N làm thùng chuyển động trên mặt phẳng ngang. Hệ số ma sát trượt giữa thùng và mặt phẳng là 0,35. Tính gia tốc thùng, lấy g = 9,8 m/s².",["0,57 m/s²","0,6 m/s²","0,35 m/s²","0,43 m/s²"],0,"F_ms = 0,35·55·9,8 = 188,65 N. a = (220 − 188,65)/55 ≈ 0,57 m/s²."],
+
+[5,85,"Lực đẩy Archimedes phụ thuộc vào các yếu tố:",["Trọng lượng riêng của vật và thể tích của phần chất lỏng bị vật chiếm chỗ.","Trọng lượng riêng của chất lỏng và thể tích của vật.","Trọng lượng của chất lỏng và thể tích của phần chất lỏng bị vật chiếm chỗ.","Trọng lượng riêng của chất lỏng và thể tích của phần chất lỏng bị vật chiếm chỗ."],3,"F_A = d·V với d là trọng lượng riêng của chất lỏng, V là thể tích phần chất lỏng bị vật chiếm chỗ."],
+[5,86,"Trong các câu sau, câu nào đúng?",["Lực đẩy Archimedes cùng chiều với trọng lực.","Lực đẩy Archimedes tác dụng theo mọi phương vì chất lỏng gây áp suất theo mọi phương.","Lực đẩy Archimedes có điểm đặt tại trọng tâm phần chất lỏng bị vật chiếm chỗ.","Lực đẩy Archimedes luôn có độ lớn bằng trọng lượng của vật."],2,"F_A đặt tại trọng tâm phần chất lỏng bị chiếm chỗ, hướng lên (ngược trọng lực). F_A bằng trọng lượng của vật chỉ khi vật nổi cân bằng."],
+[5,87,"Một thỏi nhôm và một thỏi thép có thể tích bằng nhau cùng được nhúng chìm trong nước. Nhận xét nào sau đây là đúng?",["Thỏi nào chìm sâu hơn thì lực đẩy Archimedes tác dụng lên thỏi đó lớn hơn.","Thép có trọng lượng riêng lớn hơn nhôm nên thỏi thép chịu tác dụng của lực đẩy Archimedes lớn hơn.","Hai thỏi nhôm và thép đều chịu tác dụng của lực đẩy Archimedes như nhau vì chúng cùng được nhúng trong nước như nhau.","Hai thỏi nhôm và thép đều chịu tác dụng của lực đẩy Archimedes như nhau vì chúng chiếm thể tích trong nước như nhau."],3,"F_A chỉ phụ thuộc chất lỏng và thể tích phần chiếm chỗ. Hai thỏi cùng V nên F_A bằng nhau."],
+[5,88,"Lực đẩy Archimedes tác dụng lên một vật nhúng trong chất lỏng có độ lớn bằng:",["trọng lượng của vật.","trọng lượng của chất lỏng.","trọng lượng phần chất lỏng bị vật chiếm chỗ.","trọng lượng của phần vật nằm dưới mặt chất lỏng."],2,"Định luật Archimedes: F_A bằng trọng lượng phần chất lỏng bị vật chiếm chỗ."],
+[5,89,"Khi nâng một tảng đá ở trong nước, ta thấy nhẹ hơn khi nâng trong không khí. Nguyên nhân chủ yếu là do",["khối lượng tảng đá thay đổi.","khối lượng nước thay đổi","nước tác dụng lực đẩy Archimedes lên tảng đá","tảng đá tác dụng lực đẩy lên nước"],2,"Lực đẩy Archimedes hướng lên, làm lực cần nâng nhỏ đi."],
+[5,90,"Trong công thức tính lực đẩy Archimedes F_A = ρ·g·V, ở hình vẽ (vật chìm một phần trong chất lỏng) thì V là thể tích nào?",["Thể tích toàn bộ vật trong mọi trường hợp.","Thể tích toàn bộ chất lỏng trong bình.","Thể tích phần vật chìm trong chất lỏng.","Thể tích phần vật nổi trên mặt chất lỏng."],2,"V là thể tích phần chất lỏng bị chiếm chỗ, bằng thể tích phần vật chìm."],
+[5,91,"Một quả cầu bằng sắt treo vào lực kế, ngoài không khí lực kế chỉ 1,7 N. Khi nhúng chìm quả cầu vào nước, lực kế chỉ 1,2 N. Lực đẩy Archimedes có độ lớn là",["1,7 N","1,2 N","2,9 N","0,5 N"],3,"F_A = P − F = 1,7 − 1,2 = 0,5 N."],
+[5,92,"Một vật móc vào 1 lực kế; ngoài không khí lực kế chỉ 2,13 N. Khi nhúng chìm vật vào trong nước lực kế chỉ 1,83 N. Biết trọng lượng riêng của nước là 10000 N/m³. Thể tích của vật là:",["213 cm³","183 cm³","30 cm³","396 cm³"],2,"F_A = 2,13 − 1,83 = 0,3 N. V = F_A/d = 0,3/10000 = 3·10⁻⁵ m³ = 30 cm³."],
+[5,93,"Móc một quả nặng vào lực kế ở ngoài không khí, lực kế chỉ 30 N. Nhúng chìm quả nặng vào nước, số chỉ lực kế sẽ:",["Tăng lên.","Giảm đi.","Không thay đổi.","Chỉ số 0."],1,"Số chỉ lực kế = P − F_A nên giảm đi."],
+[5,94,"Một quả cầu bằng sắt có thể tích 4 dm³ được nhúng chìm trong nước. Biết khối lượng riêng nước là 1000 kg/m³, lấy g = 10 m/s². Lực đẩy Archimedes là:",["4000 N","40000 N","2500 N","40 N"],3,"V = 4 dm³ = 4·10⁻³ m³. F_A = 1000·10·4·10⁻³ = 40 N."],
+[5,95,"Một vật có thể tích 0,1 m³ và trọng lượng 2500 N. Để giữ vật cân bằng khi chìm hoàn toàn trong nước, cần tác dụng lực thẳng đứng hướng lên có độ lớn: (nước có d = 10000 N/m³)",["2500 N","1000 N","1500 N","> 2500 N"],2,"F_A = d·V = 10000·0,1 = 1000 N. Cân bằng: F + F_A = P nên F = 2500 − 1000 = 1500 N."],
+[5,96,"Treo một vật nặng có thể tích 0,5 dm³ vào đầu của lực kế rồi nhúng ngập vào trong nước, khi đó lực kế chỉ giá trị 5 N. Biết trọng lượng riêng của nước là 10000 N/m³, trọng lượng thực của vật nặng là",["10 N","5,5 N","5 N","0,1 N"],0,"F_A = d·V = 10000·0,5·10⁻³ = 5 N. P = F + F_A = 5 + 5 = 10 N."]
+].map(function(r){return {c:r[0],n:r[1],q:r[2],o:r[3],a:r[4],e:r[5],fig:r[6]||""};});
+
+/* ===== TỰ LUẬN ===== */
+var TLQ=[
+{n:1,c:1,q:"Một đoàn tàu bắt đầu rời ga từ trạng thái nghỉ, chuyển động thẳng nhanh dần đều, sau 20 s đạt đến tốc độ 36 km/h.<br>a) Tính gia tốc của đoàn tàu.<br>b) Sau khi đoàn tàu ấy đạt tốc độ 72 km/h thì hãm phanh, chạy chậm dần đều sau 10 s tốc độ giảm xuống còn 54 km/h. Gia tốc của đoàn tàu lúc này là bao nhiêu?",h:"Đổi km/h sang m/s trước. Dùng a = (v − v₀)/t cho cả hai phần.",s:"<p>a) 36 km/h = 10 m/s. a = (10 − 0)/20 = 0,5 m/s².</p><p>b) 72 km/h = 20 m/s, 54 km/h = 15 m/s. a = (15 − 20)/10 = −0,5 m/s² (chậm dần đều).</p>",f:"a) 0,5 m/s²   b) −0,5 m/s²"},
+{n:2,c:1,q:"Một đoàn tàu vào ga đang chuyển động thẳng với tốc độ 36 km/h thì hãm phanh, chuyển động chậm dần đều, sau 20 s tốc độ còn 18 km/h.<br>a) Sau bao lâu kể từ lúc hãm phanh thì tàu dừng lại?<br>b) Vận tốc của tàu bằng bao nhiêu khi hãm phanh được 30 s?",h:"Tìm a từ 20 s đầu, rồi dùng v = v₀ + at. Kiểm tra 30 s có vượt thời gian dừng không.",s:"<p>v₀ = 10 m/s, v = 5 m/s sau 20 s nên a = (5 − 10)/20 = −0,25 m/s².</p><p>a) Dừng: 0 = 10 − 0,25t nên t = 40 s.</p><p>b) Tại t = 30 s (nhỏ hơn 40 s nên tàu còn chạy): v = 10 − 0,25·30 = 2,5 m/s.</p>",f:"a) 40 s   b) 2,5 m/s"},
+{n:3,c:2,q:"Một đèn tín hiệu giao thông ở đại lộ có trọng lượng 100 N được treo vào trung điểm của dây AB. Bỏ qua trọng lượng của dây, tính lực căng dây trong 2 trường hợp:<br>a) α = 30°   b) α = 60°",fig:"tl3",h:"Hai nhánh dây đối xứng, cùng lực căng T. Hợp lực của hai lực căng cân bằng với trọng lượng: 2T·sinα = P.",s:"<p>Điều kiện cân bằng theo phương thẳng đứng: 2T·sinα = P nên T = P/(2sinα).</p><p>a) α = 30°: T = 100/(2·0,5) = 100 N.</p><p>b) α = 60°: T = 100/(2·√3/2) = 100/√3 ≈ 57,7 N.</p>",f:"a) T = 100 N   b) T ≈ 57,7 N"},
+{n:4,c:2,q:"Người ta treo một cái đèn trọng lượng P = 3 N vào một giá đỡ gồm hai thanh cứng nhẹ AB và AC như hình vẽ (AB nằm ngang, AC hợp với phương thẳng đứng góc α). Biết α = 60° và g = 10 m/s². Hãy xác định độ lớn của lực mà bóng đèn tác dụng lên thanh AB.",fig:"tl4",h:"Xét điểm A: có trọng lực P, lực của thanh AC (kéo) và lực của thanh AB (đẩy ngang). Phân tích theo hai phương.",s:"<p>Tại A cân bằng. Thanh AC kéo A lên về phía C với lực T, thanh AB đẩy A theo phương ngang với lực N.</p><p>Theo phương thẳng đứng: T·cosα = P nên T = 3/cos60° = 6 N.</p><p>Theo phương ngang: N = T·sinα = 6·sin60° = 3√3 N ≈ 5,2 N. Cũng có thể viết N = P·tanα.</p><p>Lực đèn tác dụng lên thanh AB (theo định luật III) có độ lớn bằng N.</p>",f:"3√3 N ≈ 5,2 N"},
+{n:5,c:3,q:"Một vật có khối lượng 50 kg chuyển động thẳng nhanh dần đều không vận tốc đầu, sau khi đi được 50 m thì vật có vận tốc 6 m/s. Bỏ qua ma sát.<br>a) Tính gia tốc và thời gian vật đi được quãng đường trên.<br>b) Hợp lực tác dụng lên vật là bao nhiêu?",h:"v² = 2as cho gia tốc, v = at cho thời gian, F = ma.",s:"<p>a) a = v²/(2s) = 36/100 = 0,36 m/s². t = v/a = 6/0,36 ≈ 16,7 s.</p><p>b) F = ma = 50·0,36 = 18 N.</p>",f:"a) a = 0,36 m/s², t ≈ 16,7 s   b) F = 18 N"},
+{n:6,c:3,q:"Dưới tác dụng của một lực 20 N không đổi, một vật chuyển động với gia tốc bằng 0,4 m/s².<br>a) Tìm khối lượng của vật.<br>b) Nếu vận tốc ban đầu của vật là 2 m/s thì sau bao lâu vật đạt tốc độ 10 m/s và đi được quãng đường bao nhiêu?",h:"m = F/a. Rồi dùng v = v₀ + at và v² − v₀² = 2as.",s:"<p>a) m = F/a = 20/0,4 = 50 kg.</p><p>b) t = (10 − 2)/0,4 = 20 s. s = (10² − 2²)/(2·0,4) = 96/0,8 = 120 m.</p>",f:"a) 50 kg   b) t = 20 s, s = 120 m"},
+{n:7,c:4,q:"Một quyển sách đặt trên mặt bàn nghiêng và được thả cho trượt xuống. Cho biết góc nghiêng α = 30° so với phương ngang và hệ số ma sát giữa quyển sách và mặt bàn là μ = 0,3. Lấy g = 9,8 m/s². Tính gia tốc của quyển sách và quãng đường đi được của nó sau 2 s.",h:"Dọc mặt dốc: P·sinα − μ·N = ma, với N = P·cosα.",s:"<p>N = mg·cosα, F_ms = μmg·cosα.</p><p>Dọc mặt dốc: mg·sinα − μmg·cosα = ma nên a = g(sinα − μcosα) = 9,8(0,5 − 0,3·0,866) ≈ 2,35 m/s².</p><p>s = ½at² = ½·2,35·4 ≈ 4,71 m.</p>",f:"a ≈ 2,35 m/s²; s ≈ 4,71 m"},
+{n:8,c:4,q:"Một vật có khối lượng m = 2 kg đang nằm yên trên mặt bàn nằm ngang thì được kéo bằng một lực có độ lớn F = 10 N theo hướng tạo với mặt phẳng ngang một góc α = 30°. Biết lực ma sát giữa vật và mặt sàn là F_ms = 7,5 N. Tìm vận tốc của vật sau 5 giây kể từ lúc bắt đầu chịu lực tác dụng.",h:"Chỉ thành phần nằm ngang của F gây gia tốc: F·cosα − F_ms = ma.",s:"<p>Theo phương ngang: F·cos30° − F_ms = ma. F·cos30° = 10·0,866 = 8,66 N.</p><p>a = (8,66 − 7,5)/2 ≈ 0,58 m/s².</p><p>v = at = 0,58·5 ≈ 2,9 m/s.</p>",f:"v ≈ 2,9 m/s"},
+{n:9,c:1,q:"Một ô tô có khối lượng 2 tấn đang chuyển động thẳng đều với vận tốc 72 km/h thì hãm phanh chuyển động thẳng chậm dần đều và chạy thêm được 50 m thì dừng hẳn. Tính gia tốc và thời gian ô tô đi được quãng đường trên và độ lớn lực hãm phanh.",h:"Đổi 72 km/h = 20 m/s. v² − v₀² = 2as với v = 0.",s:"<p>v₀ = 20 m/s, m = 2000 kg.</p><p>0 − 20² = 2a·50 nên a = −4 m/s².</p><p>Thời gian: t = (0 − 20)/(−4) = 5 s.</p><p>Lực hãm: F = m|a| = 2000·4 = 8000 N.</p>",f:"a = −4 m/s²; t = 5 s; F = 8000 N"},
+{n:10,c:1,q:"Một đoàn tàu đang đi với vận tốc 18 km/h thì xuống dốc, chuyển động thẳng nhanh dần đều với gia tốc 0,5 m/s². Chiều dài của dốc là 400 m.<br>a) Tính vận tốc của tàu ở cuối dốc và thời gian khi tàu xuống hết dốc.<br>b) Đoàn tàu chuyển động với lực phát động 6000 N, chịu lực cản 1000 N. Tính khối lượng của đoàn tàu.",h:"a) v² = v₀² + 2as. b) Hợp lực = lực phát động − lực cản = ma.",s:"<p>a) v₀ = 5 m/s. v² = 25 + 2·0,5·400 = 425 nên v = √425 ≈ 20,6 m/s. t = (v − v₀)/a ≈ (20,6 − 5)/0,5 ≈ 31,2 s.</p><p>b) F_hl = 6000 − 1000 = 5000 N = ma nên m = 5000/0,5 = 10 000 kg = 10 tấn.</p>",f:"a) v ≈ 20,6 m/s, t ≈ 31,2 s   b) m = 10 000 kg"},
+{n:11,c:4,q:"Một học sinh dùng dây kéo một thùng sách nặng 10 kg chuyển động trên mặt sàn nằm ngang. Dây nghiêng một góc chếch lên trên 45° so với phương ngang. Hệ số ma sát trượt giữa đáy thùng và mặt sàn là μ = 0,2 (lấy g = 9,8 m/s²). Hãy xác định độ lớn của lực kéo để thùng sách chuyển động thẳng đều.",h:"Chuyển động đều thì hợp lực bằng 0. Theo phương đứng: N = P − F·sinα. Theo phương ngang: F·cosα = μN.",s:"<p>Phương đứng: N + F·sinα = P nên N = mg − F·sinα.</p><p>Phương ngang (đều): F·cosα = μN = μ(mg − F·sinα).</p><p>F = μmg/(cosα + μ·sinα) = 0,2·98/(0,707 + 0,2·0,707) ≈ 19,6/0,849 ≈ 23,1 N.</p>",f:"F ≈ 23,1 N"},
+{n:12,c:4,q:"Một người đi xe đạp có khối lượng tổng cộng m = 86 kg đang chuyển động trên đường nằm ngang với vận tốc v = 4 m/s. Nếu người đi xe ngừng đạp và hãm phanh để giữ không cho các bánh xe quay, xe trượt đi một đoạn 2 m thì dừng lại.<br>a) Lực nào đã gây ra gia tốc cho xe? Tính lực này.<br>b) Tính hệ số ma sát trượt giữa mặt đường và lốp xe. Lấy g = 10 m/s².",h:"Tìm gia tốc từ v² = 2as, rồi F = ma và μ = F/(mg).",s:"<p>a) 0 − 4² = 2a·2 nên a = −4 m/s². Lực gây gia tốc là lực ma sát trượt giữa lốp xe và mặt đường: F_ms = m|a| = 86·4 = 344 N.</p><p>b) μ = F_ms/(mg) = 344/(86·10) = 0,4.</p>",f:"a) Lực ma sát trượt, 344 N   b) μ = 0,4"},
+{n:13,c:5,q:"Một vật được móc vào lực kế. Khi ở ngoài không khí, lực kế chỉ 5 N. Khi nhúng chìm hoàn toàn vật trong nước, lực kế chỉ 3,2 N. Bỏ qua lực đẩy của không khí. Hãy mô tả các lực tác dụng lên vật và tính lực đẩy Archimedes.",h:"Vật nằm cân bằng trong nước dưới tác dụng của ba lực. Viết điều kiện cân bằng theo phương thẳng đứng.",s:"<p>Các lực tác dụng lên vật khi nhúng trong nước: trọng lực P hướng xuống (P = 5 N), lực đẩy Archimedes F_A hướng lên, lực kéo của lò xo lực kế F = 3,2 N hướng lên.</p><p>Cân bằng: F + F_A = P nên F_A = 5 − 3,2 = 1,8 N.</p>",f:"F_A = 1,8 N"},
+{n:14,c:5,q:"Một vật có khối lượng 567 g, làm bằng chất có khối lượng riêng 10,5 g/cm³, được nhúng chìm hoàn toàn trong nước. Tính lực đẩy Archimedes. Biết khối lượng riêng của nước là 997 kg/m³. Lấy g = 10 m/s².",h:"Tìm thể tích V = m/ρ_vật rồi dùng F_A = ρ_nước·g·V. Chú ý đổi đơn vị.",s:"<p>V = m/ρ = 567/10,5 = 54 cm³ = 5,4·10⁻⁵ m³.</p><p>F_A = ρ_nước·g·V = 997·10·5,4·10⁻⁵ ≈ 0,538 N.</p>",f:"F_A ≈ 0,54 N"},
+{n:15,c:5,q:"Một khối gỗ hình hộp chữ nhật có tiết diện S = 40 cm², chiều cao h = 10 cm và khối lượng m = 160 g. Thả khối gỗ vào nước có khối lượng riêng ρ = 1000 kg/m³. Khối gỗ nổi cân bằng như hình vẽ. Tính chiều cao phần gỗ nhô lên khỏi mặt nước.",h:"Nổi cân bằng thì F_A = P. Gọi x là chiều cao phần chìm, thể tích chìm là S·x.",s:"<p>Cân bằng: ρ·g·S·x = m·g nên x = m/(ρ·S) = 0,16/(1000·40·10⁻⁴) = 0,04 m = 4 cm.</p><p>Phần nhô lên: h − x = 10 − 4 = 6 cm.</p>",f:"6 cm"},
+{n:16,c:3,q:"Dưới tác dụng của hợp lực F, một vật có khối lượng 2,5 kg chuyển động với gia tốc có độ lớn 0,05 m/s² theo hướng tác dụng của hợp lực. Tính độ lớn hợp lực tác dụng vào vật.",h:"Định luật II Newton.",s:"<p>F = ma = 2,5·0,05 = 0,125 N.</p>",f:"F = 0,125 N"},
+{n:17,c:3,q:"Hợp lực F tác động lên vật có khối lượng m₁ thì vật có gia tốc a₁ = 2 m/s², cũng hợp lực F này khi tác động lên vật có khối lượng m₂ thì vật có gia tốc a₂ = 3 m/s². Hỏi khi hợp lực F tác động lên vật có khối lượng m₃ = m₁ + m₂ thì vật có gia tốc là bao nhiêu?",h:"Biểu diễn m₁ = F/a₁ và m₂ = F/a₂ theo F.",s:"<p>m₁ = F/2, m₂ = F/3 nên m₃ = F/2 + F/3 = 5F/6.</p><p>a₃ = F/m₃ = 6/5 = 1,2 m/s².</p>",f:"a₃ = 1,2 m/s²"},
+{n:18,c:3,q:"Một vật chuyển động trên phương nằm ngang. Dưới tác dụng của hợp lực 100 N theo phương ngang cùng hướng chuyển động của vật thì vật có gia tốc chuyển động là 1,5 m/s². Hỏi vật đó chuyển động với gia tốc bằng bao nhiêu nếu tác dụng một hợp lực 200 N cũng theo phương ngang và cùng chiều chuyển động của vật?",h:"Cùng một vật nên khối lượng không đổi, a tỉ lệ với F.",s:"<p>Lực tăng 2 lần (200/100) nên gia tốc tăng 2 lần: a = 2·1,5 = 3 m/s².</p><p>Hoặc: m = 100/1,5 ≈ 66,7 kg và a = 200/66,7 = 3 m/s².</p>",f:"a = 3 m/s²"},
+{n:19,c:3,q:"Dưới tác dụng của một hợp lực bằng bao nhiêu thì một vật có khối lượng 50 kg chuyển động nhanh dần đều từ trạng thái nghỉ? Biết sau khi đi được 50 cm thì có tốc độ 0,7 m/s.",h:"Đổi 50 cm = 0,5 m. Tìm a từ v² = 2as rồi F = ma.",s:"<p>a = v²/(2s) = 0,49/(2·0,5) = 0,49 m/s².</p><p>F = ma = 50·0,49 = 24,5 N.</p>",f:"F = 24,5 N"},
+{n:20,c:1,q:"Một ô tô khối lượng 1,5 tấn đang chuyển động thẳng đều với tốc độ 36 km/h thì bắt đầu tăng tốc nhờ tác dụng của các lực có hợp lực không đổi. Sau khi đi thêm 625 m thì xe đạt đến tốc độ 54 km/h. Tính độ lớn của hợp lực này.",h:"Đổi 36 km/h = 10 m/s, 54 km/h = 15 m/s, 1,5 tấn = 1500 kg. Tìm a từ v² − v₀² = 2as.",s:"<p>a = (15² − 10²)/(2·625) = 125/1250 = 0,1 m/s².</p><p>F = ma = 1500·0,1 = 150 N.</p>",f:"F = 150 N"},
+{n:21,c:3,q:"Một xe lăn khối lượng 4 kg đang đứng yên, dưới tác dụng của một hợp lực không đổi thì chuyển động đến cuối phòng mất 10 s. Khi chất lên xe một kiện hàng, cũng dưới tác dụng của hợp lực cũ thì xe phải chuyển động mất 15 s mới đến cuối phòng. Tìm khối lượng của kiện hàng đã chất lên xe. Xem quỹ đạo chuyển động trong các trường hợp đều thẳng, và đều chuyển động nhanh dần đều.",h:"Quãng đường (chiều dài phòng) như nhau nên a₁t₁² = a₂t₂². Thay a = F/m.",s:"<p>s = ½at² không đổi nên a₁·10² = a₂·15². Với a = F/m: (F/4)·100 = (F/m)·225.</p><p>m = 4·225/100 = 9 kg (tổng khối lượng xe và hàng).</p><p>Khối lượng kiện hàng: 9 − 4 = 5 kg.</p>",f:"5 kg"},
+{n:22,c:3,q:"Một ô tô thử nghiệm có khối lượng 1250 kg được cho bắt đầu chuyển động dưới tác dụng của một hợp lực kéo có độ lớn không đổi sao cho xe đạt tốc độ 72 km/h sau khi đi quãng đường 125 m, rồi ngừng hợp lực kéo và thay bằng một hợp lực hãm ngược chiều chuyển động của xe. Xe dừng lại sau khi đi chậm dần đều trong 5 giây. Tìm độ lớn của các hợp lực.",h:"Hai giai đoạn: tăng tốc từ nghỉ (dùng v² = 2as) và hãm (dùng a = Δv/t).",s:"<p>v = 72 km/h = 20 m/s.</p><p>Tăng tốc: a₁ = v²/(2s) = 400/250 = 1,6 m/s². F₁ = ma₁ = 1250·1,6 = 2000 N.</p><p>Hãm: |a₂| = 20/5 = 4 m/s². F₂ = m|a₂| = 1250·4 = 5000 N.</p>",f:"Lực kéo 2000 N; lực hãm 5000 N"},
+{n:23,c:3,q:"Một ôtô có khối lượng 1 tấn đang chuyển động với v = 54 km/h thì hãm phanh, chuyển động chậm dần đều. Biết lực hãm 3000 N.<br>a) Xác định quãng đường xe đi được cho đến khi dừng lại.<br>b) Xác định thời gian chuyển động cho đến khi dừng lại.",h:"v₀ = 15 m/s. Gia tốc hãm a = F/m.",s:"<p>|a| = F/m = 3000/1000 = 3 m/s².</p><p>a) s = v₀²/(2|a|) = 225/6 = 37,5 m.</p><p>b) t = v₀/|a| = 15/3 = 5 s.</p>",f:"a) 37,5 m   b) 5 s"}
+];
+
+/* ===== ĐIỀU HƯỚNG ===== */
+var VIEWS=["kien-thuc","trac-nghiem","tu-luan"];
+function route(){
+  var h=(location.hash||"").replace("#","");
+  if(VIEWS.indexOf(h)<0)h="kien-thuc";
+  VIEWS.forEach(function(v){
+    $("#v-"+v).hidden=(v!==h);
+  });
+  document.querySelectorAll("nav.tabs a").forEach(function(a){
+    if(a.getAttribute("data-view")===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange",function(){route();window.scrollTo(0,0);});
+
+/* ===== LÝ THUYẾT render ===== */
+function renderTheory(){
+  var chips=$("#thChips"),box=$("#theory");
+  chips.innerHTML=CH.map(function(c){return '<button class="chip" type="button" data-th="'+c.id+'">Chương '+c.id+' · '+c.short+'</button>';}).join("");
+  box.innerHTML=TH.map(function(t){
+    var c=CH[t.c-1];
+    return '<article class="chapter" id="th'+t.c+'"><div class="tag">Chương '+t.c+'</div><h2>'+c.name+'</h2><p class="lead">'+t.intro+'</p>'+
+    '<h3>Công thức cần nhớ</h3><ul class="fm">'+t.f.map(function(f){return '<li><span class="fl">'+f[0]+'</span><code class="f">'+f[1]+'</code></li>';}).join("")+'</ul>'+
+    '<h3>Ghi nhớ</h3><ul class="pts">'+t.n.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+
+    '<div class="trap"><b>Chỗ hay sai</b><ul>'+t.t.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>'+
+    '<div class="go">'+t.go+'</div></article>';
+  }).join("");
+  chips.addEventListener("click",function(e){
+    var b=e.target.closest("[data-th]");if(!b)return;
+    var el=$("#th"+b.getAttribute("data-th"));
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+function calc(){
+  var f1=parseFloat($("#cF1").value),f2=parseFloat($("#cF2").value),a=parseFloat($("#cA").value);
+  var o=$("#cOut");
+  if(isNaN(f1)||isNaN(f2)||isNaN(a)){o.textContent="Nhập đủ F₁, F₂ và góc α.";return;}
+  var F=Math.sqrt(Math.max(0,f1*f1+f2*f2+2*f1*f2*Math.cos(a*Math.PI/180)));
+  var lo=Math.abs(f1-f2),hi=f1+f2;
+  o.textContent="F = "+F.toFixed(2).replace(".",",")+" N   (khoảng cho phép: "+lo.toFixed(1).replace(".",",")+" N đến "+hi.toFixed(1).replace(".",",")+" N)";
+}
+["cF1","cF2","cA"].forEach(function(id){$("#"+id).addEventListener("input",calc);});
+
+/* ===== TRẮC NGHIỆM ===== */
+var mcFilter=0; /* 0 = tất cả, 1-5 chương, "exam" = đề thử */
+var exam={ids:[],pick:{},done:false};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function qHtml(q,picked,reveal){
+  var h='<article class="q" data-q="'+q.n+'"><div class="qn">Câu '+q.n+'</div>';
+  if(q.fig)h+='<div class="fig">'+FIG[q.fig]+'</div>';
+  h+='<p class="qt">'+esc(q.q)+'</p><div class="opts">';
+  for(var i=0;i<4;i++){
+    var cls="opt";
+    if(reveal){if(i===q.a)cls+=" ok";else if(i===picked)cls+=" bad";}
+    else if(i===picked)cls+=" sel";
+    h+='<button type="button" class="'+cls+'" data-q="'+q.n+'" data-o="'+i+'"'+(reveal?' disabled':'')+'><b>'+L[i]+'.</b><span>'+esc(q.o[i])+'</span></button>';
+  }
+  h+='</div>';
+  if(reveal){
+    var ok=picked===q.a;
+    h+='<div class="exp'+(ok?'':' wrong')+'"><b>'+(picked===undefined?'Chưa chọn. ':ok?'Đúng. ':'Chưa đúng. ')+'Đáp án '+L[q.a]+'.</b> '+esc(q.e)+'</div>';
+  }
+  return h+'</article>';
+}
+function mcChips(){
+  var h='<button class="chip" type="button" data-f="0" aria-pressed="'+(mcFilter===0)+'">Tất cả<small>'+doneCount(0)+'/'+Q.length+'</small></button>';
+  CH.forEach(function(c){
+    var tot=Q.filter(function(q){return q.c===c.id;}).length;
+    h+='<button class="chip" type="button" data-f="'+c.id+'" aria-pressed="'+(mcFilter===c.id)+'">Chương '+c.id+' · '+c.short+'<small>'+doneCount(c.id)+'/'+tot+'</small></button>';
+  });
+  h+='<button class="chip" type="button" data-f="exam" aria-pressed="'+(mcFilter==="exam")+'">Đề thử 20 câu</button>';
+  $("#mcChips").innerHTML=h;
+}
+function doneCount(ch){
+  return Q.filter(function(q){return (ch===0||q.c===ch)&&save.mc[q.n]!==undefined;}).length;
+}
+function newExam(){
+  var pool=Q.slice();
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  exam={ids:pool.slice(0,20).map(function(q){return q.n;}).sort(function(a,b){return a-b;}),pick:{},done:false};
+}
+function renderMC(){
+  mcChips();
+  var list=$("#mcList"),stats=$("#mcStats");
+  if(mcFilter==="exam"){
+    if(!exam.ids.length)newExam();
+    var qs=Q.filter(function(q){return exam.ids.indexOf(q.n)>=0;});
+    var answered=Object.keys(exam.pick).length;
+    var html="";
+    if(exam.done){
+      var right=qs.filter(function(q){return exam.pick[q.n]===q.a;}).length;
+      var sc=(right/20*10).toFixed(2).replace(".",",");
+      html+='<div class="result"><strong>'+right+'/20 câu đúng · '+sc+' điểm</strong><p style="margin:6px 0 0">Xem lại từng câu bên dưới, câu sai có đáp án và lời giải.</p></div>';
+    }
+    stats.innerHTML='<span>20 câu ngẫu nhiên từ cả 5 chương, chấm điểm khi nộp bài.</span><span>Đã chọn '+answered+'/20</span>';
+    html+=qs.map(function(q){return qHtml(q,exam.pick[q.n],exam.done);}).join("");
+    html+='<div style="display:flex;gap:10px;flex-wrap:wrap">'+(exam.done?'':'<button class="btn" type="button" id="examSubmit">Nộp bài</button>')+'<button class="btn ghost" type="button" id="examNew">Đề khác</button></div>';
+    list.innerHTML=html;
+    return;
+  }
+  var qs2=Q.filter(function(q){return mcFilter===0||q.c===mcFilter;});
+  var done=qs2.filter(function(q){return save.mc[q.n]!==undefined;});
+  var right2=done.filter(function(q){return save.mc[q.n]===q.a;}).length;
+  var pct=qs2.length?Math.round(done.length/qs2.length*100):0;
+  stats.innerHTML='<span>Đã làm '+done.length+'/'+qs2.length+' · đúng '+right2+'</span><span class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span><button class="btn ghost" type="button" id="mcReset">Làm lại phần này</button>';
+  list.innerHTML=qs2.map(function(q){var p=save.mc[q.n];return qHtml(q,p,p!==undefined);}).join("");
+}
+$("#mcChips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-f]");if(!b)return;
+  var v=b.getAttribute("data-f");
+  mcFilter=(v==="exam")?"exam":parseInt(v,10);
+  if(mcFilter==="exam")newExam();
+  renderMC();window.scrollTo(0,0);
+});
+$("#mcList").addEventListener("click",function(e){
+  var o=e.target.closest(".opt");
+  if(o&&!o.disabled){
+    var n=parseInt(o.getAttribute("data-q"),10),i=parseInt(o.getAttribute("data-o"),10);
+    if(mcFilter==="exam"){exam.pick[n]=i;var y=window.scrollY;renderMC();window.scrollTo(0,y);}
+    else{save.mc[n]=i;persist();var y2=window.scrollY;renderMC();window.scrollTo(0,y2);}
+    return;
+  }
+  if(e.target.id==="examSubmit"){exam.done=true;renderMC();window.scrollTo(0,0);}
+  if(e.target.id==="examNew"){newExam();renderMC();window.scrollTo(0,0);}
+});
+$("#mcStats").addEventListener("click",function(e){
+  if(e.target.id==="mcReset"){
+    Q.forEach(function(q){if(mcFilter===0||q.c===mcFilter)delete save.mc[q.n];});
+    persist();renderMC();
+  }
+});
+
+/* ===== TỰ LUẬN ===== */
+var tlFilter=0;
+function tlChips(){
+  var h='<button class="chip" type="button" data-t="0" aria-pressed="'+(tlFilter===0)+'">Tất cả<small>'+tlDone(0)+'/'+TLQ.length+'</small></button>';
+  CH.forEach(function(c){
+    var tot=TLQ.filter(function(q){return q.c===c.id;}).length;
+    h+='<button class="chip" type="button" data-t="'+c.id+'" aria-pressed="'+(tlFilter===c.id)+'">Chương '+c.id+' · '+c.short+'<small>'+tlDone(c.id)+'/'+tot+'</small></button>';
+  });
+  $("#tlChips").innerHTML=h;
+}
+function tlDone(ch){return TLQ.filter(function(q){return (ch===0||q.c===ch)&&save.tl[q.n];}).length;}
+function renderTL(){
+  tlChips();
+  var qs=TLQ.filter(function(q){return tlFilter===0||q.c===tlFilter;});
+  var d=qs.filter(function(q){return save.tl[q.n];}).length;
+  var pct=qs.length?Math.round(d/qs.length*100):0;
+  $("#tlStats").innerHTML='<span>Đã làm '+d+'/'+qs.length+' bài</span><span class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span>';
+  var open={};
+  document.querySelectorAll("#tlList details[open]").forEach(function(el){open[el.getAttribute("data-k")]=1;});
+  $("#tlList").innerHTML=qs.map(function(q){
+    return '<article class="tl"><div class="meta"><span class="qn">Bài '+q.n+'</span><span class="tg">Chương '+q.c+' · '+CH[q.c-1].short+'</span></div>'+
+    '<p class="st">'+q.q+'</p>'+(q.fig?'<div class="fig">'+FIG[q.fig]+'</div>':'')+
+    '<details data-k="h'+q.n+'"'+(open["h"+q.n]?' open':'')+'><summary>Gợi ý</summary><div class="body"><p>'+q.h+'</p></div></details>'+
+    '<details data-k="s'+q.n+'"'+(open["s"+q.n]?' open':'')+'><summary>Lời giải</summary><div class="body">'+q.s+'<div class="final">Đáp số: '+q.f+'</div></div></details>'+
+    '<label class="done"><input type="checkbox" data-n="'+q.n+'"'+(save.tl[q.n]?' checked':'')+'> Đã làm</label></article>';
+  }).join("");
+}
+$("#tlChips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-t]");if(!b)return;
+  tlFilter=parseInt(b.getAttribute("data-t"),10);renderTL();window.scrollTo(0,0);
+});
+$("#tlList").addEventListener("change",function(e){
+  var c=e.target.closest("input[data-n]");if(!c)return;
+  var n=c.getAttribute("data-n");
+  if(c.checked)save.tl[n]=1;else delete save.tl[n];
+  persist();
+  var y=window.scrollY;renderTL();window.scrollTo(0,y);
+});
+
+renderTheory();calc();renderMC();renderTL();route();
+})();
+</script>
+
+</body></html>
