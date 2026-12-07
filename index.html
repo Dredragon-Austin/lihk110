@@ -110,15 +110,53 @@ details .body p{margin:6px 0}
 .final{font-weight:600;background:var(--ok-soft);border-radius:8px;padding:8px 12px;margin-top:8px}
 .done{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:10px;min-height:32px}
 .done input{width:18px;height:18px}
+.mk-a{fill:var(--accent)}.mk-g{fill:var(--ok)}.mk-r{fill:var(--bad)}
+.flow{display:grid;margin:0 0 22px}
+.flow .step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;gap:2px;min-width:0}
+.flow .step .tg{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.flow .step b{font-family:var(--f-head);font-size:16px}
+.flow .step .d{color:var(--muted);font-size:14px}
+.flow .arr{text-align:center;color:var(--accent);font-size:20px;line-height:1.5}
+.flow .back{font-size:14px;color:var(--muted);margin-top:10px}
+.diagwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:6px 0 4px}
+.diag{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 10px 8px;min-width:0}
+.diag svg{width:100%;height:auto;display:block}
+.diag figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.diag svg text{fill:var(--fg);font-family:var(--f-body);font-size:11px}
+.diag svg .sm{font-size:10px;fill:var(--muted)}
+.diag svg .t-a{fill:var(--accent);font-weight:600}
+.diag svg .t-g{fill:var(--ok);font-weight:600}
+.diag svg .t-r{fill:var(--bad);font-weight:600}
+.diag svg .ax{stroke:var(--fg);stroke-width:1.4;fill:none}
+.diag svg .ln{stroke:var(--accent);stroke-width:2;fill:none}
+.diag svg .gd{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.diag svg .wl{stroke:var(--muted);stroke-width:3;fill:none}
+.diag svg .ar{stroke:var(--accent);stroke-width:2;fill:none}
+.diag svg .arg{stroke:var(--ok);stroke-width:2;fill:none}
+.diag svg .arr2{stroke:var(--bad);stroke-width:2;fill:none}
+.diag svg .dot{fill:var(--fg)}
+.diag svg .blk{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.diag svg .wat{fill:var(--accent-soft);opacity:.75}
+.diag svg .shade{fill:var(--accent-soft);stroke:none}
+.proofs{display:grid;gap:8px}
+details.proof{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:2px 14px;margin:0}
+details.proof summary{color:var(--fg)}
+details.proof .body p{margin:8px 0}
+p.m{font-family:var(--f-mono);font-size:14px;line-height:1.7;background:var(--code);padding:6px 10px;border-radius:6px;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:13px}
 @media (max-width:560px){ul.fm li{grid-template-columns:minmax(0,1fr)}.chapter{padding:16px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<marker id="mA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mk-a" d="M0 0L8 4L0 8z"/></marker>
+<marker id="mG" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mk-g" d="M0 0L8 4L0 8z"/></marker>
+<marker id="mR" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mk-r" d="M0 0L8 4L0 8z"/></marker>
+</defs></svg>
 <header class="top"><div class="wrap">
   <div class="eyebrow">Kiểm tra cuối kỳ 1 · Năm học 2026 – 2027</div>
   <h1>Ôn tập Vật lý 10</h1>
-  <p>Tổng hợp kiến thức theo 5 chương của đề cương, kèm 96 câu trắc nghiệm có giải thích và 23 bài tự luận có lời giải.</p>
+  <p>Tổng hợp kiến thức theo 5 chương của đề cương, kèm sơ đồ, cách tính ra từng công thức, 96 câu trắc nghiệm có giải thích và 23 bài tự luận có lời giải.</p>
 </div></header>
 
 <nav class="tabs" aria-label="Các phần"><div class="wrap">
@@ -130,7 +168,20 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
 <main class="wrap">
   <section id="v-kien-thuc" hidden>
     <h2>Tổng hợp kiến thức</h2>
-    <p class="lead">Chọn chương để nhảy tới. Công thức dùng g ≈ 10 m/s² trừ khi đề cho khác.</p>
+    <p class="lead">Bắt đầu với sơ đồ giải bài, rồi chọn chương để nhảy tới. Mỗi chương có sơ đồ minh họa và phần “Cách tính ra công thức” để hiểu công thức từ đâu ra. Dùng g ≈ 10 m/s² trừ khi đề cho khác.</p>
+    <h3 style="margin-top:6px">Sơ đồ giải một bài lực – chuyển động</h3>
+    <div class="flow">
+      <div class="step"><span class="tg">Chương 4 · 5</span><b>1. Vẽ và gọi tên các lực</b><span class="d">Trọng lực P, phản lực N, lực căng T, ma sát F_ms, lực đẩy Archimedes F_A, lực kéo F.</span></div>
+      <div class="arr" aria-hidden="true">↓</div>
+      <div class="step"><span class="tg">Chương 2</span><b>2. Chọn trục Ox, Oy và tổng hợp lực</b><span class="d">Phân tích lực xiên, chiếu lên từng trục, rồi cộng đại số: ΣFₓ và ΣF_y.</span></div>
+      <div class="arr" aria-hidden="true">↓</div>
+      <div class="step"><span class="tg">Chương 3</span><b>3. Áp dụng định luật II Newton</b><span class="d">a = ΣF / m. Vật cân bằng hoặc chuyển động đều thì ΣF = 0.</span></div>
+      <div class="arr" aria-hidden="true">↓</div>
+      <div class="step"><span class="tg">Chương 1</span><b>4. Dùng công thức động học</b><span class="d">v = v₀ + at ; d = v₀t + ½at² ; v² − v₀² = 2ad để tìm v, d hoặc t.</span></div>
+      <div class="arr" aria-hidden="true">↓</div>
+      <div class="step"><span class="tg">Kiểm tra</span><b>5. Đổi đơn vị và thử lại</b><span class="d">Đổi km/h, tấn, g/cm³ về đơn vị SI. Kiểm tra dấu của a và đơn vị của kết quả.</span></div>
+      <p class="back">Bài cho chuyển động và hỏi lực: đi ngược sơ đồ, từ bước 4 tìm a, rồi F = ma, rồi tách ra từng lực.</p>
+    </div>
     <div class="chips" id="thChips"></div>
     <div class="calc">
       <b>Tính nhanh hợp lực hai lực đồng quy</b>
@@ -216,6 +267,78 @@ var FIG={
  tl3:'<svg viewBox="0 0 320 170" role="img" aria-label="Đèn treo ở giữa dây AB"><path class="wl" d="M20 20V70M300 20V70"/><path class="gd" d="M20 40H300"/><path class="ln" d="M20 40L160 100L300 40"/><circle class="dot" cx="160" cy="112" r="11"/><text x="8" y="14">A</text><text x="296" y="14">B</text><text x="52" y="38">α</text></svg>',
  tl4:'<svg viewBox="0 0 280 190" role="img" aria-label="Đèn treo vào giá đỡ gồm hai thanh AB và AC"><path class="wl" d="M40 20V140"/><path class="ln" d="M40 30L170 140M40 140H170"/><circle class="dot" cx="170" cy="156" r="10"/><text x="26" y="16">C</text><text x="26" y="158">B</text><text x="176" y="136">A</text><text x="52" y="52">α</text></svg>'
 };
+
+/* ===== SƠ ĐỒ MINH HỌA ===== */
+var DG={
+ d1:'<svg viewBox="0 0 360 210" role="img" aria-label="Đồ thị v theo t, diện tích dưới đồ thị là độ dịch chuyển"><path class="shade" d="M50 170V110L290 50V170Z"/><path class="ax" d="M50 180V15M40 170H335"/><path class="ln" d="M50 110L290 50"/><path class="gd" d="M50 110H290M290 50V170"/><text x="56" y="20">v</text><text x="308" y="186">t (s)</text><text x="22" y="114">v₀</text><text x="287" y="186">t</text><text x="226" y="42" class="t-a">v = v₀ + at</text><text x="132" y="148" class="t-a">v₀·t</text><text x="180" y="100" class="t-g">½·a·t²</text><text x="62" y="92" class="sm">độ dốc = a</text><text x="60" y="205" class="sm">d = diện tích hình thang = v₀t + ½at²</text></svg>',
+ d2:'<svg viewBox="0 0 360 235" role="img" aria-label="Quỹ đạo của vật ném ngang"><path class="ax" d="M20 190H345"/><path class="wl" d="M20 40H70V190"/><path class="ln" d="M70 40Q195 40 320 190"/><path class="ar" marker-end="url(#mA)" d="M70 40H130"/><circle class="dot" cx="195" cy="77.5" r="3"/><path class="ar" marker-end="url(#mA)" d="M195 77.5H245"/><path class="arg" marker-end="url(#mG)" d="M195 77.5V127.5"/><path class="ar" marker-end="url(#mA)" d="M70 207H318"/><text x="36" y="120">h</text><text x="78" y="32" class="t-a">v₀</text><text x="212" y="68" class="t-a">vₓ = v₀</text><text x="202" y="124" class="t-g">v_y = gt</text><text x="150" y="226">L = v₀·t</text><text x="150" y="16" class="sm">Ngang: x = v₀t (chuyển động đều)</text><text x="150" y="29" class="sm">Đứng: y = ½gt² (rơi tự do)</text></svg>',
+ d3:'<svg viewBox="0 0 360 220" role="img" aria-label="Quy tắc hình bình hành tổng hợp hai lực"><path class="gd" d="M200 170L271 86M131 86L271 86M131 86V170"/><path class="ar" marker-end="url(#mA)" d="M60 170H198"/><path class="ar" marker-end="url(#mA)" d="M60 170L129 88"/><path class="arg" marker-end="url(#mG)" d="M60 170L269 87"/><path class="ax" d="M90 170A30 30 0 0 0 79 147"/><circle class="dot" cx="60" cy="170" r="2.5"/><text x="98" y="158">α</text><text x="160" y="188" class="t-a">F₁</text><text x="82" y="124" class="t-a">F₂</text><text x="196" y="104" class="t-g">F (hợp lực)</text><text x="136" y="132" class="sm">F₂ sinα</text><text x="62" y="188" class="sm">F₂ cosα</text><text x="60" y="210" class="sm">Fₓ = F₁ + F₂cosα ; F_y = F₂sinα</text></svg>',
+ d4:'<svg viewBox="0 0 360 220" role="img" aria-label="Phân tích trọng lực trên mặt phẳng nghiêng"><path d="M30 190L290 40V190Z" style="fill:var(--surface);stroke:var(--muted);stroke-width:2"/><g transform="translate(177.2 105) rotate(-30)"><rect class="blk" x="-22" y="-44" width="44" height="44"/></g><path class="gd" d="M166 156L136 103.5M166 156L196.5 138.5"/><path class="ar" marker-end="url(#mA)" d="M166 86V154"/><path class="arg" marker-end="url(#mG)" d="M166 86L137 103"/><path class="arg" marker-end="url(#mG)" d="M166 86L195 137"/><path class="ax" d="M70 190A40 40 0 0 0 65 170"/><text x="78" y="184">α</text><text x="174" y="110" class="sm">α</text><text x="172" y="170" class="t-a">P</text><text x="30" y="108" class="t-g">Pₜ = P·sinα</text><text x="204" y="156" class="t-g">Pₙ = P·cosα</text></svg>',
+ d5:'<svg viewBox="0 0 360 210" role="img" aria-label="Gia tốc theo lực với hai khối lượng khác nhau"><path class="ax" d="M50 180V20M40 170H335"/><path class="ln" d="M50 170L300 42"/><path class="arg" d="M50 170L300 118"/><path class="gd" d="M200 170V93M200 93H50M200 144H50"/><text x="56" y="20">a</text><text x="324" y="186">F</text><text x="256" y="38" class="t-a">m nhỏ</text><text x="256" y="112" class="t-g">m lớn</text><text x="22" y="97">a₁</text><text x="22" y="148">a₂</text><text x="196" y="186">F</text><text x="50" y="204" class="sm">a = F/m: a tỉ lệ thuận F, tỉ lệ nghịch m</text></svg>',
+ d6:'<svg viewBox="0 0 360 190" role="img" aria-label="Lực và phản lực giữa hai vật"><rect class="blk" x="90" y="70" width="80" height="60"/><rect class="blk" x="170" y="70" width="80" height="60"/><text x="124" y="105">A</text><text x="204" y="105">B</text><path class="ar" marker-end="url(#mA)" d="M170 86H262"/><path class="arg" marker-end="url(#mG)" d="M170 114H78"/><text x="176" y="58" class="t-a">F_AB: A tác dụng lên B</text><text x="40" y="146" class="t-g">F_BA: B tác dụng lên A</text><text x="30" y="170" class="sm">Cùng phương, cùng độ lớn, ngược chiều</text><text x="30" y="184" class="sm">Đặt lên hai vật khác nhau nên không cân bằng</text></svg>',
+ d7:'<svg viewBox="0 0 360 210" role="img" aria-label="Các lực tác dụng lên vật trượt trên mặt ngang"><path class="ax" d="M30 140H340"/><rect class="blk" x="150" y="90" width="60" height="50"/><circle class="dot" cx="180" cy="115" r="2.5"/><path class="ar" marker-end="url(#mA)" d="M180 115V48"/><path class="ar" marker-end="url(#mA)" d="M180 115V182"/><path class="ar" marker-end="url(#mA)" d="M210 115H300"/><path class="arr2" marker-end="url(#mR)" d="M150 115H80"/><text x="188" y="58" class="t-a">N</text><text x="188" y="178" class="t-a">P = mg</text><text x="262" y="106" class="t-a">F</text><text x="64" y="106" class="t-r">F_ms = μN</text><text x="20" y="22" class="sm">Oy: N − P = 0 ⇒ N = mg</text><text x="20" y="36" class="sm">Ox: F − F_ms = m·a</text></svg>',
+ d8:'<svg viewBox="0 0 360 210" role="img" aria-label="Kéo vật bằng lực xiên góc α"><path class="ax" d="M30 140H340"/><rect class="blk" x="150" y="90" width="60" height="50"/><circle class="dot" cx="180" cy="115" r="2.5"/><path class="gd" d="M180 115H258M258 115V70"/><path class="ar" marker-end="url(#mA)" d="M180 115L256 71"/><path class="ar" marker-end="url(#mA)" d="M180 115V84"/><path class="ar" marker-end="url(#mA)" d="M180 115V188"/><path class="arr2" marker-end="url(#mR)" d="M150 115H74"/><path class="ax" d="M210 115A30 30 0 0 0 206 100"/><text x="214" y="109" class="sm">α</text><text x="262" y="64" class="t-a">F</text><text x="214" y="132" class="sm">F cosα</text><text x="264" y="98" class="sm">F sinα</text><text x="172" y="76" text-anchor="end" class="t-a">N = P − F sinα</text><text x="188" y="184" class="t-a">P</text><text x="70" y="106" class="t-r">F_ms</text></svg>',
+ d9:'<svg viewBox="0 0 360 250" role="img" aria-label="Chênh lệch áp suất tạo ra lực đẩy Archimedes"><rect class="wat" x="20" y="50" width="320" height="190"/><path class="ax" d="M20 50H340"/><rect class="blk" x="130" y="90" width="100" height="90"/><path class="gd" d="M60 90H130M230 90H300M60 180H130M230 180H300M300 50V90M60 50V180"/><path class="arr2" marker-end="url(#mR)" d="M180 60V89"/><path class="arg" marker-end="url(#mG)" d="M180 232V181"/><text x="24" y="44" class="sm">mặt thoáng</text><text x="306" y="74">h₁</text><text x="66" y="120">h₂</text><text x="188" y="76" class="t-r">F₁ = ρgh₁S</text><text x="188" y="214" class="t-g">F₂ = ρgh₂S</text><text x="30" y="246" class="t-a">F_A = F₂ − F₁ = ρg(h₂ − h₁)S = ρgV</text></svg>',
+ d10:'<svg viewBox="0 0 360 210" role="img" aria-label="Các lực lên vật treo ở lực kế khi nhúng trong nước"><rect class="wat" x="20" y="90" width="320" height="115"/><path class="ax" d="M20 90H340"/><path class="wl" d="M180 14V100"/><rect class="blk" x="150" y="100" width="60" height="50"/><path class="ar" marker-end="url(#mA)" d="M168 125V74"/><path class="arg" marker-end="url(#mG)" d="M192 125V96"/><path class="arr2" marker-end="url(#mR)" d="M180 150V204"/><text x="96" y="76" class="t-a">F = 3,2 N</text><text x="200" y="88" class="t-g">F_A = 1,8 N</text><text x="188" y="190" class="t-r">P = 5 N</text><text x="24" y="30" class="sm">Cân bằng: F + F_A = P</text><text x="24" y="44" class="sm">Ví dụ Bài 13</text></svg>'
+};
+
+/* ===== SƠ ĐỒ + CÁCH TÍNH RA CÔNG THỨC THEO CHƯƠNG ===== */
+function M(s){return '<p class="m">'+s+'</p>';}
+var EXTRA={
+1:{d:[["d1","Độ dịch chuyển bằng diện tích dưới đồ thị v–t, độ dốc của đồ thị là gia tốc."],["d2","Ném ngang là chuyển động đều theo phương ngang cộng với rơi tự do theo phương đứng."]],
+ p:[
+ ["Đổi km/h sang m/s","<p>36 km/h = 36 000 m / 3600 s = 10 m/s. Tổng quát 1 km/h = 1000/3600 m/s = 1/3,6 m/s. Vì vậy chia cho 3,6 để đổi sang m/s và nhân với 3,6 để đổi ngược lại.</p>"],
+ ["Vận tốc: v = v₀ + at","<p>Gia tốc là độ tăng vận tốc sau mỗi giây:</p>"+M("a = (v − v₀) / t")+"<p>Nhân hai vế với t rồi chuyển v₀ sang vế phải:</p>"+M("v = v₀ + a·t")+"<p>Vì a không đổi nên đồ thị v–t là một đường thẳng, độ dốc của đường thẳng đó là a.</p>"],
+ ["Độ dịch chuyển: d = v₀t + ½at²","<p>Trong mỗi khoảng thời gian rất nhỏ Δt, vật đi được v·Δt, bằng diện tích một dải hẹp dưới đồ thị v–t. Cộng mọi dải lại, độ dịch chuyển bằng diện tích dưới đồ thị (hình vẽ phía trên).</p><p>Hình thang có hai đáy v₀ và v, chiều cao t:</p>"+M("d = (v₀ + v)/2 · t")+"<p>Thay v = v₀ + at:</p>"+M("d = (2v₀ + at)/2 · t = v₀t + ½at²")+"<p>Cách nhìn khác: hình chữ nhật cao v₀ có diện tích v₀t, cộng với tam giác đáy t, cao at có diện tích ½·t·at = ½at².</p>"],
+ ["Công thức không có thời gian: v² − v₀² = 2ad","<p>Từ v = v₀ + at suy ra t = (v − v₀)/a. Thay vào d = (v₀ + v)/2 · t:</p>"+M("d = (v₀ + v)(v − v₀) / (2a) = (v² − v₀²) / (2a)")+"<p>Nhân chéo ta được v² − v₀² = 2·a·d. Dùng khi đề cho quãng đường mà không cho thời gian (Bài 5, 9, 20).</p>"],
+ ["Quãng đường đi được trong giây thứ n","<p>Giây thứ n là khoảng từ t = n − 1 đến t = n. Lấy độ dịch chuyển đến hết giây n trừ độ dịch chuyển đến hết giây n − 1:</p>"+M("Δs = [v₀n + ½an²] − [v₀(n−1) + ½a(n−1)²]")+M("Δs = v₀ + ½a(2n − 1) = v₀ + a(n − ½)")+"<p>Nếu v₀ = 0 thì Δs = a(n − ½), nên quãng đường các giây liên tiếp tỉ lệ 1 : 3 : 5 : … (Câu 8).</p>"],
+ ["Chuyển động chậm dần đến lúc dừng","<p>Dừng hẳn nghĩa là v = 0. Từ v = v₀ + at và v² − v₀² = 2ad:</p>"+M("t = v₀ / |a| ; d = v₀² / (2|a|)")+"<p>Với quãng đường s cuối cùng trước khi dừng, đảo chiều thời gian: vật như chạy nhanh dần từ nghỉ, nên s = ½|a|t² và t = √(2s/|a|). Câu 58: s = 4 m, |a| = 2 m/s² cho t = 2 s.</p>"],
+ ["Ném ngang: thời gian rơi, tầm xa, tốc độ chạm đất","<p>Bỏ qua lực cản, lực duy nhất là trọng lực (thẳng đứng). Chuyển động tách thành hai phần độc lập:</p>"+M("Ox: không có lực ngang ⇒ a = 0 ⇒ x = v₀·t, vₓ = v₀")+M("Oy: v₀y = 0, a = g ⇒ y = ½g·t², v_y = g·t")+"<p>Chạm đất khi y = h:</p>"+M("h = ½g·t² ⇒ t = √(2h/g) ; L = v₀·t")+"<p>Hai thành phần vận tốc vuông góc nhau, theo định lý Pythagoras:</p>"+M("v = √(vₓ² + v_y²) = √(v₀² + (g·t)²)")]
+ ]},
+2:{d:[["d3","Hợp lực là đường chéo của hình bình hành dựng trên hai lực."],["d4","Phân tích trọng lực thành thành phần dọc mặt dốc và vuông góc mặt dốc."]],
+ p:[
+ ["Hợp lực hai lực: F² = F₁² + F₂² + 2F₁F₂cosα","<p>Đặt F₁ dọc trục Ox, F₂ hợp với F₁ góc α (hình vẽ). Chiếu lên hai trục:</p>"+M("Fₓ = F₁ + F₂·cosα ; F_y = F₂·sinα")+"<p>Độ lớn hợp lực theo Pythagoras:</p>"+M("F² = Fₓ² + F_y² = F₁² + 2F₁F₂cosα + F₂²cos²α + F₂²sin²α")+"<p>Vì cos²α + sin²α = 1 nên:</p>"+M("F² = F₁² + F₂² + 2F₁F₂·cosα")+"<p>Cách khác: dùng định lý hàm cos trong tam giác của hình bình hành, góc đối diện F là 180° − α và cos(180° − α) = −cosα, ra cùng kết quả.</p>"],
+ ["Các trường hợp đặc biệt và giới hạn của F","<p>Thay các góc đặc biệt vào công thức trên:</p>"+M("α = 0°: F² = (F₁ + F₂)²  ⇒ F = F₁ + F₂")+M("α = 90°: cosα = 0 ⇒ F = √(F₁² + F₂²)")+M("α = 180°: F² = (F₁ − F₂)²  ⇒ F = |F₁ − F₂|")+"<p>Vì −1 ≤ cosα ≤ 1 nên F² nằm giữa (F₁ − F₂)² và (F₁ + F₂)²:</p>"+M("|F₁ − F₂| ≤ F ≤ F₁ + F₂")+"<p>Ví dụ Câu 20: 9 N và 12 N cho 3 N ≤ F ≤ 21 N.</p>"],
+ ["Hai lực bằng nhau: F = 2F₁cos(α/2)","<p>Với F₁ = F₂ ta có:</p>"+M("F² = 2F₁² + 2F₁²cosα = 2F₁²(1 + cosα)")+"<p>Dùng công thức 1 + cosα = 2cos²(α/2):</p>"+M("F² = 4F₁²cos²(α/2) ⇒ F = 2F₁·cos(α/2)")],
+ ["Phân tích trọng lực: Pₜ = P·sinα, Pₙ = P·cosα","<p>Chọn Ox dọc mặt dốc, Oy vuông góc mặt dốc. Góc giữa P⃗ và Pₙ bằng góc nghiêng α (hai góc có cạnh tương ứng vuông góc nhau). Trong tam giác vuông tạo bởi P, Pₜ, Pₙ (P là cạnh huyền):</p>"+M("Pₜ = P·sinα (cạnh đối) ; Pₙ = P·cosα (cạnh kề)")+"<p>Câu 29: P = 1·9,8 N, α = 60° nên Pₙ = 9,8·0,5 = 4,9 N. Vì vật không chuyển động vuông góc mặt dốc nên phản lực N = Pₙ.</p>"],
+ ["Đèn treo ở trung điểm dây: T = P / (2sinα)","<p>Hai nửa dây đối xứng nên lực căng bằng nhau, T₁ = T₂ = T, mỗi nửa dây hợp với phương ngang góc α. Đèn đứng yên nên ΣF = 0, chiếu lên hai trục:</p>"+M("Ox: T·cosα − T·cosα = 0 (tự cân bằng)")+M("Oy: 2T·sinα − P = 0 ⇒ T = P / (2·sinα)")+"<p>Bài 3: α = 30° cho T = 100/(2·0,5) = 100 N; α = 60° cho T = 100/(2·0,866) ≈ 57,7 N. Góc α càng nhỏ, dây càng căng.</p>"],
+ ["Giá đỡ hai thanh AB, AC: T = P/cosα, N = P·tanα","<p>Xét điểm A, gọi α là góc giữa thanh AC và phương thẳng đứng. Các lực: P xuống, lực kéo T dọc AC, lực đẩy N dọc AB (nằm ngang). Cân bằng:</p>"+M("Oy: T·cosα = P ⇒ T = P / cosα")+M("Ox: N = T·sinα = P·tanα")+"<p>Bài 4: P = 3 N, α = 60° nên N = 3·tan60° = 3√3 ≈ 5,2 N. Theo định luật III, lực đèn tác dụng lên thanh AB cũng có độ lớn đó.</p>"]
+ ]},
+3:{d:[["d5","Đồ thị a theo F là đường thẳng qua gốc, khối lượng càng lớn thì đường càng thoải."],["d6","Lực và phản lực luôn đi thành cặp và đặt lên hai vật khác nhau."]],
+ p:[
+ ["Định luật II: a = F/m","<p>Thí nghiệm cho hai quy luật. Cùng một vật, lực tăng k lần thì gia tốc tăng k lần: a ∝ F. Cùng một lực, vật có khối lượng lớn hơn thì gia tốc nhỏ hơn: a ∝ 1/m. Gộp hai quy luật:</p>"+M("a = k·F/m")+"<p>Người ta chọn đơn vị lực sao cho k = 1: 1 N là lực làm vật 1 kg có gia tốc 1 m/s², tức 1 N = 1 kg·m/s². Khi đó a = F/m hay F = m·a.</p><p>Ví dụ Câu 36: 20 N cho 0,4 m/s² thì 50 N (gấp 2,5 lần) cho 0,4·2,5 = 1 m/s².</p>"],
+ ["Định luật I là trường hợp ΣF = 0","<p>Nếu ΣF = 0 thì a = ΣF/m = 0, nghĩa là vận tốc không đổi: vật đứng yên hoặc chuyển động thẳng đều. Đây là lý do khi mất hết lực, vật vẫn giữ vận tốc cũ (Câu 40) và hành khách chúi về trước khi xe phanh (Câu 39).</p>"],
+ ["Hai vật: a = a₁a₂ / (a₁ + a₂)","<p>Cùng một lực F truyền gia tốc a₁ cho m₁ và a₂ cho m₂, nên:</p>"+M("m₁ = F/a₁ ; m₂ = F/a₂")+"<p>Với vật m = m₁ + m₂:</p>"+M("a = F/(m₁ + m₂) = 1 / (1/a₁ + 1/a₂) = a₁a₂ / (a₁ + a₂)")+"<p>Câu 55: a₁ = 2, a₂ = 6 cho a = 12/8 = 1,5 m/s². Bài 17: a₁ = 2, a₂ = 3 cho a = 6/5 = 1,2 m/s².</p>"],
+ ["Va chạm hai vật: m_A·|Δv_A| = m_B·|Δv_B|","<p>Theo định luật III, F⃗_AB = −F⃗_BA, và hai lực tồn tại trong cùng khoảng thời gian Δt. Viết F = m·a = m·Δv/Δt:</p>"+M("m_A·Δv_A/Δt = − m_B·Δv_B/Δt ⇒ m_A·Δv_A = − m_B·Δv_B")+"<p>Lấy độ lớn: m_A·|Δv_A| = m_B·|Δv_B|. Chú ý Δv = v_sau − v_trước. Câu 66: xe A từ +1 m/s về −0,1 m/s nên |Δv_A| = 1,1 m/s, xe B từ 0 lên 0,55 m/s. Vậy m_A·1,1 = 0,2·0,55 và m_A = 0,1 kg.</p>"],
+ ["Chuyển động chậm dần đều: hợp lực ngược chiều chuyển động","<p>Chậm dần đều thì a ngược chiều v và có độ lớn không đổi. Vì F⃗ = m·a⃗ nên hợp lực cùng hướng với gia tốc, tức ngược chiều chuyển động, và có độ lớn m·|a| không đổi (Câu 47).</p>"],
+ ["Quy trình từ lực đến quãng đường","<p>Bài cho lực rồi hỏi quãng đường hoặc vận tốc luôn đi qua gia tốc:</p>"+M("F ⟶ a = F/m ⟶ v = v₀ + at ; d = v₀t + ½at²")+"<p>Ví dụ Câu 34: a = 2/1 = 2 m/s², s = ½·2·2² = 4 m. Ngược lại, bài cho chuyển động rồi hỏi lực thì tìm a trước, rồi F = ma (Bài 5, 19, 20).</p>"]
+ ]},
+4:{d:[["d7","Các lực tác dụng lên vật trượt trên mặt ngang, chiếu lên Ox và Oy."],["d8","Kéo xiên góc α: lực kéo tách thành F cosα kéo ngang và F sinα nâng vật lên."]],
+ p:[
+ ["Trên mặt ngang: N = mg","<p>Vật không chuyển động theo phương thẳng đứng nên a_y = 0. Chiếu lên Oy:</p>"+M("N − P = 0 ⇒ N = P = m·g")+"<p>Chỉ đúng khi không có lực xiên hay lực đứng nào khác (Câu 61).</p>"],
+ ["Lực ma sát trượt: F_ms = μN","<p>Thí nghiệm cho thấy lực ma sát trượt tỉ lệ với áp lực N của vật lên mặt tiếp xúc và không phụ thuộc diện tích tiếp xúc. Hệ số tỉ lệ μ chỉ phụ thuộc vật liệu và tình trạng hai bề mặt:</p>"+M("F_ms = μ·N")+"<p>Câu 83: μ = 0,1, m = 2 kg nên F_ms = 0,1·2·10 = 2 N.</p>"],
+ ["Kéo vật theo phương ngang: a = (F − μmg)/m","<p>Chiếu lên Ox (chiều chuyển động), định luật II cho ΣFₓ = m·a:</p>"+M("F − F_ms = m·a ⇒ a = (F − μ·m·g) / m")+"<p>Câu 84: F_ms = 0,35·55·9,8 = 188,65 N nên a = (220 − 188,65)/55 ≈ 0,57 m/s².</p>"],
+ ["Trượt xuống mặt nghiêng: a = g(sinα − μcosα)","<p>Chọn Ox dọc dốc hướng xuống, Oy vuông góc mặt dốc. Từ phân tích trọng lực: Pₜ = mg·sinα, Pₙ = mg·cosα. Chiếu lên hai trục:</p>"+M("Oy: N − mg·cosα = 0 ⇒ N = mg·cosα ⇒ F_ms = μ·mg·cosα")+M("Ox: mg·sinα − μ·mg·cosα = m·a")+"<p>Khối lượng m rút gọn hai vế:</p>"+M("a = g·(sinα − μ·cosα)")+"<p>Gia tốc không phụ thuộc khối lượng. Vật chỉ trượt được khi tanα > μ. Bài 7: a = 9,8·(0,5 − 0,3·0,866) ≈ 2,35 m/s².</p>"],
+ ["Trượt tắt dần trên mặt ngang: s = v₀²/(2μg)","<p>Sau khi không còn lực kéo, lực duy nhất theo phương ngang là ma sát hướng ngược chiều chuyển động:</p>"+M("−μ·m·g = m·a ⇒ a = −μ·g")+"<p>Dừng lại khi v = 0, dùng v² − v₀² = 2as:</p>"+M("s = v₀² / (2·μ·g)")+"<p>Câu 81: v₀ = 10 m/s, μ = 0,1, g = 10 m/s² cho s = 100/(2·0,1·10) = 50 m.</p>"],
+ ["Kéo xiên góc α để vật chuyển động đều","<p>Lực kéo F xiên lên trên góc α so với phương ngang. Tách F thành Fₓ = F·cosα (kéo ngang) và F_y = F·sinα (nâng vật lên, làm giảm áp lực). Chuyển động đều nên ΣF = 0:</p>"+M("Oy: N + F·sinα = mg ⇒ N = mg − F·sinα")+M("Ox: F·cosα = μ·N = μ(mg − F·sinα)")+"<p>Gom các số hạng chứa F về một vế:</p>"+M("F = μ·m·g / (cosα + μ·sinα)")+"<p>Bài 11: μ = 0,2, m = 10 kg, α = 45° cho F = 19,6/(0,707 + 0,141) ≈ 23,1 N.</p>"]
+ ]},
+5:{d:[["d9","Áp suất ở mặt dưới lớn hơn mặt trên, hiệu hai áp lực chính là lực đẩy Archimedes."],["d10","Vật treo ở lực kế khi nhúng trong nước chịu ba lực cân bằng nhau."]],
+ p:[
+ ["Từ áp suất chất lỏng đến F_A = ρgV","<p>Áp suất ở độ sâu h trong chất lỏng là p = ρ·g·h. Xét khối hộp đáy S, cao h₂ − h₁ nhúng hoàn toàn (mặt trên ở độ sâu h₁, mặt dưới ở độ sâu h₂). Các áp lực lên bốn mặt bên bằng nhau từng cặp và triệt tiêu. Còn lại hai lực theo phương đứng:</p>"+M("Mặt trên (hướng xuống): F₁ = p₁·S = ρ·g·h₁·S")+M("Mặt dưới (hướng lên): F₂ = p₂·S = ρ·g·h₂·S")+"<p>Hợp lực hướng lên chính là lực đẩy Archimedes:</p>"+M("F_A = F₂ − F₁ = ρ·g·(h₂ − h₁)·S = ρ·g·V")+"<p>Vì ρ·V là khối lượng phần chất lỏng bị chiếm chỗ nên F_A bằng trọng lượng phần chất lỏng đó. Công thức không chứa độ sâu hay chất làm vật, nên F_A không phụ thuộc hai yếu tố này (Câu 87).</p>"],
+ ["Số chỉ lực kế: F_A = P − F","<p>Vật treo ở lực kế và nhúng trong nước đứng yên nên ΣF = 0. Lực kế kéo lên F, nước đẩy lên F_A, trọng lực kéo xuống P:</p>"+M("F + F_A = P ⇒ F_A = P − F")+"<p>Bài 13: P = 5 N, F = 3,2 N nên F_A = 1,8 N. Số chỉ lực kế giảm đi một lượng đúng bằng F_A (Câu 93).</p>"],
+ ["Thể tích vật và trọng lượng thực từ lực đẩy","<p>Từ F_A = d·V với d = ρ·g là trọng lượng riêng của nước (10 000 N/m³):</p>"+M("V = F_A / d = (P − F) / d")+M("P = F + F_A = F + d·V")+"<p>Câu 92: F_A = 2,13 − 1,83 = 0,3 N nên V = 0,3/10 000 = 3·10⁻⁵ m³ = 30 cm³. Câu 96: F_A = 10 000·0,5·10⁻³ = 5 N nên P = 5 + 5 = 10 N.</p>"],
+ ["Vật nổi cân bằng: x = m/(ρS)","<p>Khối hộp đáy S nổi, chiều cao phần chìm x. Cân bằng nên F_A = P:</p>"+M("ρ·g·(S·x) = m·g ⇒ x = m / (ρ·S)")+"<p>Bài 15: x = 0,16/(1000·40·10⁻⁴) = 0,04 m = 4 cm, phần nhô lên là 10 − 4 = 6 cm.</p>"],
+ ["Đổi đơn vị thể tích và khối lượng riêng","<p>1 dm = 0,1 m nên 1 dm³ = (0,1)³ m³ = 10⁻³ m³. 1 cm = 0,01 m nên 1 cm³ = 10⁻⁶ m³.</p><p>1 g/cm³ = 10⁻³ kg / 10⁻⁶ m³ = 10³ kg/m³. Trọng lượng riêng d = ρ·g, với nước d = 1000·10 = 10 000 N/m³.</p>"]
+ ]}
+};
+function dgHtml(c){
+  var e=EXTRA[c];if(!e)return "";
+  return '<h3>Sơ đồ minh họa</h3><div class="diagwrap">'+e.d.map(function(x){return '<figure class="diag">'+DG[x[0]]+'<figcaption>'+x[1]+'</figcaption></figure>';}).join("")+'</div>';
+}
+function pfHtml(c){
+  var e=EXTRA[c];if(!e)return "";
+  return '<h3>Cách tính ra công thức</h3><div class="proofs">'+e.p.map(function(x){return '<details class="proof"><summary>'+x[0]+'</summary><div class="body">'+x[1]+'</div></details>';}).join("")+'</div>';
+}
 
 /* ===== TRẮC NGHIỆM (ch, câu, đề, đáp án, đáp án đúng, giải thích, hình) ===== */
 var Q=[
@@ -369,8 +492,8 @@ function renderTheory(){
   box.innerHTML=TH.map(function(t){
     var c=CH[t.c-1];
     return '<article class="chapter" id="th'+t.c+'"><div class="tag">Chương '+t.c+'</div><h2>'+c.name+'</h2><p class="lead">'+t.intro+'</p>'+
-    '<h3>Công thức cần nhớ</h3><ul class="fm">'+t.f.map(function(f){return '<li><span class="fl">'+f[0]+'</span><code class="f">'+f[1]+'</code></li>';}).join("")+'</ul>'+
-    '<h3>Ghi nhớ</h3><ul class="pts">'+t.n.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+
+    dgHtml(t.c)+'<h3>Công thức cần nhớ</h3><ul class="fm">'+t.f.map(function(f){return '<li><span class="fl">'+f[0]+'</span><code class="f">'+f[1]+'</code></li>';}).join("")+'</ul>'+
+    pfHtml(t.c)+'<h3>Ghi nhớ</h3><ul class="pts">'+t.n.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+
     '<div class="trap"><b>Chỗ hay sai</b><ul>'+t.t.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>'+
     '<div class="go">'+t.go+'</div></article>';
   }).join("");
