@@ -11,6 +11,7 @@
   --accent:#1b57c9; --accent-fg:#ffffff; --accent-soft:#e3ecfb;
   --ok:#0f7a5a; --ok-soft:#dcf2ea; --bad:#b3302a; --bad-soft:#fae3e1;
   --grid:rgba(27,87,201,.10); --code:#eef2f8;
+  --c1:#1b57c9; --c2:#b5521b; --c3:#0f7a5a; --c4:#8a3fb5; --c5:#0a7d92;
   --f-head:'Lexend','Be Vietnam Pro',system-ui,sans-serif;
   --f-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
   --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -20,6 +21,7 @@
     --bg:#0e1520; --surface:#162130; --fg:#e5ecf4; --muted:#9bacbf; --line:#2a3a4d;
     --accent:#7aa8ff; --accent-fg:#0b1422; --accent-soft:#1b2c49;
     --ok:#4ccaa0; --ok-soft:#10332a; --bad:#ff8f86; --bad-soft:#3a201e;
+    --c1:#7aa8ff; --c2:#ff9d66; --c3:#4ccaa0; --c4:#d19bff; --c5:#4cd0e6;
     --grid:rgba(122,168,255,.10); --code:#1d2b3c; color-scheme:dark;
   }
 }
@@ -27,6 +29,7 @@
   --bg:#0e1520; --surface:#162130; --fg:#e5ecf4; --muted:#9bacbf; --line:#2a3a4d;
   --accent:#7aa8ff; --accent-fg:#0b1422; --accent-soft:#1b2c49;
   --ok:#4ccaa0; --ok-soft:#10332a; --bad:#ff8f86; --bad-soft:#3a201e;
+  --c1:#7aa8ff; --c2:#ff9d66; --c3:#4ccaa0; --c4:#d19bff; --c5:#4cd0e6;
   --grid:rgba(122,168,255,.10); --code:#1d2b3c; color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -143,6 +146,95 @@ details.proof{background:var(--bg);border:1px solid var(--line);border-radius:10
 details.proof summary{color:var(--fg)}
 details.proof .body p{margin:8px 0}
 p.m{font-family:var(--f-mono);font-size:14px;line-height:1.7;background:var(--code);padding:6px 10px;border-radius:6px;overflow-wrap:anywhere}
+/* ===== Học thuộc · Luyện dạng · Thi thử ===== */
+.ch1{--cc:var(--c1)}.ch2{--cc:var(--c2)}.ch3{--cc:var(--c3)}.ch4{--cc:var(--c4)}.ch5{--cc:var(--c5)}
+.chip.c1{border-left:4px solid var(--c1)}.chip.c2{border-left:4px solid var(--c2)}.chip.c3{border-left:4px solid var(--c3)}.chip.c4{border-left:4px solid var(--c4)}.chip.c5{border-left:4px solid var(--c5)}
+.chapter.ch1,.chapter.ch2,.chapter.ch3,.chapter.ch4,.chapter.ch5{border-left:5px solid var(--cc)}
+.chapter.ch1 .tag,.chapter.ch2 .tag,.chapter.ch3 .tag,.chapter.ch4 .tag,.chapter.ch5 .tag{color:var(--cc)}
+.chapter .btn.ghost{display:inline-block;margin-top:12px;text-decoration:none;color:var(--cc);border-color:var(--cc)}
+.btn{display:inline-block;text-decoration:none;text-align:center}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.mn{display:block;font-size:14px;color:var(--muted);font-style:italic}
+.boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 16px}
+.bx{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center}
+.bx b{display:block;font-family:var(--f-head);font-size:18px}
+.bx span{font-size:12px;color:var(--muted)}
+.fc{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--cc,var(--accent));border-radius:12px;padding:18px;margin:0 0 16px}
+.fc-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--cc,var(--accent));letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.fc-q{font-family:var(--f-head);font-size:18px;line-height:1.45;margin:0 0 14px;text-wrap:balance}
+.fc-a{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin:0 0 14px;display:grid;gap:8px}
+.fc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.sh-t{font-family:var(--f-head);font-weight:600;font-size:14px;color:var(--cc);margin-bottom:6px}
+.sh-r{display:grid;gap:3px;width:100%;text-align:left;font:inherit;background:transparent;color:inherit;border:0;border-top:1px solid var(--line);padding:10px 0;cursor:pointer;min-height:44px}
+.sh-r:first-of-type{border-top:0}
+.sh-n{font-weight:600;font-size:14px}
+.sh-r.hid code,.sh-r.hid .mn{filter:blur(7px);user-select:none}
+.nd{display:grid;gap:10px}
+.nd-r{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:12px;padding:12px 14px}
+.nd-k{font-size:14px;color:var(--muted)}
+.nd-d{display:grid;gap:4px;min-width:0}
+.nd-r .btn{justify-self:start;min-height:36px;padding:6px 14px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 16px 10px;margin:0 0 12px}
+.plan h3{margin:12px 0 4px}
+.pl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.pl input{margin-top:5px;width:18px;height:18px;flex:none}
+.dl{display:grid;gap:12px}
+.dc{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.dc-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;color:var(--cc,var(--accent));letter-spacing:.06em;text-transform:uppercase}
+.dc-p{font-size:13px;color:var(--muted)}
+.dc-n{font-family:var(--f-head);font-size:16px}
+.dc .bar i{background:var(--cc)}
+.dc-b{display:flex;gap:8px;flex-wrap:wrap}
+.dc-b .btn{min-height:38px;padding:7px 16px}
+.back-l{display:inline-block;font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;padding:6px 0;margin:0 0 8px;cursor:pointer;text-decoration:none}
+.pr{border-top:5px solid var(--cc);background:var(--surface);border-radius:12px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px}
+.pr-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pr-m{font-size:12px;color:var(--muted);font-weight:600}
+.pr h2{margin:6px 0 10px}
+.mnb{background:color-mix(in srgb,var(--cc) 14%,var(--surface));border-radius:10px;padding:10px 14px;font-size:15px;margin:0 0 14px}
+.mnb span{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cc);margin-bottom:2px}
+.pq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.pq-t{font-size:13px;font-weight:600;color:var(--cc);margin-bottom:4px}
+.pq-q{margin:0 0 12px;font-size:16px}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.ans input{font:inherit;font-size:16px;flex:1 1 120px;min-width:0;max-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);min-height:42px}
+.ans input[readonly]{background:var(--ok-soft);border-color:var(--ok)}
+.un{color:var(--muted);font-size:14px}
+.fb{padding:10px 14px;border-radius:10px;margin:0 0 12px;font-size:15px}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.no{background:var(--bad-soft);color:var(--bad)}
+.hint{border-left:4px solid var(--cc);background:var(--surface);padding:8px 12px;border-radius:0 8px 8px 0;margin:0 0 10px;font-size:15px}
+.hint span,.sol .s span{display:block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--cc)}
+.sol{display:grid;gap:8px;margin:0 0 12px}
+.sol .s{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;overflow-wrap:anywhere}
+.sol .fin{background:var(--ok-soft);border-color:var(--ok)}
+.pq-b{display:flex;gap:8px;flex-wrap:wrap}
+.mg{display:grid;grid-template-columns:44px repeat(10,minmax(0,1fr));gap:3px;align-items:center}
+.mg-l{font-size:11px;color:var(--muted)}
+.mc{font:inherit;font-size:11px;min-width:0;height:30px;padding:0;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;cursor:pointer}
+.mc.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.mc.no{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.mc.cur{outline:2px solid var(--fg);outline-offset:1px}
+.exbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:15;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 14px}
+.exbar b{font-family:var(--f-mono);font-size:18px}
+.exbar b.low{color:var(--bad)}
+.exl{display:grid;gap:12px;margin:0 0 16px}
+.exq{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:12px;padding:12px 14px}
+.exq .ans{margin:0}
+.pc{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:10px;align-items:center;margin:0 0 8px;font-size:14px}
+.pc .bar i{background:var(--cc)}
+.exr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px;margin:0 0 8px}
+.exr.ok summary{color:var(--ok)}.exr.no summary{color:var(--bad)}
+@media (max-width:480px){.pc{grid-template-columns:minmax(0,1fr) 44px}.pc .bar{grid-column:1/-1;order:3}}
+@media (min-width:640px){.nd-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center}.dl{grid-template-columns:1fr 1fr}}
+.stats>div{display:grid;gap:0}
+.stats>div b{font-family:var(--f-head);font-size:22px;color:var(--fg);line-height:1.2}
+.stats>div span{font-size:12px}
+.bar{width:100%;flex:none}
 footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:13px}
 @media (max-width:560px){ul.fm li{grid-template-columns:minmax(0,1fr)}.chapter{padding:16px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -156,13 +248,16 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
 <header class="top"><div class="wrap">
   <div class="eyebrow">Kiểm tra cuối kỳ 1 · Năm học 2026 – 2027</div>
   <h1>Ôn tập Vật lý 10</h1>
-  <p>Tổng hợp kiến thức theo 5 chương của đề cương, kèm sơ đồ, cách tính ra từng công thức, 96 câu trắc nghiệm có giải thích và 23 bài tự luận có lời giải.</p>
+  <p>Kiến thức 5 chương kèm sơ đồ và cách tính ra công thức, thẻ nhớ và thần chú để học thuộc, 2200 bài luyện theo 22 dạng (mỗi dạng 10 bài, mỗi bài 10 biến thể), đề cương 96 câu trắc nghiệm, 23 bài tự luận và thi thử bấm giờ.</p>
 </div></header>
 
 <nav class="tabs" aria-label="Các phần"><div class="wrap">
   <a href="#kien-thuc" data-view="kien-thuc">Kiến thức</a>
-  <a href="#trac-nghiem" data-view="trac-nghiem">Trắc nghiệm</a>
-  <a href="#tu-luan" data-view="tu-luan">Tự luận</a>
+  <a href="#hoc-thuoc" data-view="hoc-thuoc">Học thuộc</a>
+  <a href="#luyen-dang" data-view="luyen-dang">Luyện dạng</a>
+  <a href="#trac-nghiem" data-view="trac-nghiem">Đề cương TN</a>
+  <a href="#tu-luan" data-view="tu-luan">Đề cương TL</a>
+  <a href="#thi-thu" data-view="thi-thu">Thi thử</a>
 </div></nav>
 
 <main class="wrap">
@@ -195,12 +290,28 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
     <div id="theory"></div>
   </section>
 
+  <section id="v-hoc-thuoc" hidden>
+    <h2>Học thuộc</h2>
+    <div id="htBody"></div>
+  </section>
+
+  <section id="v-luyen-dang" hidden>
+    <h2>Luyện theo dạng</h2>
+    <p class="lead">22 dạng, mỗi dạng 10 bài, mỗi bài 10 biến thể với số liệu khác nhau (2200 bài). Mỗi bài giải theo bốn dòng: nhận dạng, công thức, thế số, đáp số.</p>
+    <div id="ldBody"></div>
+  </section>
+
   <section id="v-trac-nghiem" hidden>
     <h2>Luyện tập trắc nghiệm</h2>
     <p class="lead">Chọn đáp án để xem đúng sai và lời giải ngay. Kết quả được lưu trên trình duyệt này.</p>
     <div class="chips" id="mcChips"></div>
     <div class="stats" id="mcStats"></div>
     <div id="mcList"></div>
+  </section>
+
+  <section id="v-thi-thu" hidden>
+    <h2>Thi thử bấm giờ</h2>
+    <div id="ttBody"></div>
   </section>
 
   <section id="v-tu-luan" hidden>
@@ -472,9 +583,10 @@ var TLQ=[
 ];
 
 /* ===== ĐIỀU HƯỚNG ===== */
-var VIEWS=["kien-thuc","trac-nghiem","tu-luan"];
+var VIEWS=["kien-thuc","hoc-thuoc","luyen-dang","trac-nghiem","tu-luan","thi-thu"];
 function route(){
   var h=(location.hash||"").replace("#","");
+  if(h.indexOf("d-")===0)h="luyen-dang";
   if(VIEWS.indexOf(h)<0)h="kien-thuc";
   VIEWS.forEach(function(v){
     $("#v-"+v).hidden=(v!==h);
@@ -491,11 +603,11 @@ function renderTheory(){
   chips.innerHTML=CH.map(function(c){return '<button class="chip" type="button" data-th="'+c.id+'">Chương '+c.id+' · '+c.short+'</button>';}).join("");
   box.innerHTML=TH.map(function(t){
     var c=CH[t.c-1];
-    return '<article class="chapter" id="th'+t.c+'"><div class="tag">Chương '+t.c+'</div><h2>'+c.name+'</h2><p class="lead">'+t.intro+'</p>'+
+    return '<article class="chapter ch'+t.c+'" id="th'+t.c+'"><div class="tag">Chương '+t.c+'</div><h2>'+c.name+'</h2><p class="lead">'+t.intro+'</p>'+
     dgHtml(t.c)+'<h3>Công thức cần nhớ</h3><ul class="fm">'+t.f.map(function(f){return '<li><span class="fl">'+f[0]+'</span><code class="f">'+f[1]+'</code></li>';}).join("")+'</ul>'+
     pfHtml(t.c)+'<h3>Ghi nhớ</h3><ul class="pts">'+t.n.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+
     '<div class="trap"><b>Chỗ hay sai</b><ul>'+t.t.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>'+
-    '<div class="go">'+t.go+'</div></article>';
+    '<div class="go">'+t.go+'</div><a class="btn ghost" href="#luyen-dang" data-ch="'+t.c+'">Luyện các dạng của chương '+t.c+'</a></article>';
   }).join("");
   chips.addEventListener("click",function(e){
     var b=e.target.closest("[data-th]");if(!b)return;
@@ -642,6 +754,702 @@ $("#tlList").addEventListener("change",function(e){
 });
 
 renderTheory();calc();renderMC();renderTL();route();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* ===== BỘ SINH BÀI: 22 dạng x 10 bài x 10 biến thể ===== */
+var D=[],FAILS=0;
+function RNG(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+function mkR(seed){var q=RNG(seed);return{f:q,p:function(a){return a[Math.floor(q()*a.length)];},i:function(a,b){return a+Math.floor(q()*(b-a+1));}};}
+function fm(x,d){d=d===undefined?2:d;var k=Math.pow(10,d),y=Math.round(x*k)/k;if(Object.is(y,-0))y=0;var s=String(y);if(s.indexOf('e')>=0)s=y.toFixed(d);return s.replace('-','−').replace('.',',');}
+function isn(x,d){var k=Math.pow(10,d===undefined?2:d);return Math.abs(x*k-Math.round(x*k))<1e-7;}
+function until(gen,ok){var o;for(var i=0;i<80;i++){o=gen();if(ok(o))return o;}FAILS++;return o;}
+function P(q,a,u,work,form){return{q:q,a:a,u:u,work:work,form:form};}
+function add(o){D.push(o);}
+var VEH=['Ô tô','Xe máy','Xe tải','Xe buýt'];
+var TR=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[20,21,29],[7,24,25],[12,16,20]];
+var AN={30:{s:0.5,c:0.866},37:{s:0.6,c:0.8},45:{s:0.707,c:0.707},53:{s:0.8,c:0.6},60:{s:0.866,c:0.5}};
+function ani(al){var o=AN[al];return 'lấy sin'+al+'° = '+fm(o.s,3)+' ; cos'+al+'° = '+fm(o.c,3);}
+function an(al){var o=AN[al];return '(lấy sin'+al+'° = '+fm(o.s,3)+' ; cos'+al+'° = '+fm(o.c,3)+')';}
+var DEG=180/Math.PI;
+var LIQ=[['nước',1000],['dầu',800],['nước muối',1200],['xăng',700]];
+
+/* ---------- CHƯƠNG 1 ---------- */
+add({id:'gia-toc',ch:1,name:'Tìm gia tốc',cue:'Đề cho vận tốc (hoặc quãng đường) và thời gian, hỏi gia tốc a.',form:'a = (v − v₀) / t',mn:'Gia tốc = vận tốc thay đổi bao nhiêu trong 1 giây.',g:[
+function(r){var v=r.p([5,10,15,20,25]),t=r.p([5,10,20,25]),a=v/t;return P(r.p(VEH)+' bắt đầu chạy từ trạng thái nghỉ, chuyển động nhanh dần đều và đạt '+fm(v*3.6,0)+' km/h sau '+t+' s. Tính gia tốc (m/s²).',a,'m/s²',['Đổi '+fm(v*3.6,0)+' km/h = '+v+' m/s','a = ('+v+' − 0)/'+t+' = '+fm(a)+' m/s²']);},
+function(r){var v0=r.p([2,3,4,5,6,8,10]),a=r.p([0.2,0.25,0.4,0.5,0.8,1,1.5,2]),t=r.p([5,10,20]),v=v0+a*t;return P('Một vật đang chuyển động thẳng với tốc độ '+v0+' m/s thì tăng tốc đều; sau '+t+' s tốc độ là '+fm(v)+' m/s. Tính gia tốc.',a,'m/s²',['a = (v − v₀)/t = ('+fm(v)+' − '+v0+')/'+t+' = '+fm(a)+' m/s²']);},
+function(r){var pr=r.p([[72,36],[54,18],[72,0],[36,0],[90,54],[108,72],[54,36],[72,54]]),t=r.p([5,10,20,25]),dv=(pr[1]-pr[0])/3.6,a=dv/t;return P(r.p(VEH)+' đang chạy '+pr[0]+' km/h thì hãm phanh, chậm dần đều; sau '+t+' s tốc độ còn '+pr[1]+' km/h. Tính gia tốc (m/s²), chọn chiều dương cùng chiều chuyển động.',a,'m/s²',['v₀ = '+fm(pr[0]/3.6)+' m/s ; v = '+fm(pr[1]/3.6)+' m/s','a = ('+fm(pr[1]/3.6)+' − '+fm(pr[0]/3.6)+')/'+t+' = '+fm(a)+' m/s² (âm vì chậm dần)']);},
+function(r){var v=r.p([36,54,72,90,108]),m=r.p([1,2]),t=60*m,a=v/3.6/t;return P('Tàu điện rời ga từ trạng thái nghỉ, nhanh dần đều và đạt '+v+' km/h sau '+m+' phút. Tính độ lớn gia tốc (m/s²), làm tròn 2 chữ số thập phân.',a,'m/s²',['t = '+m+' phút = '+t+' s ; v = '+fm(v/3.6)+' m/s','a = '+fm(v/3.6)+'/'+t+' ≈ '+fm(a)+' m/s²']);},
+function(r){var x=r.p([2,3,4,5,6,8]),y=r.p([0.5,1,1.5,2,2.5,3,4]);return P('Một vật chuyển động thẳng có phương trình độ dịch chuyển d = '+x+'t + '+fm(y)+'t² (d: m, t: s). Tính gia tốc của vật.',2*y,'m/s²',['So với d = v₀t + ½at²: v₀ = '+x+' m/s và ½a = '+fm(y),'⇒ a = 2·'+fm(y)+' = '+fm(2*y)+' m/s²'],'d = v₀t + ½at²  ⇒  a = 2 × (hệ số của t²)');},
+function(r){var t1=r.p([2,3,4,5]),dt=r.p([4,5,6,10]),v1=r.p([3,4,5,6,8]),a=r.p([0.5,1,1.5,2,2.5]),t2=t1+dt,v2=v1+a*dt;return P('Một vật chuyển động thẳng nhanh dần đều. Tại t₁ = '+t1+' s vận tốc là '+v1+' m/s; tại t₂ = '+t2+' s vận tốc là '+fm(v2)+' m/s. Tính gia tốc.',a,'m/s²',['a = (v₂ − v₁)/(t₂ − t₁) = ('+fm(v2)+' − '+v1+')/('+t2+' − '+t1+') = '+fm(a)+' m/s²'],'a = Δv / Δt');},
+function(r){var v0=r.p([12,15,18,20,24,30]),a=r.p([0.5,1,1.5,2,2.5,3]),ts=[2,3,4,5,6].filter(function(t){return a*t<v0;}),t=r.p(ts),v=v0-a*t;return P('Xe đang chạy '+v0+' m/s thì chuyển động chậm dần đều, sau '+t+' s tốc độ còn '+fm(v)+' m/s. Tính độ lớn gia tốc của xe.',a,'m/s²',['|a| = |v − v₀|/t = |'+fm(v)+' − '+v0+'|/'+t+' = '+fm(a)+' m/s²']);},
+function(r){var a=r.p([0.5,1,1.5,2,2.5,4]),t=r.p([4,5,6,8,10]),d=0.5*a*t*t;return P('Một vật bắt đầu chuyển động nhanh dần đều từ trạng thái nghỉ, đi được '+fm(d)+' m trong '+t+' s. Tính gia tốc.',a,'m/s²',['v₀ = 0 nên d = ½at² ⇒ a = 2d/t²','a = 2·'+fm(d)+'/'+t+'² = '+fm(a)+' m/s²'],'d = ½at²  ⇒  a = 2d / t²');},
+function(r){var o=until(function(){var v0=r.p([5,10]),v=r.p([15,20,25]),d=r.p([50,100,125,200,250]);return{v0:v0,v:v,d:d,a:(v*v-v0*v0)/(2*d)};},function(o){return isn(o.a,3);});return P('Ô tô tăng tốc đều, tốc độ tăng từ '+o.v0+' m/s lên '+o.v+' m/s trên quãng đường '+o.d+' m. Tính gia tốc (m/s²).',o.a,'m/s²',['a = (v² − v₀²)/(2d) = ('+o.v+'² − '+o.v0+'²)/(2·'+o.d+') = '+fm(o.a,3)+' m/s²'],'v² − v₀² = 2ad  ⇒  a = (v² − v₀²)/(2d)');},
+function(r){var o=until(function(){var a=r.p([-1,-0.5,0.5,1,2]),t=r.p([4,5,10]),v0=r.p([6,8,10,12]);return{a:a,t:t,v0:v0,v:v0+a*t};},function(o){return o.v>=0;});return P('Đồ thị v–t của một vật là đoạn thẳng đi qua điểm (0 s; '+o.v0+' m/s) và điểm ('+o.t+' s; '+fm(o.v)+' m/s). Tính gia tốc của vật (chiều dương là chiều chuyển động).',o.a,'m/s²',['Gia tốc = độ dốc đồ thị = (v − v₀)/t = ('+fm(o.v)+' − '+o.v0+')/'+o.t+' = '+fm(o.a)+' m/s²'],'a = độ dốc của đồ thị v–t');}
+]});
+
+add({id:'van-toc',ch:1,name:'Vận tốc và thời gian',cue:'Đề cho a, t (và v₀) rồi hỏi vận tốc v; hoặc cho v rồi hỏi thời gian t.',form:'v = v₀ + a·t',mn:'Mới = Cũ + a nhân t.',g:[
+function(r){var a=r.p([0.5,1,1.5,2,2.5]),t=r.p([4,5,8,10,20]),v=a*t;return P('Một vật bắt đầu chuyển động nhanh dần đều từ nghỉ với gia tốc '+fm(a)+' m/s². Tính vận tốc sau '+t+' s.',v,'m/s',['v = v₀ + at = 0 + '+fm(a)+'·'+t+' = '+fm(v)+' m/s']);},
+function(r){var v0=r.p([2,3,5,8,10]),a=r.p([0.5,1,1.5,2,2.5]),t=r.p([4,5,8,10]),v=v0+a*t;return P(r.p(VEH)+' đang chạy '+v0+' m/s thì tăng tốc đều với gia tốc '+fm(a)+' m/s². Tính tốc độ sau '+t+' s.',v,'m/s',['v = v₀ + at = '+v0+' + '+fm(a)+'·'+t+' = '+fm(v)+' m/s']);},
+function(r){var v0=r.p([36,54,72,90]),a=r.p([0.5,1,1.5,2,2.5]),t=r.p([2,3,4,5,6,8].filter(function(t){return a*t<v0/3.6;})),v=v0/3.6-a*t;return P('Xe đang chạy '+v0+' km/h thì hãm phanh, chậm dần đều với gia tốc có độ lớn '+fm(a)+' m/s². Tính tốc độ (m/s) sau '+t+' s.',v,'m/s',['v₀ = '+fm(v0/3.6)+' m/s ; a = −'+fm(a)+' m/s²','v = v₀ + at = '+fm(v0/3.6)+' − '+fm(a)+'·'+t+' = '+fm(v)+' m/s']);},
+function(r){var v0=r.p([2,4,5,10]),a=r.p([0.5,1,2,2.5]),t=r.p([4,5,8,10]),v=v0+a*t;return P('Một vật chuyển động nhanh dần đều, tốc độ tăng từ '+v0+' m/s lên '+fm(v)+' m/s với gia tốc '+fm(a)+' m/s². Tính thời gian tăng tốc.',t,'s',['t = (v − v₀)/a = ('+fm(v)+' − '+v0+')/'+fm(a)+' = '+fm(t)+' s'],'v = v₀ + at  ⇒  t = (v − v₀)/a');},
+function(r){var o=until(function(){var v0=r.p([36,54,72,90,108]),a=r.p([1,1.5,2,2.5,4,5]);return{v0:v0,a:a,t:v0/3.6/a};},function(o){return isn(o.t,2);});return P(r.p(VEH)+' đang chạy '+o.v0+' km/h thì hãm phanh, chậm dần đều với gia tốc có độ lớn '+fm(o.a)+' m/s². Sau bao lâu xe dừng hẳn?',o.t,'s',['v₀ = '+fm(o.v0/3.6)+' m/s ; v = 0','t = v₀/|a| = '+fm(o.v0/3.6)+'/'+fm(o.a)+' = '+fm(o.t)+' s'],'v = 0  ⇒  t = v₀ / |a|');},
+function(r){var v0=r.p([18,36,54]),a=r.p([0.5,1,1.5,2]),t=r.p([5,10,20]),v=v0+3.6*a*t;return P('Xe đang chạy '+v0+' km/h thì tăng tốc đều với gia tốc '+fm(a)+' m/s² trong '+t+' s. Tính tốc độ cuối theo km/h.',v,'km/h',['v₀ = '+fm(v0/3.6)+' m/s ⇒ v = '+fm(v0/3.6)+' + '+fm(a)+'·'+t+' = '+fm(v0/3.6+a*t)+' m/s','Đổi ×3,6: '+fm(v)+' km/h']);},
+function(r){var v0=r.p([0,5,10]),a=r.p([0.05,0.1,0.2,0.25]),m=r.p([1,2,3]),t=60*m,v=v0+a*t;return P('Tàu điện đang chạy '+v0+' m/s thì tăng tốc đều với gia tốc '+fm(a)+' m/s² trong '+m+' phút. Tính tốc độ sau thời gian đó.',v,'m/s',['t = '+m+' phút = '+t+' s','v = v₀ + at = '+v0+' + '+fm(a)+'·'+t+' = '+fm(v)+' m/s']);},
+function(r){var x=r.p([3,4,5,6,8]),y=r.p([0.5,1,1.5,2,3]),T=r.p([3,4,5,8,10]),v=x+y*T;return P('Một vật chuyển động thẳng có phương trình vận tốc v = '+x+' + '+fm(y)+'t (v: m/s, t: s). Tính vận tốc tại t = '+T+' s.',v,'m/s',['Thay t = '+T+': v = '+x+' + '+fm(y)+'·'+T+' = '+fm(v)+' m/s']);},
+function(r){var v0=r.p([2,4,5]),a=r.p([1,2,2.5,3]),n=r.p([3,4,5,6,8]),v=v0+a*(n-1);return P('Một vật có vận tốc đầu '+v0+' m/s, chuyển động nhanh dần đều với gia tốc '+fm(a)+' m/s². Tính vận tốc tại ĐẦU giây thứ '+n+'.',v,'m/s',['Đầu giây thứ '+n+' = cuối giây thứ '+(n-1)+' ⇒ t = '+(n-1)+' s','v = '+v0+' + '+fm(a)+'·'+(n-1)+' = '+fm(v)+' m/s']);},
+function(r){var o=until(function(){var a1=r.p([1,2,2.5]),t1=r.p([5,8,10]),a2=r.p([1,2,2.5]),t2=r.p([2,3,4]);return{a1:a1,t1:t1,a2:a2,t2:t2,v:a1*t1-a2*t2};},function(o){return o.v>=0;});return P('Tàu rời ga từ nghỉ, tăng tốc với gia tốc '+fm(o.a1)+' m/s² trong '+o.t1+' s, rồi hãm phanh với gia tốc có độ lớn '+fm(o.a2)+' m/s² trong '+o.t2+' s. Tính tốc độ của tàu lúc cuối.',o.v,'m/s',['Giai đoạn 1: v₁ = '+fm(o.a1)+'·'+o.t1+' = '+fm(o.a1*o.t1)+' m/s','Giai đoạn 2: v = v₁ − a₂t₂ = '+fm(o.a1*o.t1)+' − '+fm(o.a2)+'·'+o.t2+' = '+fm(o.v)+' m/s'],'v = v₀ + at  (áp dụng lần lượt từng giai đoạn)');}
+]});
+
+add({id:'quang-duong',ch:1,name:'Quãng đường (độ dịch chuyển)',cue:'Đề hỏi quãng đường trong thời gian t, biết v₀ và a (hoặc ngược lại).',form:'d = v₀·t + ½·a·t²',mn:'Đi = Đều + Đà (nửa a t bình).',g:[
+function(r){var a=r.p([0.5,1,1.5,2,2.5]),t=r.p([4,6,8,10,20]),d=.5*a*t*t;return P(r.p(VEH)+' bắt đầu chạy từ nghỉ với gia tốc '+fm(a)+' m/s². Tính quãng đường đi được sau '+t+' s.',d,'m',['d = ½at² = ½·'+fm(a)+'·'+t+'² = '+fm(d)+' m']);},
+function(r){var v0=r.p([2,3,5,8,10]),a=r.p([0.5,1,1.5,2]),t=r.p([4,5,8,10]),d=v0*t+.5*a*t*t;return P('Một vật chuyển động nhanh dần đều với tốc độ đầu '+v0+' m/s, gia tốc '+fm(a)+' m/s². Tính quãng đường đi được trong '+t+' s.',d,'m',['d = v₀t + ½at² = '+v0+'·'+t+' + ½·'+fm(a)+'·'+t+'² = '+fm(d)+' m']);},
+function(r){var v0=r.p([18,36,54,72]),a=r.p([0.5,1,2]),t=r.p([5,10,20]),u=v0/3.6,d=u*t+.5*a*t*t;return P('Xe đang chạy '+v0+' km/h thì tăng tốc đều với gia tốc '+fm(a)+' m/s². Tính quãng đường xe đi được trong '+t+' s.',d,'m',['v₀ = '+fm(u)+' m/s','d = '+fm(u)+'·'+t+' + ½·'+fm(a)+'·'+t+'² = '+fm(d)+' m']);},
+function(r){var v0=r.p([10,15,20,25]),a=r.p([0.5,1,1.5,2]),t=r.p([4,5,8,10].filter(function(t){return true;}));while(a*t>v0)t=t-1;var d=v0*t-.5*a*t*t;return P('Ô tô đang chạy '+v0+' m/s thì hãm phanh, chậm dần đều với gia tốc có độ lớn '+fm(a)+' m/s². Tính quãng đường đi được trong '+t+' s đầu sau khi hãm.',d,'m',['d = v₀t − ½|a|t² = '+v0+'·'+t+' − ½·'+fm(a)+'·'+t+'² = '+fm(d)+' m']);},
+function(r){var x=r.p([3,4,5,6,8]),y=r.p([0.5,1,1.5,2,3]),T=r.p([4,5,8,10]),d=x*T+.5*y*T*T;return P('Một vật chuyển động thẳng có phương trình vận tốc v = '+x+' + '+fm(y)+'t (m/s). Tính quãng đường vật đi được trong '+T+' s đầu.',d,'m',['Từ v = v₀ + at: v₀ = '+x+' m/s, a = '+fm(y)+' m/s²','d = '+x+'·'+T+' + ½·'+fm(y)+'·'+T+'² = '+fm(d)+' m']);},
+function(r){var a=r.p([0.5,1,1.5,2,2.5]),v0=r.p([2,4,5,10]),t=r.p([4,5,8,10]),d=v0*t+.5*a*t*t;return P('Vật chuyển động nhanh dần đều với tốc độ đầu '+v0+' m/s, đi được '+fm(d)+' m trong '+t+' s. Tính gia tốc.',a,'m/s²',['d = v₀t + ½at² ⇒ a = 2(d − v₀t)/t²','a = 2·('+fm(d)+' − '+v0*t+')/'+t+'² = '+fm(a)+' m/s²']);},
+function(r){var a=r.p([0.5,1,1.5,2,2.5]),v0=r.p([2,4,5,10]),t=r.p([4,5,8,10]),d=v0*t+.5*a*t*t;return P('Vật chuyển động nhanh dần đều với gia tốc '+fm(a)+' m/s², đi được '+fm(d)+' m trong '+t+' s. Tính tốc độ ban đầu.',v0,'m/s',['d = v₀t + ½at² ⇒ v₀ = (d − ½at²)/t','v₀ = ('+fm(d)+' − '+fm(.5*a*t*t)+')/'+t+' = '+fm(v0)+' m/s']);},
+function(r){var a=r.p([0.5,1,2,2.5,4]),t1=r.p([2,3,4]),t2=t1+r.p([2,3,4]),d=.5*a*(t2*t2-t1*t1);return P('Vật bắt đầu chuyển động nhanh dần đều từ nghỉ với gia tốc '+fm(a)+' m/s². Tính quãng đường vật đi được từ thời điểm t = '+t1+' s đến t = '+t2+' s.',d,'m',['d = d(t₂) − d(t₁) = ½a(t₂² − t₁²)','= ½·'+fm(a)+'·('+t2+'² − '+t1+'²) = '+fm(d)+' m']);},
+function(r){var v1=r.p([4,6,8,10]),v2=v1+r.p([4,6,10]),t=r.p([5,10,20]),d=(v1+v2)/2*t;return P('Tàu tăng tốc đều, tốc độ tăng từ '+v1+' m/s lên '+v2+' m/s trong '+t+' s. Tính quãng đường tàu đi được.',d,'m',['Tốc độ trung bình = (v₁ + v₂)/2 = '+fm((v1+v2)/2)+' m/s','d = '+fm((v1+v2)/2)+'·'+t+' = '+fm(d)+' m'],'d = (v₀ + v)/2 · t  (diện tích hình thang)');},
+function(r){var v=r.p([10,12,15,20]),t1=r.p([4,5,10]),t2=r.p([10,20,30]),t3=r.p([4,5,10]),d=.5*v*t1+v*t2+.5*v*t3;return P('Đồ thị v–t của xe: tăng đều từ 0 đến '+v+' m/s trong '+t1+' s, giữ nguyên '+v+' m/s trong '+t2+' s, rồi giảm đều về 0 trong '+t3+' s. Tính tổng quãng đường xe đi được.',d,'m',['Quãng đường = diện tích dưới đồ thị','½·'+v+'·'+t1+' + '+v+'·'+t2+' + ½·'+v+'·'+t3+' = '+fm(d)+' m'],'d = diện tích dưới đồ thị v–t');}
+]});
+
+add({id:'v-binh',ch:1,name:'Không có thời gian (v² − v₀² = 2ad)',cue:'Đề KHÔNG cho thời gian; chỉ có v, v₀, a và quãng đường d.',form:'v² − v₀² = 2·a·d',mn:'Đề thiếu t: bình trừ bình bằng hai a đê.',g:[
+function(r){var o=until(function(){var v0=r.p([0,2,4,6,8,10]),v=r.p([10,12,14,15,16,18,20]),a=r.p([1,1.5,2,2.5,4]);return{v0:v0,v:v,a:a,d:(v*v-v0*v0)/(2*a)};},function(o){return isn(o.d,2)&&o.v>o.v0;});return P('Vật chuyển động nhanh dần đều với tốc độ đầu '+o.v0+' m/s và gia tốc '+fm(o.a)+' m/s². Sau khi đi được '+fm(o.d)+' m, tốc độ của vật là bao nhiêu?',o.v,'m/s',['v² = v₀² + 2ad = '+o.v0+'² + 2·'+fm(o.a)+'·'+fm(o.d)+' = '+fm(o.v*o.v),'v = '+fm(o.v)+' m/s']);},
+function(r){var o=until(function(){var v0=r.p([0,2,4,6,8,10]),v=r.p([10,12,14,15,16,18,20]),a=r.p([1,1.5,2,2.5,4]);return{v0:v0,v:v,a:a,d:(v*v-v0*v0)/(2*a)};},function(o){return isn(o.d,2)&&o.v>o.v0;});return P(r.p(VEH)+' tăng tốc đều với gia tốc '+fm(o.a)+' m/s², tốc độ tăng từ '+o.v0+' m/s lên '+o.v+' m/s. Tính quãng đường đã đi.',o.d,'m',['d = (v² − v₀²)/(2a) = ('+o.v+'² − '+o.v0+'²)/(2·'+fm(o.a)+') = '+fm(o.d)+' m']);},
+function(r){var o=until(function(){var v0=r.p([2,4,6,8,10]),v=r.p([12,14,15,16,18,20]),d=r.p([20,25,40,50,60,100]);return{v0:v0,v:v,d:d,a:(v*v-v0*v0)/(2*d)};},function(o){return isn(o.a,2);});return P('Tốc độ của xe tăng đều từ '+o.v0+' m/s lên '+o.v+' m/s trên quãng đường '+o.d+' m. Tính gia tốc.',o.a,'m/s²',['a = (v² − v₀²)/(2d) = ('+o.v+'² − '+o.v0+'²)/(2·'+o.d+') = '+fm(o.a)+' m/s²']);},
+function(r){var o=until(function(){var v0=r.p([2,4,6,8,10]),a=r.p([1,1.5,2,2.5,4]),d=r.p([10,20,25,30,40,50,60,75,100]),v=Math.sqrt(v0*v0+2*a*d);return{v0:v0,a:a,d:d,v:v};},function(o){return Math.abs(o.v-Math.round(o.v))<1e-9;});return P('Vật chuyển động nhanh dần đều với gia tốc '+fm(o.a)+' m/s². Sau khi đi được '+o.d+' m, tốc độ là '+fm(o.v)+' m/s. Tính tốc độ ban đầu.',o.v0,'m/s',['v₀² = v² − 2ad = '+fm(o.v)+'² − 2·'+fm(o.a)+'·'+o.d+' = '+fm(o.v0*o.v0),'v₀ = '+o.v0+' m/s']);},
+function(r){var o=until(function(){var v=r.p([4,6,8,10,12,15,20]),a=r.p([1,2,2.5,4,5]);return{v:v,a:a,d:v*v/(2*a)};},function(o){return isn(o.d,2);});return P('Vật bắt đầu chuyển động nhanh dần đều từ nghỉ với gia tốc '+fm(o.a)+' m/s². Tính tốc độ của vật sau khi đi được '+fm(o.d)+' m.',o.v,'m/s',['v² = 2ad = 2·'+fm(o.a)+'·'+fm(o.d)+' = '+fm(o.v*o.v),'v = '+fm(o.v)+' m/s'],'v² = 2ad  (v₀ = 0)');},
+function(r){var o=until(function(){var u=r.p([10,15,20,25,30]),a=r.p([2,2.5,4,5]);return{u:u,a:a,d:u*u/(2*a)};},function(o){return isn(o.d,2);});return P('Ô tô đang chạy '+fm(o.u*3.6,0)+' km/h thì hãm phanh, chậm dần đều với gia tốc có độ lớn '+fm(o.a)+' m/s². Tính quãng đường ô tô đi được cho đến khi dừng.',o.d,'m',['v₀ = '+o.u+' m/s ; v = 0','d = v₀²/(2|a|) = '+o.u+'²/(2·'+fm(o.a)+') = '+fm(o.d)+' m']);},
+function(r){var o=until(function(){var u=r.p([10,15,20,25,30]),d=r.p([20,25,40,50,75,100]);return{u:u,d:d,a:u*u/(2*d)};},function(o){return isn(o.a,2);});return P('Xe máy chạy '+fm(o.u*3.6,0)+' km/h thì hãm phanh, chậm dần đều và dừng lại sau khi đi được '+o.d+' m. Tính độ lớn gia tốc.',o.a,'m/s²',['v₀ = '+o.u+' m/s','|a| = v₀²/(2d) = '+o.u+'²/(2·'+o.d+') = '+fm(o.a)+' m/s²']);},
+function(r){var o=until(function(){var v0=r.p([2,4,5,6,8]),v=r.p([12,14,16,18,20]),d=r.p([100,200,400]);return{v0:v0,v:v,d:d,a:(v*v-v0*v0)/(2*d)};},function(o){return isn(o.a,2);});return P('Tàu bắt đầu xuống dốc với tốc độ '+o.v0+' m/s, chuyển động nhanh dần đều. Hết dốc dài '+o.d+' m, tốc độ là '+o.v+' m/s. Tính gia tốc của tàu trên dốc.',o.a,'m/s²',['a = (v² − v₀²)/(2d) = ('+o.v+'² − '+o.v0+'²)/(2·'+o.d+') = '+fm(o.a)+' m/s²']);},
+function(r){var k=r.p([2,3]),d1=r.p([10,20,25,50]),v1=r.p([4,5,6,8,10]);return P('Vật bắt đầu chuyển động nhanh dần đều từ nghỉ. Sau khi đi được '+d1+' m, vận tốc là '+v1+' m/s. Hỏi sau khi đi được '+k*k*d1+' m thì vận tốc là bao nhiêu?',k*v1,'m/s',['v² = 2ad ⇒ v tỉ lệ với √d','d tăng '+k*k+' lần ⇒ v tăng '+k+' lần','v = '+k+'·'+v1+' = '+k*v1+' m/s'],'v² = 2ad  ⇒  v ∝ √d');},
+function(r){var D0=r.p([20,40,60,80,100,200]),u=r.p([10,15,20]);return P('Xe chạy '+fm(u*3.6,0)+' km/h thì hãm phanh, chậm dần đều và dừng sau khi đi được '+D0+' m. Tính quãng đường xe đi được khi tốc độ giảm còn một nửa tốc độ ban đầu.',0.75*D0,'m',['Gọi a là gia tốc: D = v₀²/(2|a|)','Khi v = v₀/2: d = (v₀² − v₀²/4)/(2|a|) = ¾·D','d = 0,75·'+D0+' = '+fm(.75*D0)+' m'],'v² − v₀² = 2ad  (so sánh hai trường hợp)');}
+]});
+
+add({id:'ham-phanh',ch:1,name:'Hãm phanh đến lúc dừng',cue:'Xe hãm phanh, chậm dần đều, dừng hẳn: v = 0.',form:'t = v₀/|a|  ;  d = v₀²/(2|a|)',mn:'Dừng thì v bằng 0: t = v₀ chia a, d = v₀ bình chia hai a.',g:[
+function(r){var o=until(function(){var v0=r.p([36,54,72,90,108]),a=r.p([1,1.5,2,2.5,4,5]);return{v0:v0,a:a,t:v0/3.6/a};},function(o){return isn(o.t,2);});return P(r.p(VEH)+' chạy '+o.v0+' km/h thì hãm phanh với gia tốc có độ lớn '+fm(o.a)+' m/s². Tính thời gian từ lúc hãm đến khi dừng.',o.t,'s',['v₀ = '+fm(o.v0/3.6)+' m/s','t = v₀/|a| = '+fm(o.v0/3.6)+'/'+fm(o.a)+' = '+fm(o.t)+' s']);},
+function(r){var o=until(function(){var u=r.p([10,15,20,25,30]),a=r.p([2,2.5,4,5]);return{u:u,a:a,d:u*u/(2*a)};},function(o){return isn(o.d,2);});return P('Xe chạy '+fm(o.u*3.6,0)+' km/h thì hãm phanh với gia tốc có độ lớn '+fm(o.a)+' m/s². Tính quãng đường xe đi được đến khi dừng.',o.d,'m',['d = v₀²/(2|a|) = '+o.u+'²/(2·'+fm(o.a)+') = '+fm(o.d)+' m']);},
+function(r){var u=r.p([10,15,20,25]),t=r.p([4,6,8,10]),d=u*t/2;return P('Xe chạy với tốc độ '+u+' m/s thì hãm phanh, chậm dần đều và dừng sau khi đi được '+fm(d)+' m. Tính thời gian hãm.',t,'s',['Tốc độ trung bình = v₀/2 = '+fm(u/2)+' m/s','t = d/(v₀/2) = '+fm(d)+'/'+fm(u/2)+' = '+fm(t)+' s'],'d = (v₀/2)·t  ⇒  t = 2d/v₀');},
+function(r){var v0=r.p([36,54,72,90]),t=r.p([4,5,8,10]),u=v0/3.6,d=u*t/2;return P('Xe chạy '+v0+' km/h thì hãm phanh, chậm dần đều và dừng sau '+t+' s. Tính quãng đường hãm.',d,'m',['v₀ = '+fm(u)+' m/s','d = (v₀/2)·t = '+fm(u/2)+'·'+t+' = '+fm(d)+' m'],'d = (v₀/2)·t');},
+function(r){var a=r.p([0.5,1,1.5,2,2.5,3,4]),v0=r.p([10,15,20]);return P('Xe đang chạy '+v0+' m/s thì chuyển động chậm dần đều với gia tốc có độ lớn '+fm(a)+' m/s². Tính quãng đường xe đi được trong giây CUỐI CÙNG trước khi dừng.',a/2,'m',['Đảo chiều thời gian: giây cuối như giây đầu của chuyển động nhanh dần từ nghỉ','d = ½|a|·1² = ½·'+fm(a)+' = '+fm(a/2)+' m'],'giây cuối: d = ½|a|·1²');},
+function(r){var a=r.p([1,2,2.5,4,5]),t=r.p([1,2,3,4]),s=.5*a*t*t;return P('Xe hãm phanh, chậm dần đều với gia tốc có độ lớn '+fm(a)+' m/s². Tính thời gian xe đi hết '+fm(s)+' m CUỐI CÙNG trước khi dừng hẳn.',t,'s',['Đảo chiều thời gian: s = ½|a|t² ⇒ t = √(2s/|a|)','t = √(2·'+fm(s)+'/'+fm(a)+') = '+fm(t)+' s'],'s = ½|a|t²  ⇒  t = √(2s/|a|)');},
+function(r){var o=until(function(){var v0=r.p([20,25,30]),a=r.p([2,2.5,4,5]),td=v0/a,t=r.p([2,3,4,5]);return{v0:v0,a:a,t:t,td:td};},function(o){return o.t<o.td;});var v=o.v0-o.a*o.t;return P('Xe đang chạy '+o.v0+' m/s thì hãm phanh với gia tốc có độ lớn '+fm(o.a)+' m/s². Tính tốc độ của xe sau '+o.t+' s kể từ lúc hãm.',v,'m/s',['Thời gian dừng '+fm(o.td)+' s > '+o.t+' s nên xe còn chạy','v = v₀ − |a|t = '+o.v0+' − '+fm(o.a)+'·'+o.t+' = '+fm(v)+' m/s']);},
+function(r){var o=until(function(){var v0=r.p([10,15,20]),a=r.p([2,2.5,4,5]);return{v0:v0,a:a,td:v0/a,d:v0*v0/(2*a)};},function(o){return o.td<8&&isn(o.d,2);});return P('Xe đang chạy '+o.v0+' m/s thì hãm phanh với gia tốc có độ lớn '+fm(o.a)+' m/s². Tính quãng đường xe đi được trong 10 s kể từ lúc hãm. (Chú ý: xe dừng trước khi hết 10 s.)',o.d,'m',['Thời gian dừng: t = v₀/|a| = '+fm(o.td)+' s < 10 s ⇒ chỉ tính đến lúc dừng','d = v₀²/(2|a|) = '+o.v0+'²/(2·'+fm(o.a)+') = '+fm(o.d)+' m']);},
+function(r){var o=until(function(){var a=r.p([2,2.5,4,5]),m=r.p([800,1000,1200,1500,2000]),u=r.p([10,15,20,25]);return{a:a,m:m,u:u,F:a*m,d:u*u/(2*a)};},function(o){return isn(o.d,2);});return P('Ô tô khối lượng '+o.m+' kg chạy '+fm(o.u*3.6,0)+' km/h thì tắt máy và hãm phanh với lực hãm không đổi '+fm(o.F,0)+' N. Tính quãng đường ô tô đi được đến khi dừng.',o.d,'m',['a = F/m = '+fm(o.F,0)+'/'+o.m+' = '+fm(o.a)+' m/s²','d = v₀²/(2a) = '+o.u+'²/(2·'+fm(o.a)+') = '+fm(o.d)+' m'],'a = F/m  rồi  d = v₀²/(2a)');},
+function(r){var o=until(function(){var tr=r.p([0.5,1,1.5]),u=r.p([10,15,20,25]),a=r.p([2,2.5,4,5]);return{tr:tr,u:u,a:a,d:u*tr+u*u/(2*a)};},function(o){return isn(o.d,2);});return P('Tài xế đang lái xe '+fm(o.u*3.6,0)+' km/h thì thấy chướng ngại vật. Sau '+fm(o.tr)+' s phản ứng (xe vẫn chạy đều) mới đạp phanh, xe chậm dần đều với gia tốc có độ lớn '+fm(o.a)+' m/s². Tính tổng quãng đường từ lúc thấy chướng ngại vật đến khi dừng.',o.d,'m',['Giai đoạn phản ứng: d₁ = v·t = '+o.u+'·'+fm(o.tr)+' = '+fm(o.u*o.tr)+' m','Giai đoạn phanh: d₂ = v²/(2|a|) = '+fm(o.u*o.u/(2*o.a))+' m','d = d₁ + d₂ = '+fm(o.d)+' m']);}
+]});
+
+add({id:'giay-thu-n',ch:1,name:'Quãng đường trong giây thứ n',cue:'Đề hỏi quãng đường trong GIÂY THỨ n (khoảng từ t = n − 1 đến t = n).',form:'Δsₙ = v₀ + a·(n − ½)',mn:'Giây thứ n: v₀ cộng a nhân (n trừ nửa).',g:[
+function(r){var a=r.p([1,2,3,4]),n=r.p([2,3,4,5,6,10]),s=a*(n-.5);return P('Vật bắt đầu chuyển động nhanh dần đều từ nghỉ với gia tốc '+fm(a)+' m/s². Tính quãng đường vật đi được trong giây thứ '+n+'.',s,'m',['Δsₙ = a(n − ½) = '+fm(a)+'·('+n+' − 0,5) = '+fm(s)+' m'],'v₀ = 0:  Δsₙ = a·(n − ½)');},
+function(r){var v0=r.p([2,3,5,8]),a=r.p([1,2,2.5,3]),n=r.p([3,4,5,6,8]),s=v0+a*(n-.5);return P('Vật có tốc độ đầu '+v0+' m/s, chuyển động nhanh dần đều với gia tốc '+fm(a)+' m/s². Tính quãng đường đi được trong giây thứ '+n+'.',s,'m',['Δsₙ = v₀ + a(n − ½) = '+v0+' + '+fm(a)+'·('+n+' − 0,5) = '+fm(s)+' m']);},
+function(r){var v0=r.p([2,5,8,10]),a=r.p([1,2,3,4]),n=r.p([3,4,5,6]),s=v0+a*(n-.5);return P('Xe có tốc độ đầu '+v0+' m/s, chuyển động nhanh dần đều. Trong giây thứ '+n+' xe đi được '+fm(s)+' m. Tính gia tốc.',a,'m/s²',['Δsₙ = v₀ + a(n − ½) ⇒ a = (Δsₙ − v₀)/(n − ½)','a = ('+fm(s)+' − '+v0+')/('+n+' − 0,5) = '+fm(a)+' m/s²']);},
+function(r){var S1=r.p([2,3,5,10]),k=r.p([2,3,4,5]);return P('Vật bắt đầu chuyển động nhanh dần đều từ nghỉ. Trong giây thứ nhất đi được '+S1+' m. Tính quãng đường vật đi được trong giây thứ '+k+'.',S1*(2*k-1),'m',['Từ nghỉ: các giây liên tiếp tỉ lệ 1 : 3 : 5 : 7 …','Giây thứ '+k+' = (2·'+k+' − 1)·S₁ = '+(2*k-1)+'·'+S1+' = '+(S1*(2*k-1))+' m'],'v₀ = 0:  Δsₖ = (2k − 1)·S₁');},
+function(r){var v0=r.p([2,3,4,5,6]),a=r.p([1,2,3,4]),n=r.p([3,4,5,6]),s=v0+a*(n-.5);return P('Vật chuyển động nhanh dần đều với gia tốc '+fm(a)+' m/s². Trong giây thứ '+n+' vật đi được '+fm(s)+' m. Tính tốc độ ban đầu.',v0,'m/s',['v₀ = Δsₙ − a(n − ½) = '+fm(s)+' − '+fm(a)+'·('+n+' − 0,5) = '+fm(v0)+' m/s']);},
+function(r){var n=r.p([3,4,5,6,7,8,9,10,11,12]);return P('Vật bắt đầu chuyển động nhanh dần đều từ nghỉ. Quãng đường đi được trong giây thứ '+n+' gấp bao nhiêu lần quãng đường đi được trong giây thứ nhất?',2*n-1,'lần',['Δsₙ/Δs₁ = a(n − ½)/(a·½) = 2n − 1','= 2·'+n+' − 1 = '+(2*n-1)],'v₀ = 0:  Δsₙ / Δs₁ = 2n − 1');},
+function(r){var o=until(function(){var a=r.p([0.5,1,1.5,2]),n=r.p([2,3,4,5]),v0=r.p([10,12,15,20]);return{a:a,n:n,v0:v0,s:v0-a*(n-.5)};},function(o){return o.s>0&&o.v0>o.a*o.n;});return P('Xe đang chạy '+o.v0+' m/s thì hãm phanh, chậm dần đều với gia tốc có độ lớn '+fm(o.a)+' m/s². Tính quãng đường xe đi được trong giây thứ '+o.n+' kể từ lúc hãm.',o.s,'m',['Δsₙ = v₀ − |a|(n − ½) = '+o.v0+' − '+fm(o.a)+'·('+o.n+' − 0,5) = '+fm(o.s)+' m']);},
+function(r){var n=r.p([2,3,4]),d1=r.p([9,18,27,36,45]);return P('Vật bắt đầu chuyển động nhanh dần đều từ nghỉ, trong '+n+' s đầu đi được '+d1+' m. Tính quãng đường vật đi được trong '+n+' s TIẾP THEO.',3*d1,'m',['d tỉ lệ t² ⇒ d(2n) = 4·d(n)','Quãng đường '+n+' s tiếp theo = 4d₁ − d₁ = 3d₁ = '+3*d1+' m'],'từ nghỉ:  d ∝ t²');},
+function(r){var v0=r.p([2,3,5]),a=r.p([1,2,3,4]),n=r.p([3,4,5,6]),s1=v0+a*(n-.5),s2=v0+a*(n+.5);return P('Vật chuyển động nhanh dần đều. Trong giây thứ '+n+' đi được '+fm(s1)+' m, trong giây thứ '+(n+1)+' đi được '+fm(s2)+' m. Tính gia tốc.',a,'m/s²',['Hai giây liên tiếp hơn kém nhau đúng a: Δs(n+1) − Δsₙ = a','a = '+fm(s2)+' − '+fm(s1)+' = '+fm(a)+' m/s²'],'Δs(n+1) − Δsₙ = a');},
+function(r){var a=r.p([1,2,3,4]),n=r.p([3,4,5,6]),d=.5*a*n*n;return P('Vật bắt đầu chuyển động nhanh dần đều từ nghỉ, trong '+n+' s đầu đi được '+fm(d)+' m. Tính quãng đường đi được trong giây thứ '+n+'.',a*(n-.5),'m',['d = ½an² ⇒ a = 2d/n² = '+fm(a)+' m/s²','Δsₙ = a(n − ½) = '+fm(a)+'·('+n+' − 0,5) = '+fm(a*(n-.5))+' m']);}
+]});
+
+add({id:'nem-ngang',ch:1,name:'Ném ngang',cue:'Vật bị ném theo phương NGANG: đều theo phương ngang, rơi tự do theo phương đứng.',form:'t = √(2h/g)  ;  L = v₀·t  ;  v = √(v₀² + (g·t)²)',mn:'Rơi thì hai h chia g; xa thì ngang nhân giờ.',g:[
+function(r){var h=r.p([5,20,45,80,125,180,245,320,405,500]),t=Math.sqrt(2*h/10);return P('Một vật được ném theo phương ngang từ độ cao '+h+' m. Lấy g = 10 m/s². Tính thời gian vật rơi.',t,'s',['t = √(2h/g) = √(2·'+h+'/10) = '+fm(t)+' s']);},
+function(r){var h=r.p([20,45,80,125,180,245]),v0=r.p([5,10,15,20,25,30]),t=Math.sqrt(2*h/10);return P('Vật được ném ngang với tốc độ '+v0+' m/s từ độ cao '+h+' m. Lấy g = 10 m/s². Tính tầm xa của vật.',v0*t,'m',['t = √(2h/g) = '+fm(t)+' s','L = v₀t = '+v0+'·'+fm(t)+' = '+fm(v0*t)+' m']);},
+function(r){var t=r.p([1,2,3,4,5,6,7,8,9,10]),h=5*t*t;return P('Một vật được ném ngang, chạm đất sau '+t+' s. Lấy g = 10 m/s². Vật được ném từ độ cao bao nhiêu?',h,'m',['h = ½gt² = ½·10·'+t+'² = '+fm(h)+' m'],'h = ½·g·t²');},
+function(r){var t=r.p([2,3,4,5,6,7]),h=5*t*t,v0=r.p([10,12,15,18,20,25,30]);return P('Từ độ cao '+h+' m, một vật được ném ngang và chạm đất ở điểm cách chân vị trí ném '+v0*t+' m. Lấy g = 10 m/s². Tính tốc độ ném.',v0,'m/s',['t = √(2h/g) = '+t+' s','v₀ = L/t = '+v0*t+'/'+t+' = '+v0+' m/s'],'L = v₀t  ⇒  v₀ = L / t');},
+function(r){var c=r.p([[2,15],[3,40],[4,30],[3,16],[4,9],[2,48],[3,4],[4,3],[5,12],[6,8],[5,60],[6,10]]),t=c[0],v0=c[1],h=5*t*t,v=Math.sqrt(v0*v0+100*t*t);return P('Vật ném ngang với tốc độ '+v0+' m/s từ độ cao '+h+' m (g = 10 m/s²). Tính tốc độ của vật lúc chạm đất.',v,'m/s',['t = '+t+' s ⇒ v_y = gt = '+10*t+' m/s','v = √(v₀² + v_y²) = √('+v0+'² + '+10*t+'²) = '+fm(v)+' m/s']);},
+function(r){var t=r.p([2,3,4,5,6]),h=5*t*t,v0=r.p([10,20,30]);return P('Vật ném ngang với tốc độ '+v0+' m/s từ độ cao '+h+' m (g = 10 m/s²). Tính thành phần vận tốc theo phương thẳng đứng lúc chạm đất.',10*t,'m/s',['t = '+t+' s','v_y = gt = 10·'+t+' = '+10*t+' m/s']);},
+function(r){var c=r.p([[30,30],[40,30],[30,40],[20,20],[20,15],[40,40],[50,50],[60,45],[60,80],[45,60],[24,32],[18,24]]),gt=c[0],v0=c[1],ang=Math.atan(gt/v0)*DEG;return P('Một vật ném ngang với tốc độ '+v0+' m/s. Lúc chạm đất thành phần vận tốc thẳng đứng là '+gt+' m/s. Vận tốc lúc chạm đất hợp với phương ngang một góc bao nhiêu độ? (làm tròn 1 chữ số thập phân)',ang,'độ',['tanθ = v_y/v₀ = '+gt+'/'+v0+' = '+fm(gt/v0,3),'θ = '+fm(ang,1)+'°'],'tanθ = v_y / vₓ');},
+function(r){var c=r.p([[4.9,1],[19.6,2],[44.1,3],[78.4,4],[122.5,5],[176.4,6],[240.1,7],[313.6,8]]),h=c[0],t=c[1];return P('Một người đứng trên vách đá cao '+fm(h,1)+' m ném một hòn đá theo phương ngang xuống biển. Lấy g = 9,8 m/s². Sau bao lâu hòn đá chạm mặt nước?',t,'s',['t = √(2h/g) = √(2·'+fm(h,1)+'/9,8) = '+fm(t)+' s']);},
+function(r){var t=r.p([2,3,4,5,6,7]),h=5*t*t,v0=r.p([10,12,15,18,20,25]),L=v0*t;return P('Vật ném ngang với tốc độ '+v0+' m/s, chạm đất cách chân vị trí ném '+L+' m. Lấy g = 10 m/s². Tính độ cao ném.',h,'m',['t = L/v₀ = '+L+'/'+v0+' = '+t+' s','h = ½gt² = ½·10·'+t+'² = '+h+' m']);},
+function(r){var c=r.p([[180,80,4],[216,125,5],[252,180,6],[288,245,7],[360,320,8],[216,80,4],[144,45,3],[180,45,3],[252,125,5],[288,180,6],[360,125,5],[324,245,7]]),vk=c[0],h=c[1],t=c[2],u=vk/3.6;return P('Máy bay bay ngang với tốc độ '+vk+' km/h ở độ cao '+h+' m thả một gói hàng. Lấy g = 10 m/s², bỏ qua lực cản. Gói hàng rơi cách vị trí thả theo phương ngang bao xa?',u*t,'m',['v₀ = '+fm(u)+' m/s ; t = √(2h/g) = '+t+' s','L = v₀t = '+fm(u)+'·'+t+' = '+fm(u*t)+' m']);}
+]});
+
+/* ---------- CHƯƠNG 2 ---------- */
+function fcvec(r){return r.p(TR);}
+add({id:'hop-luc',ch:2,name:'Hợp lực của hai lực',cue:'Hai lực đồng quy hợp góc α: cùng chiều cộng, ngược chiều trừ, vuông góc Pytago, góc khác dùng cos.',form:'F² = F₁² + F₂² + 2F₁F₂·cosα',mn:'Bình + bình + hai tích cô-sin; 0° cộng hết, 180° trừ nhau.',g:[
+function(r){var t=fcvec(r),k=r.p([1,2,3]),a=t[0]*k,b=t[1]*k,F=t[2]*k;return P('Hai lực đồng quy có độ lớn '+a+' N và '+b+' N, vuông góc với nhau. Tính độ lớn hợp lực.',F,'N',['F = √(F₁² + F₂²) = √('+a+'² + '+b+'²) = '+F+' N']);},
+function(r){var a=r.p([10,15,20,25,30,40]),b=r.p([5,12,18,22,35]);return P('Hai lực cùng phương, cùng chiều có độ lớn '+a+' N và '+b+' N. Tính độ lớn hợp lực.',a+b,'N',['α = 0° ⇒ F = F₁ + F₂ = '+a+' + '+b+' = '+(a+b)+' N']);},
+function(r){var a=r.p([30,40,50,60]),b=r.p([5,12,18,22,25]);return P('Hai lực cùng phương, ngược chiều có độ lớn '+a+' N và '+b+' N. Tính độ lớn hợp lực.',a-b,'N',['α = 180° ⇒ F = |F₁ − F₂| = '+a+' − '+b+' = '+(a-b)+' N']);},
+function(r){var a=r.p([10,20,30,40,50]),b=r.p([10,20,30,40]),F=Math.sqrt(a*a+b*b+a*b);return P('Hai lực đồng quy '+a+' N và '+b+' N hợp với nhau góc 60°. Tính độ lớn hợp lực.',F,'N',['cos60° = 0,5','F² = '+a+'² + '+b+'² + 2·'+a+'·'+b+'·0,5 = '+fm(F*F),'F = '+fm(F)+' N']);},
+function(r){var a=r.p([10,20,30,40,50]),b=r.p([10,20,30,40]),F=Math.sqrt(a*a+b*b-a*b);return P('Hai lực đồng quy '+a+' N và '+b+' N hợp với nhau góc 120°. Tính độ lớn hợp lực.',F,'N',['cos120° = −0,5','F² = '+a+'² + '+b+'² − '+a+'·'+b+' = '+fm(F*F),'F = '+fm(F)+' N']);},
+function(r){var a=r.p([10,20,30]),b=r.p([15,25,40]),al=r.p([30,45,135,150]),F=Math.sqrt(a*a+b*b+2*a*b*Math.cos(al/DEG));return P('Hai người kéo xe bằng hai dây với lực '+a+' N và '+b+' N, hai dây hợp nhau góc '+al+'°. Tính độ lớn hợp lực kéo (làm tròn 2 chữ số thập phân).',F,'N',['cos'+al+'° = '+fm(Math.cos(al/DEG),3),'F² = '+a+'² + '+b+'² + 2·'+a+'·'+b+'·cos'+al+'° = '+fm(F*F),'F = '+fm(F)+' N']);},
+function(r){var t=fcvec(r),F3=r.p([1,2,3,4,5]),F4=r.p([1,2,3,4,5]),F1=F3+t[0],F2=F4+t[1];return P('Bốn lực đồng quy: F₁ = '+F1+' N hướng sang phải, F₂ = '+F2+' N hướng lên, F₃ = '+F3+' N hướng sang trái, F₄ = '+F4+' N hướng xuống. Tính độ lớn hợp lực.',t[2],'N',['Ox: Fₓ = F₁ − F₃ = '+F1+' − '+F3+' = '+t[0]+' N','Oy: F_y = F₂ − F₄ = '+F2+' − '+F4+' = '+t[1]+' N','F = √('+t[0]+'² + '+t[1]+'²) = '+t[2]+' N'],'chiếu lên Ox, Oy rồi F = √(Fₓ² + F_y²)');},
+function(r){var t=fcvec(r),k=r.p([1,2,3]),F=t[2]*k,F1=t[0]*k;return P('Hợp lực của hai lực vuông góc là '+F+' N, một trong hai lực là '+F1+' N. Tính độ lớn lực còn lại.',t[1]*k,'N',['F² = F₁² + F₂² ⇒ F₂ = √(F² − F₁²)','F₂ = √('+F+'² − '+F1+'²) = '+(t[1]*k)+' N']);},
+function(r){var t=fcvec(r),F3=r.p([5,10,15]);return P('Ba lực cùng đặt vào một điểm: F₁ = '+(t[0])+' N hướng sang phải, F₃ = '+F3+' N cùng hướng F₁, F₂ = '+t[1]+' N vuông góc với hai lực kia. Tính độ lớn hợp lực.',Math.sqrt(Math.pow(t[0]+F3,2)+t[1]*t[1]),'N',['Hai lực cùng chiều: '+t[0]+' + '+F3+' = '+(t[0]+F3)+' N','F = √(('+(t[0]+F3)+')² + '+t[1]+'²) = '+fm(Math.sqrt(Math.pow(t[0]+F3,2)+t[1]*t[1]))+' N']);},
+function(r){var al=r.p([60,90,120]),a=r.p([10,20,30]),b=r.p([10,20,30]);var F=Math.round(Math.sqrt(a*a+b*b+2*a*b*Math.cos(al/DEG))*10)/10,ca=(F*F-a*a-b*b)/(2*a*b),ang=Math.acos(Math.max(-1,Math.min(1,ca)))*DEG;return P('Hai lực '+a+' N và '+b+' N có hợp lực '+fm(F,1)+' N. Tính góc giữa hai lực (độ, làm tròn 1 chữ số thập phân).',ang,'độ',['F² = F₁² + F₂² + 2F₁F₂cosα ⇒ cosα = (F² − F₁² − F₂²)/(2F₁F₂)','cosα = ('+fm(F*F)+' − '+a*a+' − '+b*b+')/(2·'+a+'·'+b+') = '+fm(ca,3),'α = '+fm(ang,1)+'°']);}
+]});
+
+add({id:'khoang-hop-luc',ch:2,name:'Khoảng giá trị và hai lực bằng nhau',cue:'Hỏi hợp lực lớn nhất / nhỏ nhất / có thể bằng bao nhiêu, hoặc hai lực bằng nhau.',form:'|F₁ − F₂| ≤ F ≤ F₁ + F₂  ;  F = 2F₁·cos(α/2) nếu F₁ = F₂',mn:'Hợp lực kẹp giữa hiệu và tổng; hai lực bằng nhau hợp 120° thì F = F₁.',g:[
+function(r){var a=r.p([5,8,9,12,15]),b=r.p([3,4,6,10,20]);return P('Hai lực đồng quy có độ lớn '+a+' N và '+b+' N. Hợp lực của chúng có độ lớn lớn nhất là bao nhiêu?',a+b,'N',['Lớn nhất khi cùng chiều: F = F₁ + F₂ = '+(a+b)+' N']);},
+function(r){var a=r.p([8,9,12,15,20]),b=r.p([3,4,5,6,7]);return P('Hai lực đồng quy có độ lớn '+a+' N và '+b+' N. Hợp lực của chúng có độ lớn nhỏ nhất là bao nhiêu?',a-b,'N',['Nhỏ nhất khi ngược chiều: F = |F₁ − F₂| = '+(a-b)+' N']);},
+function(r){var F1=r.p([8,10,12,15,20]),F2=r.p([3,4,5,6,7]);return P('Hai lực đồng quy có hợp lực lớn nhất là '+(F1+F2)+' N và nhỏ nhất là '+(F1-F2)+' N. Tính độ lớn của lực lớn hơn.',F1,'N',['F₁ + F₂ = '+(F1+F2)+' ; F₁ − F₂ = '+(F1-F2),'F₁ = (Fmax + Fmin)/2 = '+F1+' N']);},
+function(r){var F1=r.p([8,10,12,15,20]),F2=r.p([3,4,5,6,7]);return P('Hai lực đồng quy có hợp lực lớn nhất là '+(F1+F2)+' N và nhỏ nhất là '+(F1-F2)+' N. Tính độ lớn của lực nhỏ hơn.',F2,'N',['F₂ = (Fmax − Fmin)/2 = ('+(F1+F2)+' − '+(F1-F2)+')/2 = '+F2+' N']);},
+function(r){var a=r.p([10,20,30,40]),al=r.p([60,90,120,0]),F=2*a*Math.cos(al/2/DEG);return P('Hai lực bằng nhau, mỗi lực '+a+' N, hợp nhau góc '+al+'°. Tính độ lớn hợp lực (làm tròn 2 chữ số thập phân).',F,'N',['F = 2F₁cos(α/2) = 2·'+a+'·cos'+(al/2)+'° = '+fm(F)+' N']);},
+function(r){var al=r.p([60,90,120]),a=r.p([10,20,30,40]),F=Math.round(2*a*Math.cos(al/2/DEG)*100)/100,F1=F/(2*Math.cos(al/2/DEG));return P('Hai lực bằng nhau hợp nhau góc '+al+'° cho hợp lực '+fm(F)+' N. Tính độ lớn mỗi lực (làm tròn 2 chữ số thập phân).',F1,'N',['F = 2F₁cos(α/2) ⇒ F₁ = F/(2cos'+(al/2)+'°)','F₁ = '+fm(F)+'/(2·'+fm(Math.cos(al/2/DEG),3)+') = '+fm(F1)+' N']);},
+function(r){var a=r.p([10,15,20,30,40]),b=r.p([3,5,6,8,12]);return P('Hai lực đồng quy '+a+' N và '+b+' N. Hiệu giữa hợp lực lớn nhất và hợp lực nhỏ nhất của chúng là bao nhiêu?',2*b,'N',['Fmax − Fmin = (F₁ + F₂) − (F₁ − F₂) = 2F₂ = 2·'+b+' = '+2*b+' N']);},
+function(r){var a=r.p([10,12,15,18,20,25,30,40,45,50]);return P('Hai lực bằng nhau, mỗi lực '+a+' N, hợp nhau góc 120°. Tính độ lớn hợp lực.',a,'N',['F = 2F₁cos60° = 2·'+a+'·0,5 = '+a+' N','Nhớ: hai lực bằng nhau hợp 120° thì hợp lực bằng đúng mỗi lực']);},
+function(r){var t=fcvec(r),k=r.p([1,2,3]);return P('Một chất điểm cân bằng dưới tác dụng của ba lực. Hai lực '+t[0]*k+' N và '+t[1]*k+' N vuông góc nhau. Tính độ lớn lực thứ ba.',t[2]*k,'N',['Cân bằng: F₃ trực đối với hợp lực của F₁, F₂','F₃ = √('+t[0]*k+'² + '+t[1]*k+'²) = '+t[2]*k+' N']);},
+function(r){var a=r.p([8,9,12,15,20]),b=r.p([3,4,5,6,7]);return P('Hai lực đồng quy có độ lớn '+a+' N và '+b+' N (các độ lớn đều là số nguyên). Hợp lực có thể nhận bao nhiêu giá trị nguyên (đơn vị N)?',a+b-(a-b)+1,'giá trị',['Khoảng: '+(a-b)+' ≤ F ≤ '+(a+b),'Số giá trị nguyên = '+(a+b)+' − '+(a-b)+' + 1 = '+(2*b+1)],'|F₁ − F₂| ≤ F ≤ F₁ + F₂');}
+]});
+
+add({id:'phan-tich-luc',ch:2,name:'Phân tích trọng lực trên mặt phẳng nghiêng',cue:'Vật trên mặt phẳng nghiêng góc α: phân tích P thành Pₜ (dọc dốc) và Pₙ (ép vào dốc).',form:'Pₜ = P·sinα  ;  Pₙ = P·cosα',mn:'Sin trượt, Cos ép.',g:[
+function(r){var m=r.p([1,2,3,4,5]),al=r.p([30,37,45,53,60]),P0=10*m,o=AN[al];return P('Vật khối lượng '+m+' kg nằm trên mặt phẳng nghiêng góc '+al+'° so với phương ngang. Lấy g = 10 m/s² '+an(al)+'. Tính thành phần Pₜ của trọng lực dọc theo mặt phẳng nghiêng.',P0*o.s,'N',['P = mg = '+P0+' N','Pₜ = P·sinα = '+P0+'·'+fm(o.s,3)+' = '+fm(P0*o.s)+' N']);},
+function(r){var m=r.p([1,2,3,4,5]),al=r.p([30,37,45,53,60]),P0=10*m,o=AN[al];return P('Vật khối lượng '+m+' kg nằm trên mặt phẳng nghiêng góc '+al+'°. Lấy g = 10 m/s² '+an(al)+'. Tính thành phần Pₙ vuông góc với mặt phẳng nghiêng.',P0*o.c,'N',['Pₙ = P·cosα = '+P0+'·'+fm(o.c,3)+' = '+fm(P0*o.c)+' N']);},
+function(r){var m=r.p([1,2,3,4]),al=r.p([30,37,45,53,60]),P0=m*9.8,o=AN[al];return P('Vật khối lượng '+m+' kg đặt trên mặt phẳng nghiêng góc '+al+'°. Lấy g = 9,8 m/s² '+an(al)+'. Tính lực ép của vật lên mặt phẳng nghiêng.',P0*o.c,'N',['Lực ép = Pₙ = P·cosα','= '+fm(P0)+'·'+fm(o.c,3)+' = '+fm(P0*o.c)+' N']);},
+function(r){var m=r.p([2,3,4,5]),al=r.p([30,37,45,53,60]),P0=10*m,o=AN[al];return P('Vật khối lượng '+m+' kg được giữ yên trên mặt phẳng nghiêng góc '+al+'° bởi một sợi dây song song mặt dốc (bỏ qua ma sát). Lấy g = 10 m/s² '+an(al)+'. Tính lực căng của dây.',P0*o.s,'N',['Cân bằng dọc dốc: T = Pₜ = P·sinα','T = '+P0+'·'+fm(o.s,3)+' = '+fm(P0*o.s)+' N']);},
+function(r){var al=r.p([30,37,45,53,60]),P0=r.p([20,40,50,100]),o=AN[al],Pt=Math.round(P0*o.s*100)/100,ang=Math.asin(Pt/P0)*DEG;return P('Vật nặng '+P0+' N trên mặt phẳng nghiêng có thành phần dọc mặt dốc Pₜ = '+fm(Pt)+' N. Tính góc nghiêng (độ, làm tròn 1 chữ số thập phân).',ang,'độ',['sinα = Pₜ/P = '+fm(Pt)+'/'+P0+' = '+fm(Pt/P0,3),'α = '+fm(ang,1)+'°'],'Pₜ = P·sinα  ⇒  sinα = Pₜ / P');},
+function(r){var m=r.p([1,2,3,4,5,6]),al=r.p([30,37,53,60]),o=AN[al],Pt=10*m*o.s;return P('Trên mặt phẳng nghiêng góc '+al+'°, thành phần trọng lực dọc dốc của một vật là '+fm(Pt)+' N. Lấy g = 10 m/s² '+an(al)+'. Tính khối lượng vật.',m,'kg',['Pₜ = mg·sinα ⇒ m = Pₜ/(g·sinα)','m = '+fm(Pt)+'/(10·'+fm(o.s,3)+') = '+fm(m)+' kg']);},
+function(r){var m=r.p([1,2,3,4,5]),al=r.p([30,37,45,53,60]),o=AN[al],P0=10*m;return P('Viên gạch '+m+' kg đứng yên trên mặt phẳng nghiêng góc '+al+'°. Lấy g = 10 m/s² '+an(al)+'. Tính độ lớn lực ma sát nghỉ tác dụng lên viên gạch.',P0*o.s,'N',['Đứng yên: ma sát nghỉ cân bằng với Pₜ','F_msn = P·sinα = '+P0+'·'+fm(o.s,3)+' = '+fm(P0*o.s)+' N']);},
+function(r){var al=r.p([30,37,45,53,60]),P0=r.p([20,40,50,100]),o=AN[al],Pn=Math.round(P0*o.c*100)/100,ang=Math.acos(Pn/P0)*DEG;return P('Vật nặng '+P0+' N trên mặt phẳng nghiêng có thành phần ép vào mặt dốc Pₙ = '+fm(Pn)+' N. Tính góc nghiêng (độ, làm tròn 1 chữ số thập phân).',ang,'độ',['cosα = Pₙ/P = '+fm(Pn)+'/'+P0+' = '+fm(Pn/P0,3),'α = '+fm(ang,1)+'°']);},
+function(r){var al=r.p([30,37,45,53,60]),m9=r.p([1,2,3,4,5,6,8,10]),o=AN[al],mu=o.s/o.c;return P('Để một vật '+m9+' kg đứng yên được trên mặt phẳng nghiêng góc '+al+'°, hệ số ma sát nghỉ tối thiểu giữa vật và mặt dốc phải bằng bao nhiêu? '+an(al)+' (làm tròn 2 chữ số thập phân)',mu,'',['Đứng yên: μN ≥ Pₜ ⇔ μ·P·cosα ≥ P·sinα','μ ≥ tanα = '+fm(o.s,3)+'/'+fm(o.c,3)+' = '+fm(mu)],'μ ≥ tanα');},
+function(r){var t=r.p([[30,40,50],[60,80,100],[6,8,10],[5,12,13],[15,20,25],[9,12,15],[12,16,20],[24,32,40],[7,24,25],[20,48,52]]);return P('Một vật trên mặt phẳng nghiêng có hai thành phần trọng lực Pₜ = '+t[0]+' N và Pₙ = '+t[1]+' N. Tính trọng lượng của vật.',t[2],'N',['Pₜ ⊥ Pₙ nên P = √(Pₜ² + Pₙ²)','P = √('+t[0]+'² + '+t[1]+'²) = '+t[2]+' N']);}
+]});
+
+add({id:'can-bang-3-luc',ch:2,name:'Cân bằng: đèn treo, giá đỡ, vật treo dây',cue:'Vật treo đứng yên: ΣF = 0. Chiếu lên Ox, Oy rồi giải.',form:'2T·sinα = P (đèn giữa dây)  ;  T = P/cosα, N = P·tanα (giá đỡ)',mn:'Hai T sin α đỡ P; giá đỡ: T bằng P chia cô, N bằng P nhân tan.',g:[
+function(r){var P0=r.p([40,50,60,80,100,120,150,200,250,300]);return P('Đèn tín hiệu nặng '+P0+' N treo vào trung điểm sợi dây căng ngang hai cột, hai nửa dây hợp với phương ngang góc 30°. Tính lực căng mỗi nửa dây.',P0,'N',['2T·sin30° = P ⇒ T = P/(2·0,5) = P','T = '+P0+' N'],'2T·sinα = P');},
+function(r){var P0=r.p([40,50,60,80,100,120,150,200,250,300]),T=P0/(2*0.866);return P('Đèn nặng '+P0+' N treo vào trung điểm sợi dây, hai nửa dây hợp với phương ngang góc 60° (sin60° ≈ 0,866). Tính lực căng mỗi nửa dây.',T,'N',['T = P/(2sin60°) = '+P0+'/(2·0,866) = '+fm(T)+' N'],'2T·sinα = P');},
+function(r){var P0=r.p([40,50,60,80,100,120,150,200,250,300]),T=P0/(2*0.707);return P('Đèn nặng '+P0+' N treo vào trung điểm sợi dây, hai nửa dây hợp với phương ngang góc 45° (sin45° ≈ 0,707). Tính lực căng mỗi nửa dây.',T,'N',['T = P/(2sin45°) = '+P0+'/(2·0,707) = '+fm(T)+' N'],'2T·sinα = P');},
+function(r){var T=r.p([40,60,80,100]),al=r.p([30,45,60]),s=AN[al].s,P0=2*T*s;return P('Mỗi nửa dây treo đèn chịu lực căng '+T+' N, hợp với phương ngang góc '+al+'° (sin'+al+'° ≈ '+fm(s,3)+'). Tính trọng lượng của đèn.',P0,'N',['P = 2T·sinα = 2·'+T+'·'+fm(s,3)+' = '+fm(P0)+' N']);},
+function(r){var al=r.p([30,37,53,60]),s=AN[al].s,P0=r.p([50,100,150,200]),T=Math.round(P0/(2*s)*100)/100,ang=Math.asin(P0/(2*T))*DEG;return P('Đèn nặng '+P0+' N treo vào trung điểm dây, lực căng mỗi nửa dây là '+fm(T)+' N. Tính góc giữa mỗi nửa dây và phương ngang (độ, làm tròn 1 chữ số thập phân).',ang,'độ',['sinα = P/(2T) = '+P0+'/(2·'+fm(T)+') = '+fm(P0/(2*T),3),'α = '+fm(ang,1)+'°']);},
+function(r){var P0=r.p([60,80,100,120]),be=r.p([30,45,60]),c=AN[be].c,T=P0/(2*c);return P('Đèn nặng '+P0+' N treo bằng hai dây giống nhau, mỗi dây hợp với phương THẲNG ĐỨNG góc '+be+'° (cos'+be+'° ≈ '+fm(c,3)+'). Tính lực căng mỗi dây.',T,'N',['2T·cosβ = P ⇒ T = P/(2cosβ)','T = '+P0+'/(2·'+fm(c,3)+') = '+fm(T)+' N'],'2T·cosβ = P (β: góc với phương đứng)');},
+function(r){var P0=r.p([30,50,60,100]),al=r.p([30,37,45,53,60]),c=AN[al].c,T=P0/c;return P('Đèn nặng '+P0+' N treo vào đầu A của giá đỡ gồm thanh ngang AB và dây AC. Dây AC hợp với phương thẳng đứng góc '+al+'° (cos'+al+'° ≈ '+fm(c,3)+'). Tính lực căng dây AC.',T,'N',['Oy: T·cosα = P ⇒ T = P/cosα','T = '+P0+'/'+fm(c,3)+' = '+fm(T)+' N'],'T = P / cosα');},
+function(r){var P0=r.p([30,50,60,100]),al=r.p([30,37,45,53,60]),o=AN[al],N=P0*o.s/o.c;return P('Đèn nặng '+P0+' N treo vào đầu A của giá đỡ gồm thanh ngang AB và dây AC hợp với phương thẳng đứng góc '+al+'° '+an(al)+'. Tính lực đèn tác dụng lên thanh AB (độ lớn lực nén thanh).',N,'N',['Ox: N = T·sinα, Oy: T·cosα = P ⇒ N = P·tanα','N = '+P0+'·'+fm(o.s,3)+'/'+fm(o.c,3)+' = '+fm(N)+' N'],'N = P·tanα');},
+function(r){var m=r.p([2,3,4,5,6,7,8,9,10,12]),P0=10*m;return P('Đèn khối lượng '+m+' kg (g = 10 m/s²) treo vào trung điểm sợi dây, hai nửa dây hợp với phương ngang góc 30°. Tính lực căng mỗi nửa dây.',P0,'N',['P = mg = '+P0+' N','2T·sin30° = P ⇒ T = P = '+P0+' N']);},
+function(r){var P0=r.p([20,30,40,60]),al=r.p([30,37,45,53,60]),o=AN[al],N=P0*o.s/o.c;return P('Quả cầu nặng '+P0+' N treo vào tường thẳng đứng nhẵn bằng sợi dây hợp với tường góc '+al+'° '+an(al)+'. Tính lực ép của quả cầu lên tường.',N,'N',['Oy: T·cosα = P ; Ox: N = T·sinα','N = P·tanα = '+P0+'·'+fm(o.s,3)+'/'+fm(o.c,3)+' = '+fm(N)+' N'],'N = P·tanα');}
+]});
+
+/* ---------- CHƯƠNG 3 ---------- */
+add({id:'dl2-a-f-m',ch:3,name:'Định luật II: tìm a, F hoặc m',cue:'Đề cho hai trong ba đại lượng lực, khối lượng, gia tốc; tìm đại lượng còn lại.',form:'a = F / m   ⇔   F = m·a   ⇔   m = F / a',mn:'Lực to gia tốc to, vật nặng gia tốc nhỏ: a bằng F chia m.',g:[
+function(r){var m=r.p([0.5,1,2,4,5,10]),a=r.p([0.5,1,2,2.5,4,5]),F=m*a;return P('Một lực '+fm(F)+' N tác dụng lên vật khối lượng '+fm(m)+' kg đang đứng yên. Bỏ qua ma sát. Tính gia tốc của vật.',a,'m/s²',['a = F/m = '+fm(F)+'/'+fm(m)+' = '+fm(a)+' m/s²']);},
+function(r){var m=r.p([0.5,1,2,4,5,10,50]),a=r.p([0.5,1,2,2.5,4,5]),F=m*a;return P('Vật khối lượng '+fm(m)+' kg chuyển động với gia tốc '+fm(a)+' m/s². Tính hợp lực tác dụng lên vật.',F,'N',['F = m·a = '+fm(m)+'·'+fm(a)+' = '+fm(F)+' N']);},
+function(r){var m=r.p([0.5,1,2,4,5,10]),a=r.p([0.5,1,2,2.5,4,5]),F=m*a;return P('Dưới tác dụng của hợp lực '+fm(F)+' N, vật chuyển động với gia tốc '+fm(a)+' m/s². Tính khối lượng của vật.',m,'kg',['m = F/a = '+fm(F)+'/'+fm(a)+' = '+fm(m)+' kg']);},
+function(r){var m=r.p([1,2,3,4,5]),a=r.p([0.5,1,1.5,2]),F=m*1000*a;return P('Ô tô khối lượng '+m+' tấn chịu hợp lực '+fm(F,0)+' N. Tính gia tốc của ô tô.',a,'m/s²',['m = '+m+' tấn = '+m*1000+' kg','a = F/m = '+fm(F,0)+'/'+m*1000+' = '+fm(a)+' m/s²']);},
+function(r){var F1=r.p([10,20,25,40]),a1=r.p([0.5,1,2,2.5]),k=r.p([2,3,4,5]);return P('Lực '+F1+' N làm vật chuyển động với gia tốc '+fm(a1)+' m/s². Nếu lực tác dụng tăng lên '+k+' lần (cùng hướng) thì gia tốc của vật là bao nhiêu?',a1*k,'m/s²',['a ∝ F nên lực tăng '+k+' lần thì a tăng '+k+' lần','a₂ = '+k+'·'+fm(a1)+' = '+fm(a1*k)+' m/s²'],'a ∝ F (cùng khối lượng)');},
+function(r){var a1=r.p([1,2,3,4,6]),k=r.p([2,3,4]);return P('Dưới tác dụng của một lực không đổi, vật có gia tốc '+fm(a1)+' m/s². Nếu khối lượng vật tăng lên '+k+' lần (lực vẫn như cũ) thì gia tốc là bao nhiêu?',a1/k,'m/s²',['a ∝ 1/m nên m tăng '+k+' lần thì a giảm '+k+' lần','a₂ = '+fm(a1)+'/'+k+' = '+fm(a1/k)+' m/s²'],'a ∝ 1/m (cùng lực)');},
+function(r){var o=until(function(){var m=r.p([2,4,5,10]),a=r.p([0.5,1,1.5,2]),F2=r.p([5,8,10,12]);return{m:m,a:a,F2:F2,F1:F2+m*a};},function(o){return true;});return P('Vật khối lượng '+o.m+' kg trên mặt ngang nhẵn chịu hai lực ngược chiều '+fm(o.F1)+' N và '+o.F2+' N. Tính gia tốc của vật.',(o.F1-o.F2)/o.m,'m/s²',['Hợp lực F = '+fm(o.F1)+' − '+o.F2+' = '+fm(o.F1-o.F2)+' N','a = F/m = '+fm(o.F1-o.F2)+'/'+o.m+' = '+fm((o.F1-o.F2)/o.m)+' m/s²'],'a = ΣF / m');},
+function(r){var t=fcvec(r),m=r.p([1,2,5,10]);return P('Vật khối lượng '+m+' kg trên mặt ngang nhẵn chịu hai lực vuông góc '+t[0]+' N và '+t[1]+' N. Tính độ lớn gia tốc.',t[2]/m,'m/s²',['Hợp lực F = √('+t[0]+'² + '+t[1]+'²) = '+t[2]+' N','a = F/m = '+t[2]+'/'+m+' = '+fm(t[2]/m)+' m/s²']);},
+function(r){var o=until(function(){var F1=r.p([10,20,30,40]),a1=r.p([0.2,0.25,0.4,0.5,0.8]),F2=r.p([25,50,60,80,100]);return{F1:F1,a1:a1,F2:F2,a2:a1*F2/F1};},function(o){return isn(o.a2,2);});return P('Dưới tác dụng của lực '+o.F1+' N, vật chuyển động với gia tốc '+fm(o.a1)+' m/s². Nếu lực tác dụng là '+o.F2+' N thì gia tốc là bao nhiêu?',o.a2,'m/s²',['m = F₁/a₁ = '+o.F1+'/'+fm(o.a1)+' = '+fm(o.F1/o.a1)+' kg','a₂ = F₂/m = '+o.F2+'/'+fm(o.F1/o.a1)+' = '+fm(o.a2)+' m/s²']);},
+function(r){var o=until(function(){var m=r.p([500,800,1000,1200,1500,2000]),u=r.p([10,15,20,25]),t=r.p([5,10,20]);return{m:m,u:u,t:t,F:m*u/t};},function(o){return isn(o.F,2);});return P('Xe khối lượng '+o.m+' kg khởi hành từ nghỉ, sau '+o.t+' s đạt '+fm(o.u*3.6,0)+' km/h. Tính hợp lực tác dụng lên xe (coi không đổi).',o.F,'N',['v = '+o.u+' m/s ⇒ a = '+fm(o.u/o.t)+' m/s²','F = m·a = '+o.m+'·'+fm(o.u/o.t)+' = '+fm(o.F)+' N'],'a = Δv/Δt  rồi  F = m·a');}
+]});
+
+add({id:'luc-chuyen-dong',ch:3,name:'Từ lực suy ra chuyển động',cue:'Đề cho LỰC và khối lượng, hỏi quãng đường, vận tốc hay thời gian: đi qua gia tốc a = F/m.',form:'a = F/m  rồi  v = v₀ + at ; d = v₀t + ½at² ; v² − v₀² = 2ad',mn:'Lực → gia tốc → chuyển động. Luôn tìm a trước.',g:[
+function(r){var m=r.p([1,2,4,5,10]),a=r.p([0.5,1,2,2.5]),t=r.p([2,4,5,10]),F=m*a;return P('Lực '+fm(F)+' N tác dụng lên vật khối lượng '+m+' kg đang đứng yên. Tính quãng đường vật đi được sau '+t+' s (bỏ qua ma sát).',.5*a*t*t,'m',['a = F/m = '+fm(a)+' m/s²','d = ½at² = ½·'+fm(a)+'·'+t+'² = '+fm(.5*a*t*t)+' m']);},
+function(r){var m=r.p([1,2,4,5,10]),a=r.p([0.5,1,2,2.5]),t=r.p([2,4,5,10]),F=m*a;return P('Hợp lực '+fm(F)+' N tác dụng lên vật khối lượng '+m+' kg đang đứng yên. Tính tốc độ của vật sau '+t+' s.',a*t,'m/s',['a = F/m = '+fm(a)+' m/s²','v = at = '+fm(a)+'·'+t+' = '+fm(a*t)+' m/s']);},
+function(r){var m=r.p([2,4,5,10]),a=r.p([0.5,1,2]),v0=r.p([3,5,10]),t=r.p([4,5,10]),F=m*a;return P('Vật khối lượng '+m+' kg đang chuyển động với tốc độ '+v0+' m/s thì chịu hợp lực '+fm(F)+' N cùng chiều chuyển động. Tính quãng đường đi được trong '+t+' s.',v0*t+.5*a*t*t,'m',['a = F/m = '+fm(a)+' m/s²','d = v₀t + ½at² = '+v0+'·'+t+' + ½·'+fm(a)+'·'+t+'² = '+fm(v0*t+.5*a*t*t)+' m']);},
+function(r){var o=until(function(){var a=r.p([2,2.5,4,5]),m=r.p([1000,1500,2000]),u=r.p([10,15,20,25]);return{a:a,m:m,u:u,F:a*m,d:u*u/(2*a)};},function(o){return isn(o.d,2);});return P('Ô tô khối lượng '+o.m+' kg đang chạy '+fm(o.u*3.6,0)+' km/h thì chịu lực hãm không đổi '+fm(o.F,0)+' N. Tính quãng đường ô tô đi được đến khi dừng.',o.d,'m',['a = F/m = '+fm(o.a)+' m/s² (chậm dần)','d = v₀²/(2a) = '+o.u+'²/(2·'+fm(o.a)+') = '+fm(o.d)+' m']);},
+function(r){var o=until(function(){var v=r.p([4,6,8,10]),a=r.p([1,2,2.5,4]),m=r.p([2,4,5,10]);return{v:v,a:a,m:m,F:a*m,d:v*v/(2*a)};},function(o){return isn(o.d,2);});return P('Lực '+fm(o.F)+' N tác dụng lên vật '+o.m+' kg đang đứng yên. Tính tốc độ vật sau khi đi được '+fm(o.d)+' m (bỏ qua ma sát).',o.v,'m/s',['a = F/m = '+fm(o.a)+' m/s²','v² = 2ad = 2·'+fm(o.a)+'·'+fm(o.d)+' = '+fm(o.v*o.v),'v = '+fm(o.v)+' m/s']);},
+function(r){var o=until(function(){var m=r.p([2,4,5,10]),F=r.p([5,10,20,25]),v=r.p([5,10,15,20]);return{m:m,F:F,v:v,t:v*m/F};},function(o){return isn(o.t,2);});return P('Lực '+o.F+' N tác dụng lên vật '+o.m+' kg đang đứng yên. Sau bao lâu vật đạt tốc độ '+o.v+' m/s?',o.t,'s',['a = F/m = '+fm(o.F/o.m)+' m/s²','t = v/a = '+o.v+'/'+fm(o.F/o.m)+' = '+fm(o.t)+' s']);},
+function(r){var m=r.p([2,4,5,10,50]),s=r.p([4,8,16,25,50]),t=r.p([2,4,5,10]),a=2*s/(t*t);return P('Vật khối lượng '+m+' kg bắt đầu chuyển động nhanh dần đều từ nghỉ, đi được '+s+' m trong '+t+' s. Tính hợp lực tác dụng lên vật (làm tròn 2 chữ số thập phân).',m*a,'N',['d = ½at² ⇒ a = 2d/t² = 2·'+s+'/'+t+'² = '+fm(a)+' m/s²','F = m·a = '+m+'·'+fm(a)+' = '+fm(m*a)+' N']);},
+function(r){var o=until(function(){var m=r.p([20,40,50,100]),dc=r.p([50,100,200]),v=r.p([0.4,0.5,0.6,0.7,0.8,1]);return{m:m,dc:dc,v:v,F:m*v*v/(2*dc/100)};},function(o){return isn(o.F,2);});return P('Vật khối lượng '+o.m+' kg bắt đầu chuyển động từ nghỉ, sau khi đi được '+o.dc+' cm thì có tốc độ '+fm(o.v)+' m/s. Tính hợp lực tác dụng lên vật.',o.F,'N',['d = '+fm(o.dc/100)+' m ; a = v²/(2d) = '+fm(o.v*o.v)+'/'+fm(2*o.dc/100)+' = '+fm(o.v*o.v/(2*o.dc/100),3)+' m/s²','F = m·a = '+fm(o.F)+' N']);},
+function(r){var o=until(function(){var m=r.p([2,4,5,10]),v0=r.p([2,4,5]),a=r.p([0.5,1,2,2.5]),t=r.p([3,4,5,6]);return{m:m,v0:v0,a:a,t:t,v:v0+a*t,F:m*a};},function(o){return true;});return P('Một lực không đổi tác dụng lên vật '+o.m+' kg làm tốc độ tăng từ '+o.v0+' m/s lên '+fm(o.v)+' m/s trong '+o.t+' s. Tính độ lớn lực.',o.F,'N',['a = (v − v₀)/t = ('+fm(o.v)+' − '+o.v0+')/'+o.t+' = '+fm(o.a)+' m/s²','F = m·a = '+o.m+'·'+fm(o.a)+' = '+fm(o.F)+' N']);},
+function(r){var o=until(function(){var m=r.p([500,1000,2000]),Fk=r.p([1500,3000,5000,6000]),Fc=r.p([500,1000]),t=r.p([5,10,20]);return{m:m,Fk:Fk,Fc:Fc,t:t,a:(Fk-Fc)/m};},function(o){return o.Fk>o.Fc&&isn(o.a,2);});return P('Xe khối lượng '+o.m+' kg khởi hành từ nghỉ với lực kéo '+o.Fk+' N, lực cản '+o.Fc+' N. Tính tốc độ xe sau '+o.t+' s.',o.a*o.t,'m/s',['Hợp lực = Fk − Fc = '+(o.Fk-o.Fc)+' N','a = '+(o.Fk-o.Fc)+'/'+o.m+' = '+fm(o.a)+' m/s²','v = at = '+fm(o.a)+'·'+o.t+' = '+fm(o.a*o.t)+' m/s']);}
+]});
+
+add({id:'nhieu-vat',ch:3,name:'Cùng lực, khối lượng khác nhau',cue:'Cùng một lực tác dụng lên các vật khác nhau, hoặc khối lượng thay đổi: so sánh gia tốc theo a ∝ 1/m.',form:'m = F/a  ⇒  a = F/(m₁ ± m₂)  ;  a₁·m₁ = a₂·m₂ (cùng F)',mn:'Cùng lực thì gia tốc nhân khối lượng không đổi.',g:[
+function(r){var o=until(function(){var a1=r.p([2,3,4,5,6]),a2=r.p([2,3,4,6,12]);return{a1:a1,a2:a2,a:a1*a2/(a1+a2)};},function(o){return isn(o.a,2);});return P('Lực F truyền cho vật m₁ gia tốc '+o.a1+' m/s², truyền cho vật m₂ gia tốc '+o.a2+' m/s². Lực F truyền cho vật m₁ + m₂ gia tốc bao nhiêu?',o.a,'m/s²',['m₁ = F/'+o.a1+' ; m₂ = F/'+o.a2,'a = F/(m₁ + m₂) = 1/(1/'+o.a1+' + 1/'+o.a2+') = '+fm(o.a)+' m/s²'],'a = a₁a₂/(a₁ + a₂)');},
+function(r){var o=until(function(){var a1=r.p([2,3,4]),a2=r.p([4,6,12]);return{a1:a1,a2:a2,a:a1*a2/(a2-a1)};},function(o){return o.a2>o.a1&&isn(o.a,2);});return P('Lực F truyền cho vật m₁ gia tốc '+o.a1+' m/s², truyền cho vật m₂ gia tốc '+o.a2+' m/s² (m₂ < m₁). Lực F truyền cho vật khối lượng m₁ − m₂ gia tốc bao nhiêu?',o.a,'m/s²',['m₁ − m₂ = F/'+o.a1+' − F/'+o.a2,'a = 1/(1/'+o.a1+' − 1/'+o.a2+') = '+fm(o.a)+' m/s²'],'a = a₁a₂/(a₂ − a₁)');},
+function(r){var o=until(function(){var M=r.p([3,4,5,6,8]),a1=r.p([0.2,0.3,0.4,0.5]),a2=r.p([0.4,0.6,0.8,1]);return{M:M,a1:a1,a2:a2,m:M*a1/a2};},function(o){return o.a2>o.a1&&isn(o.m,2);});return P('Xe tải chở hàng, tổng khối lượng '+o.M+' tấn, khởi hành với gia tốc '+fm(o.a1)+' m/s². Khi không chở hàng, xe khởi hành với gia tốc '+fm(o.a2)+' m/s². Lực tác dụng lên xe trong hai trường hợp bằng nhau. Tính khối lượng xe lúc không chở hàng (tấn).',o.m,'tấn',['F = m·a không đổi ⇒ m₂ = M·a₁/a₂','m₂ = '+o.M+'·'+fm(o.a1)+'/'+fm(o.a2)+' = '+fm(o.m)+' tấn'],'m₁a₁ = m₂a₂');},
+function(r){var o=until(function(){var M=r.p([3,4,5,6,8]),a1=r.p([0.2,0.3,0.4,0.5]),a2=r.p([0.4,0.6,0.8,1]);return{M:M,a1:a1,a2:a2,m:M*a1/a2};},function(o){return o.a2>o.a1&&isn(o.m,2);});return P('Xe tải chở hàng, tổng khối lượng '+o.M+' tấn, khởi hành với gia tốc '+fm(o.a1)+' m/s². Khi không chở hàng, xe khởi hành với gia tốc '+fm(o.a2)+' m/s² (cùng lực kéo). Tính khối lượng hàng đã chở (tấn).',o.M-o.m,'tấn',['m_xe = M·a₁/a₂ = '+fm(o.m)+' tấn','m_hàng = '+o.M+' − '+fm(o.m)+' = '+fm(o.M-o.m)+' tấn']);},
+function(r){var k=r.p([2,3,4,5]),c=r.p([0.25,0.4,0.5,2,3]);return P('Lực F₁ tác dụng lên vật m₁ gây gia tốc a₁; lực F₂ = F₁/'+k+' tác dụng lên vật m₂ gây gia tốc a₂. Biết m₁ = '+fm(c)+'·m₂. Tính tỉ số a₂/a₁ (làm tròn 2 chữ số thập phân).',c/k,'',['a₂/a₁ = (F₂/F₁)·(m₁/m₂) = (1/'+k+')·'+fm(c)+' = '+fm(c/k)],'a = F/m');},
+function(r){var a1=r.p([1,2,3,4,5,6]),p=r.p([2,3,4,5]),q=r.p([2,3,4]);return P('Vật có gia tốc '+a1+' m/s². Nếu lực tăng '+p+' lần và khối lượng tăng '+q+' lần thì gia tốc mới là bao nhiêu? (làm tròn 2 chữ số thập phân)',a1*p/q,'m/s²',['a₂ = a₁·(p/q) = '+a1+'·'+p+'/'+q+' = '+fm(a1*p/q)+' m/s²'],'a = F / m');},
+function(r){var o=until(function(){var m1=r.p([2,3,4,5]),m2=r.p([1,2,6,10]),a1=r.p([1,2,3,4,6]);return{m1:m1,m2:m2,a1:a1,a2:a1*m1/m2};},function(o){return o.m1!==o.m2&&isn(o.a2,2);});return P('Cùng một lực tác dụng lên vật '+o.m1+' kg gây gia tốc '+o.a1+' m/s². Cũng lực đó tác dụng lên vật '+o.m2+' kg thì gia tốc là bao nhiêu?',o.a2,'m/s²',['m₁a₁ = m₂a₂ ⇒ a₂ = m₁a₁/m₂','a₂ = '+o.m1+'·'+o.a1+'/'+o.m2+' = '+fm(o.a2)+' m/s²']);},
+function(r){var m=r.p([4,5,6,8]),h=r.p([2,4,5,6]),a1=r.p([1,1.5,2,3]);return P('Xe lăn '+m+' kg chịu một lực làm gia tốc '+fm(a1)+' m/s². Sau khi chất thêm kiện hàng '+h+' kg, cùng lực đó tác dụng, gia tốc của xe là bao nhiêu? (làm tròn 2 chữ số thập phân)',a1*m/(m+h),'m/s²',['Tổng khối lượng = '+m+' + '+h+' = '+(m+h)+' kg','a₂ = a₁·m/(m + h) = '+fm(a1)+'·'+m+'/'+(m+h)+' = '+fm(a1*m/(m+h))+' m/s²']);},
+function(r){var m1=r.p([4,5,6,8,10]),rho=r.p([1.2,1.5,2,2.5,3]),t1=r.p([5,10,20]),t2=t1*rho,m2=m1*rho*rho;return P('Xe lăn '+m1+' kg đứng yên, dưới một hợp lực không đổi đi hết một đoạn đường mất '+t1+' s. Chất lên xe một kiện hàng, cùng hợp lực đó thì xe đi hết đoạn đường ấy mất '+fm(t2,1)+' s. Tính khối lượng kiện hàng (kg, làm tròn 2 chữ số thập phân).',m2-m1,'kg',['Cùng quãng đường: ½a₁t₁² = ½a₂t₂² ⇒ m₂/m₁ = (t₂/t₁)²','m₂ = '+m1+'·('+fm(t2,1)+'/'+t1+')² = '+fm(m2)+' kg','m_hàng = '+fm(m2)+' − '+m1+' = '+fm(m2-m1)+' kg'],'cùng d: a ∝ 1/t²  ⇒  m ∝ t²');},
+function(r){var o=until(function(){var m1=r.p([2,3,4,5]),m2=r.p([1,6,10]),s1=r.p([4,6,8,10,12]);return{m1:m1,m2:m2,s1:s1,s2:s1*m1/m2};},function(o){return o.m1!==o.m2&&isn(o.s2,2);});return P('Cùng một lực tác dụng, cùng khoảng thời gian, lên hai vật đứng yên: vật '+o.m1+' kg đi được '+o.s1+' m. Hỏi vật '+o.m2+' kg đi được bao nhiêu mét?',o.s2,'m',['d = ½at² và a = F/m ⇒ d ∝ 1/m','d₂ = d₁·m₁/m₂ = '+o.s1+'·'+o.m1+'/'+o.m2+' = '+fm(o.s2)+' m']);}
+]});
+
+add({id:'dl3-va-cham',ch:3,name:'Lực – phản lực và va chạm',cue:'Hai vật tương tác: lực bằng nhau, ngược chiều, cùng thời gian ⇒ m₁|Δv₁| = m₂|Δv₂|.',form:'F⃗_AB = −F⃗_BA  ⇒  m_A·|Δv_A| = m_B·|Δv_B|',mn:'Hai vật hai nhà, lực bằng nhau, ngược hướng, không bao giờ triệt tiêu.',g:[
+function(r){var o=until(function(){var mA=r.p([100,150,200,250,300]),vA=r.p([0.5,1,1.5,2]),vA2=r.p([0.1,0.2,0.25,0.5]),mB=r.p([200,250,300,400,500]);return{mA:mA,vA:vA,vA2:vA2,mB:mB,vB:mA*(vA+vA2)/mB};},function(o){return isn(o.vB,2);});return P('Xe A chuyển động với tốc độ '+fm(o.vA)+' m/s đến đụng vào xe B khối lượng '+o.mB+' g đang đứng yên. Sau va chạm xe A dội lại với tốc độ '+fm(o.vA2)+' m/s, xe B chạy với tốc độ '+fm(o.vB)+' m/s. Tính khối lượng xe A (g).',o.mA,'g',['|Δv_A| = '+fm(o.vA)+' + '+fm(o.vA2)+' = '+fm(o.vA+o.vA2)+' m/s ; |Δv_B| = '+fm(o.vB)+' m/s','m_A·|Δv_A| = m_B·|Δv_B| ⇒ m_A = '+o.mB+'·'+fm(o.vB)+'/'+fm(o.vA+o.vA2)+' = '+fm(o.mA,0)+' g']);},
+function(r){var o=until(function(){var mA=r.p([200,300,400,500]),vA=r.p([1,1.5,2,3]),vA2=r.p([0.2,0.5,1]),mB=r.p([100,200,300]);return{mA:mA,vA:vA,vA2:vA2,mB:mB,vB:mA*(vA-vA2)/mB};},function(o){return o.vA>o.vA2&&isn(o.vB,2);});return P('Xe A khối lượng '+o.mA+' g chuyển động '+fm(o.vA)+' m/s đụng vào xe B khối lượng '+o.mB+' g đang đứng yên. Sau va chạm xe A vẫn chạy cùng chiều cũ với tốc độ '+fm(o.vA2)+' m/s. Tính tốc độ xe B sau va chạm.',o.vB,'m/s',['|Δv_A| = '+fm(o.vA)+' − '+fm(o.vA2)+' = '+fm(o.vA-o.vA2)+' m/s','v_B = m_A|Δv_A|/m_B = '+o.mA+'·'+fm(o.vA-o.vA2)+'/'+o.mB+' = '+fm(o.vB)+' m/s']);},
+function(r){var o=until(function(){var mA=r.p([100,200,300,400]),vA=r.p([0.5,1,1.5,2]),vA2=r.p([0.1,0.2,0.5]),mB=r.p([100,200,400,500]);return{mA:mA,vA:vA,vA2:vA2,mB:mB,vB:mA*(vA+vA2)/mB};},function(o){return isn(o.vB,2);});return P('Xe A ('+o.mA+' g) chuyển động '+fm(o.vA)+' m/s đụng vào xe B ('+o.mB+' g) đứng yên rồi dội lại với tốc độ '+fm(o.vA2)+' m/s. Tính tốc độ xe B sau va chạm.',o.vB,'m/s',['|Δv_A| = '+fm(o.vA)+' + '+fm(o.vA2)+' = '+fm(o.vA+o.vA2)+' m/s','v_B = '+o.mA+'·'+fm(o.vA+o.vA2)+'/'+o.mB+' = '+fm(o.vB)+' m/s']);},
+function(r){var o=until(function(){var mA=r.p([100,200,300]),vA=r.p([1,1.5,2,3]),vA2=r.p([0.2,0.5,1]),mB=r.p([100,200,400]);return{mA:mA,vA:vA,vA2:vA2,mB:mB,vB:mA*(vA+vA2)/mB};},function(o){return isn(o.vB,2);});return P('Xe B ('+o.mB+' g) đứng yên bị xe A ('+o.mA+' g) đụng vào và chạy với tốc độ '+fm(o.vB)+' m/s. Xe A đang chạy '+fm(o.vA)+' m/s trước va chạm và bật ngược lại sau va chạm. Tính tốc độ bật lại của xe A (m/s).',o.vA2,'m/s',['m_A·(v_A + v_A′) = m_B·v_B ⇒ v_A′ = m_B·v_B/m_A − v_A','v_A′ = '+o.mB+'·'+fm(o.vB)+'/'+o.mA+' − '+fm(o.vA)+' = '+fm(o.vA2)+' m/s']);},
+function(r){var o=until(function(){var m1=r.p([1,2,3,4]),m2=r.p([2,4,6]),a1=r.p([1,2,3,4]);return{m1:m1,m2:m2,a1:a1,a2:a1*m1/m2};},function(o){return isn(o.a2,2);});return P('Hai xe lăn A ('+o.m1+' kg) và B ('+o.m2+' kg) đẩy nhau bằng lò xo. Xe A thu gia tốc '+o.a1+' m/s². Tính gia tốc của xe B.',o.a2,'m/s²',['F_AB = F_BA ⇒ m_A·a_A = m_B·a_B','a_B = '+o.m1+'·'+o.a1+'/'+o.m2+' = '+fm(o.a2)+' m/s²']);},
+function(r){var m=r.p([0.5,1,2]),dv=r.p([1,2,3,4]),dt=r.p([0.1,0.2,0.5]),F=m*dv/dt;return P('Quả bóng '+fm(m)+' kg đập vào tường làm vận tốc thay đổi '+dv+' m/s trong '+fm(dt)+' s. Tính độ lớn lực trung bình tường tác dụng lên bóng.',F,'N',['a = Δv/Δt = '+dv+'/'+fm(dt)+' = '+fm(dv/dt)+' m/s²','F = m·a = '+fm(m)+'·'+fm(dv/dt)+' = '+fm(F)+' N']);},
+function(r){var o=until(function(){var m1=r.p([1,2,3,4]),m2=r.p([2,4,6]),v1=r.p([1,2,3,4]);return{m1:m1,m2:m2,v1:v1,v2:m1*v1/m2};},function(o){return isn(o.v2,2);});return P('Hai xe lăn đứng yên, xe 1 ('+o.m1+' kg) và xe 2 ('+o.m2+' kg), nối bằng lò xo bị nén. Cắt dây, xe 1 chạy với tốc độ '+o.v1+' m/s. Tính tốc độ xe 2.',o.v2,'m/s',['m₁v₁ = m₂v₂ (độ lớn thay đổi vận tốc, ban đầu cùng đứng yên)','v₂ = '+o.m1+'·'+o.v1+'/'+o.m2+' = '+fm(o.v2)+' m/s']);},
+function(r){var m=r.p([40,42,45,48,50,52,55,58,60,65]);return P('Người khối lượng '+m+' kg đứng yên trên mặt đất (g = 10 m/s²). Tính độ lớn lực mà mặt đất tác dụng lên người.',10*m,'N',['Người đứng yên: phản lực N cân bằng với trọng lực','N = P = mg = '+m+'·10 = '+10*m+' N'],'N = P = mg');},
+function(r){var o=until(function(){var m1=r.p([50,60,70,80]),v1=r.p([2,3,4,5]),m2=r.p([100,150,200,250,300]);return{m1:m1,v1:v1,m2:m2,v2:m1*v1/m2};},function(o){return isn(o.v2,2);});return P('Người '+o.m1+' kg nhảy ngang khỏi một chiếc thuyền '+o.m2+' kg đang đứng yên trên mặt nước với tốc độ '+o.v1+' m/s so với bờ. Bỏ qua lực cản của nước. Tính tốc độ giật lùi của thuyền.',o.v2,'m/s',['Lực người đẩy thuyền = lực thuyền đẩy người','m_người·v₁ = m_thuyền·v₂ ⇒ v₂ = '+o.m1+'·'+o.v1+'/'+o.m2+' = '+fm(o.v2)+' m/s']);},
+function(r){var F=r.p([60,80,100,120,150,200]),k=r.p([2,3,4]);return P('Xe A nặng gấp '+k+' lần xe B. Khi hai xe va chạm, xe A tác dụng lên xe B một lực '+F+' N. Hỏi xe B tác dụng lên xe A lực có độ lớn bao nhiêu?',F,'N',['Theo định luật III: lực và phản lực luôn bằng nhau về độ lớn','F_BA = F_AB = '+F+' N (khối lượng khác nhau không làm đổi điều này)']);}
+]});
+
+/* ---------- CHƯƠNG 4 ---------- */
+add({id:'ma-sat-ngang',ch:4,name:'Ma sát trượt trên mặt ngang',cue:'Vật trượt/kéo trên mặt ngang: N = mg, F_ms = μN, rồi a = (F − F_ms)/m.',form:'F_ms = μ·N = μ·m·g  ;  a = (F − F_ms) / m',mn:'Mờ-u nhân N; kéo ngang thì F trừ ma sát rồi chia m.',g:[
+function(r){var m=r.p([2,5,10,20,50]),mu=r.p([0.1,0.2,0.25,0.3,0.4,0.5]),F=mu*m*10;return P('Vật khối lượng '+m+' kg trượt trên mặt ngang có hệ số ma sát trượt '+fm(mu)+'. Lấy g = 10 m/s². Tính độ lớn lực ma sát trượt.',F,'N',['N = mg = '+m*10+' N','F_ms = μN = '+fm(mu)+'·'+m*10+' = '+fm(F)+' N']);},
+function(r){var m=r.p([2,5,10,20,50]),mu=r.p([0.1,0.2,0.25,0.3,0.4,0.5]),F=mu*m*10;return P('Vật '+m+' kg trượt trên mặt ngang, lực ma sát trượt là '+fm(F)+' N (g = 10 m/s²). Tính hệ số ma sát trượt.',mu,'',['N = mg = '+m*10+' N','μ = F_ms/N = '+fm(F)+'/'+m*10+' = '+fm(mu)],'μ = F_ms / N');},
+function(r){var m=r.p([2,5,10,20,50]),mu=r.p([0.1,0.2,0.25,0.4,0.5]),F=mu*m*10;return P('Vật trượt trên mặt ngang có hệ số ma sát '+fm(mu)+', lực ma sát trượt '+fm(F)+' N (g = 10 m/s²). Tính khối lượng vật.',m,'kg',['F_ms = μmg ⇒ m = F_ms/(μg)','m = '+fm(F)+'/('+fm(mu)+'·10) = '+m+' kg']);},
+function(r){var m=r.p([2,5,10,20,50]),mu=r.p([0.1,0.2,0.25,0.3,0.4,0.5]),F=mu*m*10;return P('Cần kéo thùng '+m+' kg trên sàn ngang (μ = '+fm(mu)+', g = 10 m/s²) bằng lực ngang bao nhiêu để thùng chuyển động thẳng đều?',F,'N',['Chuyển động đều: ΣF = 0 ⇒ F = F_ms','F = μmg = '+fm(mu)+'·'+m+'·10 = '+fm(F)+' N'],'đều:  F = F_ms = μmg');},
+function(r){var o=until(function(){var m=r.p([2,4,5,10]),mu=r.p([0.1,0.2,0.25,0.3]),F=r.p([10,15,20,30,40,50]);return{m:m,mu:mu,F:F,a:(F-mu*m*10)/m};},function(o){return o.a>0&&isn(o.a,2);});return P('Kéo vật '+o.m+' kg trên mặt ngang bằng lực ngang '+o.F+' N. Hệ số ma sát trượt '+fm(o.mu)+', g = 10 m/s². Tính gia tốc của vật.',o.a,'m/s²',['F_ms = μmg = '+fm(o.mu*o.m*10)+' N','a = (F − F_ms)/m = ('+o.F+' − '+fm(o.mu*o.m*10)+')/'+o.m+' = '+fm(o.a)+' m/s²']);},
+function(r){var m=r.p([2,4,5,10]),mu=r.p([0.1,0.2,0.25,0.3]),a=r.p([0.5,1,1.5,2]),F=m*a+mu*m*10;return P('Cần kéo vật '+m+' kg trên mặt ngang (μ = '+fm(mu)+', g = 10 m/s²) bằng lực ngang bao nhiêu để vật có gia tốc '+fm(a)+' m/s²?',F,'N',['F − F_ms = ma ⇒ F = ma + μmg','F = '+m+'·'+fm(a)+' + '+fm(mu)+'·'+m+'·10 = '+fm(F)+' N'],'F = m·a + μ·m·g');},
+function(r){var o=until(function(){var m=r.p([2,4,5,10]),mu=r.p([0.1,0.2,0.25,0.3]),F=r.p([10,15,20,30,40]),t=r.p([2,3,4,5,10]);return{m:m,mu:mu,F:F,t:t,a:(F-mu*m*10)/m};},function(o){return o.a>0&&isn(o.a,2);});return P('Vật '+o.m+' kg nằm yên trên mặt ngang (μ = '+fm(o.mu)+', g = 10 m/s²) được kéo bằng lực ngang '+o.F+' N. Tính tốc độ của vật sau '+o.t+' s.',o.a*o.t,'m/s',['a = ('+o.F+' − '+fm(o.mu*o.m*10)+')/'+o.m+' = '+fm(o.a)+' m/s²','v = at = '+fm(o.a)+'·'+o.t+' = '+fm(o.a*o.t)+' m/s']);},
+function(r){var o=until(function(){var m=r.p([2,4,5,10]),mu=r.p([0.1,0.2,0.25,0.3]),F=r.p([10,15,20,30,40]),t=r.p([2,3,4,5,10]);return{m:m,mu:mu,F:F,t:t,a:(F-mu*m*10)/m};},function(o){return o.a>0&&isn(o.a,2);});return P('Vật '+o.m+' kg nằm yên trên mặt ngang (μ = '+fm(o.mu)+', g = 10 m/s²) được kéo bằng lực ngang '+o.F+' N. Tính quãng đường vật đi được sau '+o.t+' s.',.5*o.a*o.t*o.t,'m',['a = ('+o.F+' − '+fm(o.mu*o.m*10)+')/'+o.m+' = '+fm(o.a)+' m/s²','d = ½at² = ½·'+fm(o.a)+'·'+o.t+'² = '+fm(.5*o.a*o.t*o.t)+' m']);},
+function(r){var m=r.p([2,4,5,10]),mu=r.p([0.1,0.2,0.25,0.3]),a=r.p([0.5,1,1.5,2]),F=m*(a+mu*10);return P('Kéo vật '+m+' kg trên mặt ngang bằng lực ngang '+fm(F)+' N, vật có gia tốc '+fm(a)+' m/s² (g = 10 m/s²). Tính hệ số ma sát trượt.',mu,'',['F − μmg = ma ⇒ μ = (F − ma)/(mg)','μ = ('+fm(F)+' − '+m+'·'+fm(a)+')/('+m+'·10) = '+fm(mu)]);},
+function(r){var o=until(function(){var m=r.p([40,45,50,55,60]),F=r.p([200,220,240,250,260]),mu=r.p([0.2,0.25,0.3,0.35]);return{m:m,F:F,mu:mu,a:(F-mu*m*9.8)/m};},function(o){return o.a>0;});return P('Đẩy thùng '+o.m+' kg theo phương ngang bằng lực '+o.F+' N. Hệ số ma sát trượt '+fm(o.mu)+', g = 9,8 m/s². Tính gia tốc (làm tròn 2 chữ số thập phân).',o.a,'m/s²',['F_ms = μmg = '+fm(o.mu)+'·'+o.m+'·9,8 = '+fm(o.mu*o.m*9.8)+' N','a = ('+o.F+' − '+fm(o.mu*o.m*9.8)+')/'+o.m+' = '+fm(o.a)+' m/s²']);}
+]});
+
+add({id:'truot-tat-dan',ch:4,name:'Trượt tắt dần vì ma sát',cue:'Vật được đẩy cho trượt rồi chỉ còn ma sát hãm: chậm dần với a = μg.',form:'a = μ·g  ;  t = v₀/(μg)  ;  s = v₀²/(2μg)',mn:'Ma sát hãm: a bằng mu g; đi xa bằng v bình chia hai mu g.',g:[
+function(r){var o=until(function(){var v0=r.p([10,15,20]),mu=r.p([0.1,0.2,0.25,0.4,0.5]);return{v0:v0,mu:mu,s:v0*v0/(2*mu*10)};},function(o){return isn(o.s,2);});return P('Vật trượt trên mặt ngang với tốc độ đầu '+o.v0+' m/s, hệ số ma sát '+fm(o.mu)+', g = 10 m/s². Tính quãng đường vật trượt được cho đến khi dừng.',o.s,'m',['a = μg = '+fm(o.mu*10)+' m/s²','s = v₀²/(2a) = '+o.v0+'²/(2·'+fm(o.mu*10)+') = '+fm(o.s)+' m']);},
+function(r){var o=until(function(){var v0=r.p([10,15,20]),mu=r.p([0.1,0.2,0.25,0.4,0.5]);return{v0:v0,mu:mu,t:v0/(mu*10)};},function(o){return isn(o.t,2);});return P('Vật trượt trên mặt ngang với tốc độ đầu '+o.v0+' m/s, hệ số ma sát '+fm(o.mu)+', g = 10 m/s². Sau bao lâu vật dừng?',o.t,'s',['a = μg = '+fm(o.mu*10)+' m/s²','t = v₀/a = '+o.v0+'/'+fm(o.mu*10)+' = '+fm(o.t)+' s']);},
+function(r){var o=until(function(){var v0=r.p([10,15,20]),mu=r.p([0.1,0.2,0.25,0.4,0.5]);return{v0:v0,mu:mu,s:v0*v0/(2*mu*10)};},function(o){return isn(o.s,2);});return P('Vật trượt trên mặt ngang với tốc độ đầu '+o.v0+' m/s và dừng lại sau khi đi được '+fm(o.s)+' m. Lấy g = 10 m/s². Tính hệ số ma sát trượt.',o.mu,'',['v₀² = 2μg·s ⇒ μ = v₀²/(2gs)','μ = '+o.v0+'²/(2·10·'+fm(o.s)+') = '+fm(o.mu)]);},
+function(r){var o=until(function(){var v0=r.p([10,15,20]),mu=r.p([0.1,0.2,0.25,0.4,0.5]);return{v0:v0,mu:mu,t:v0/(mu*10)};},function(o){return isn(o.t,2);});return P('Vật trượt trên mặt ngang với tốc độ đầu '+o.v0+' m/s và dừng sau '+fm(o.t)+' s. Lấy g = 10 m/s². Tính hệ số ma sát trượt.',o.mu,'',['a = v₀/t = '+fm(o.v0/o.t)+' m/s² = μg','μ = a/g = '+fm(o.mu)]);},
+function(r){var mu=r.p([0.1,0.2,0.25,0.4,0.5]),v0=r.p([4,5,6,8,10]),s=v0*v0/(2*mu*10);return P('Vật trượt trên mặt ngang (μ = '+fm(mu)+', g = 10 m/s²) và dừng sau khi đi được '+fm(s)+' m. Tính tốc độ ban đầu của vật.',v0,'m/s',['v₀ = √(2μgs) = √(2·'+fm(mu)+'·10·'+fm(s)+') = '+fm(v0)+' m/s']);},
+function(r){var o=until(function(){var v0=r.p([18,36,54,72,90,108]),mu=r.p([0.4,0.5,0.8]);var u=v0/3.6;return{v0:v0,u:u,mu:mu,s:u*u/(2*mu*10)};},function(o){return isn(o.s,2);});return P('Xe chạy '+o.v0+' km/h thì phanh khóa bánh, trượt trên đường có μ = '+fm(o.mu)+' (g = 10 m/s²). Tính quãng đường xe trượt đến khi dừng.',o.s,'m',['v₀ = '+fm(o.u)+' m/s ; a = μg = '+fm(o.mu*10)+' m/s²','s = '+fm(o.u)+'²/(2·'+fm(o.mu*10)+') = '+fm(o.s)+' m']);},
+function(r){var o=until(function(){var v0=r.p([10,15,20]),mu=r.p([0.2,0.25,0.4,0.5]),t=r.p([1,2,3]);return{v0:v0,mu:mu,t:t,v:v0-mu*10*t};},function(o){return o.v>0;});return P('Vật trượt trên mặt ngang với tốc độ '+o.v0+' m/s, μ = '+fm(o.mu)+', g = 10 m/s². Tính tốc độ của vật sau '+o.t+' s.',o.v,'m/s',['a = −μg = −'+fm(o.mu*10)+' m/s²','v = v₀ + at = '+o.v0+' − '+fm(o.mu*10)+'·'+o.t+' = '+fm(o.v)+' m/s']);},
+function(r){var s1=r.p([20,30,40,60]),k=r.p([2,3]);return P('Trên đường khô xe phanh khóa bánh trượt '+s1+' m. Trên đường ướt hệ số ma sát chỉ bằng 1/'+k+' hệ số trên đường khô. Với cùng tốc độ ban đầu, xe trượt bao xa trên đường ướt?',s1*k,'m',['s = v₀²/(2μg) tỉ lệ nghịch với μ','μ giảm '+k+' lần ⇒ s tăng '+k+' lần','s = '+s1+'·'+k+' = '+s1*k+' m'],'s ∝ 1/μ (cùng v₀)');},
+function(r){var o=until(function(){var m=r.p([50,60,86,100]),v0=r.p([2,4,5]),s=r.p([1,2,2.5,4]);return{m:m,v0:v0,s:s,F:m*v0*v0/(2*s)};},function(o){return isn(o.F,2);});return P('Người đi xe đạp tổng khối lượng '+o.m+' kg chạy '+o.v0+' m/s trên đường ngang, khóa bánh và trượt thêm '+fm(o.s)+' m thì dừng. Tính độ lớn lực ma sát trượt.',o.F,'N',['a = v₀²/(2s) = '+fm(o.v0*o.v0/(2*o.s))+' m/s²','F_ms = m·a = '+o.m+'·'+fm(o.v0*o.v0/(2*o.s))+' = '+fm(o.F)+' N']);},
+function(r){var o=until(function(){var mu=r.p([0.4,0.5,0.8]),s=r.p([10,20,40,45]),u=Math.sqrt(2*mu*10*s);return{mu:mu,s:s,u:u,k:u*3.6};},function(o){return true;});return P('Xe phải phanh khóa bánh trượt đúng '+o.s+' m trên đường có μ = '+fm(o.mu)+' (g = 10 m/s²). Tính tốc độ của xe ngay trước khi phanh, theo km/h (làm tròn 1 chữ số thập phân).',o.k,'km/h',['v₀ = √(2μgs) = √(2·'+fm(o.mu)+'·10·'+o.s+') = '+fm(o.u,2)+' m/s','Đổi ×3,6: '+fm(o.k,1)+' km/h']);}
+]});
+
+add({id:'truot-doc',ch:4,name:'Trượt trên mặt phẳng nghiêng',cue:'Vật trượt xuống dốc: dọc dốc mg·sinα − μ·mg·cosα = ma (khối lượng m rút gọn).',form:'a = g·(sinα − μ·cosα)',mn:'Sin trừ mu-cô, nhân g là ra.',g:[
+function(r){var al=r.p([30,37,45,53]),o=AN[al],mu=r.p([0.1,0.2,0.25,0.3]),a=10*(o.s-mu*o.c);return P('Vật trượt xuống mặt phẳng nghiêng góc '+al+'°, μ = '+fm(mu)+', g = 10 m/s² '+an(al)+'. Tính gia tốc của vật.',a,'m/s²',['a = g(sinα − μcosα) = 10·('+fm(o.s,3)+' − '+fm(mu)+'·'+fm(o.c,3)+') = '+fm(a)+' m/s²']);},
+function(r){var al=r.p([30,37,45,53,60]),m2=r.p([1,2,3,4,5,6,8,10]),o=AN[al],a=10*o.s;return P('Vật '+m2+' kg trượt xuống mặt phẳng nghiêng góc '+al+'° không ma sát, g = 10 m/s² '+an(al)+'. Tính gia tốc của vật.',a,'m/s²',['μ = 0 ⇒ a = g·sinα = 10·'+fm(o.s,3)+' = '+fm(a)+' m/s²']);},
+function(r){var al=r.p([30,37,45,53]),m3=r.p([1,2,3,4,5,6,8,10]),o=AN[al],mu=o.s/o.c;return P('Vật '+m3+' kg trượt thẳng đều xuống mặt phẳng nghiêng góc '+al+'° '+an(al)+'. Tính hệ số ma sát trượt (làm tròn 2 chữ số thập phân).',mu,'',['Trượt đều: a = 0 ⇒ sinα = μcosα','μ = tanα = '+fm(o.s,3)+'/'+fm(o.c,3)+' = '+fm(mu)],'a = 0  ⇒  μ = tanα');},
+function(r){var al=r.p([30,37,45,53]),o=AN[al],mu=r.p([0.1,0.2,0.25]),a=10*(o.s-mu*o.c),t=r.p([2,3,4]);return P('Vật trượt từ nghỉ xuống mặt phẳng nghiêng góc '+al+'°, μ = '+fm(mu)+', g = 10 m/s² '+an(al)+'. Tính quãng đường vật đi được sau '+t+' s (làm tròn 2 chữ số thập phân).',.5*a*t*t,'m',['a = '+fm(a)+' m/s²','d = ½at² = ½·'+fm(a)+'·'+t+'² = '+fm(.5*a*t*t)+' m']);},
+function(r){var al=r.p([30,37,45,53]),o=AN[al],mu=r.p([0.1,0.2,0.25]),a=10*(o.s-mu*o.c),t=r.p([2,3,4]);return P('Vật trượt từ nghỉ xuống mặt phẳng nghiêng góc '+al+'°, μ = '+fm(mu)+', g = 10 m/s² '+an(al)+'. Tính tốc độ của vật sau '+t+' s (làm tròn 2 chữ số thập phân).',a*t,'m/s',['a = '+fm(a)+' m/s²','v = at = '+fm(a)+'·'+t+' = '+fm(a*t)+' m/s']);},
+function(r){var al=r.p([30,37,45,53]),o=AN[al],mu=r.p([0.1,0.2,0.25]),a=10*(o.s-mu*o.c),L=r.p([4,8,10,20]),t=Math.sqrt(2*L/a);return P('Vật trượt từ nghỉ xuống mặt phẳng nghiêng dài '+L+' m, góc nghiêng '+al+'°, μ = '+fm(mu)+', g = 10 m/s² '+an(al)+'. Tính thời gian trượt hết dốc (làm tròn 2 chữ số thập phân).',t,'s',['a = '+fm(a)+' m/s²','t = √(2L/a) = √(2·'+L+'/'+fm(a)+') = '+fm(t)+' s']);},
+function(r){var al=r.p([30,37,45,53]),o=AN[al],mu=r.p([0.1,0.2,0.25,0.3]),a0=10*(o.s-mu*o.c),a=Math.round(a0*100)/100,mu2=(10*o.s-a)/(10*o.c);return P('Vật trượt xuống mặt phẳng nghiêng góc '+al+'° với gia tốc '+fm(a)+' m/s² (g = 10 m/s²; '+ani(al)+'). Tính hệ số ma sát trượt (làm tròn 2 chữ số thập phân).',mu2,'',['a = g(sinα − μcosα) ⇒ μ = (g·sinα − a)/(g·cosα)','μ = (10·'+fm(o.s,3)+' − '+fm(a)+')/(10·'+fm(o.c,3)+') = '+fm(mu2)]);},
+function(r){var al=r.p([30,37,45,53]),o=AN[al],mu=r.p([0.1,0.2,0.25]),a=10*(o.s-mu*o.c),L=r.p([4,8,10,20]),v=Math.sqrt(2*a*L);return P('Vật trượt từ nghỉ xuống mặt phẳng nghiêng dài '+L+' m, góc '+al+'°, μ = '+fm(mu)+', g = 10 m/s² '+an(al)+'. Tính tốc độ ở chân dốc (làm tròn 2 chữ số thập phân).',v,'m/s',['a = '+fm(a)+' m/s²','v = √(2aL) = √(2·'+fm(a)+'·'+L+') = '+fm(v)+' m/s']);},
+function(r){var al=r.p([30,37,45,53]),o=AN[al],mu=r.p([0.1,0.2,0.25,0.3]),m=r.p([1,2,3,5]),F=mu*m*10*o.c;return P('Vật '+m+' kg trượt xuống mặt phẳng nghiêng góc '+al+'°, μ = '+fm(mu)+', g = 10 m/s² '+an(al)+'. Tính độ lớn lực ma sát trượt.',F,'N',['N = mg·cosα = '+m*10+'·'+fm(o.c,3)+' = '+fm(m*10*o.c)+' N','F_ms = μN = '+fm(mu)+'·'+fm(m*10*o.c)+' = '+fm(F)+' N']);},
+function(r){var al=r.p([30,37,45,53]),o=AN[al],mu=r.p([0.1,0.2,0.25]),m=r.p([1,2,3,5]),a=10*(o.s-mu*o.c);return P('Vật '+m+' kg trượt xuống mặt phẳng nghiêng góc '+al+'°, μ = '+fm(mu)+', g = 10 m/s² '+an(al)+'. Tính hợp lực tác dụng lên vật dọc theo mặt phẳng nghiêng (làm tròn 2 chữ số thập phân).',m*a,'N',['a = '+fm(a)+' m/s²','F = m·a = '+m+'·'+fm(a)+' = '+fm(m*a)+' N'],'ΣF dọc dốc = P·sinα − F_ms = m·a');}
+]});
+
+add({id:'keo-xien',ch:4,name:'Kéo hoặc đẩy xiên góc α',cue:'Lực F xiên góc α với mặt ngang: tách F cosα (kéo ngang) và F sinα (làm đổi áp lực N).',form:'N = mg − F·sinα (kéo lên)  ;  F·cosα − μN = ma',mn:'Kéo xiên lên thì sàn đỡ ít đi: N bằng P trừ F sin.',g:[
+function(r){var al=r.p([30,37,53,60]),o=AN[al],m=r.p([5,10,15,20]),F=r.p([10,20,25,30,40,50]);return P('Kéo thùng '+m+' kg bằng lực '+F+' N hướng lên, hợp với mặt ngang góc '+al+'° (g = 10 m/s²; '+ani(al)+'). Tính phản lực N của sàn.',m*10-F*o.s,'N',['Oy: N + F·sinα = mg','N = '+m*10+' − '+F+'·'+fm(o.s,3)+' = '+fm(m*10-F*o.s)+' N']);},
+function(r){var al=r.p([30,37,53,60]),o=AN[al],m=r.p([5,10,15,20]),F=r.p([10,20,25,30,40]),mu=r.p([0.1,0.2,0.25,0.3]),N=m*10-F*o.s;return P('Kéo thùng '+m+' kg bằng lực '+F+' N hướng lên hợp mặt ngang góc '+al+'°, μ = '+fm(mu)+' (g = 10 m/s²; '+ani(al)+'). Tính lực ma sát trượt.',mu*N,'N',['N = mg − F·sinα = '+fm(N)+' N','F_ms = μN = '+fm(mu)+'·'+fm(N)+' = '+fm(mu*N)+' N']);},
+function(r){var o2=until(function(){var al=r.p([30,37,53,60]),m=r.p([5,10,15,20]),F=r.p([30,40,50,60,80]),mu=r.p([0.1,0.2,0.25]),o=AN[al],N=m*10-F*o.s,a=(F*o.c-mu*N)/m;return{al:al,o:o,m:m,F:F,mu:mu,N:N,a:a};},function(o){return o.N>0&&o.a>0;});var q=o2;return P('Kéo thùng '+q.m+' kg bằng lực '+q.F+' N hướng lên hợp mặt ngang góc '+q.al+'°, μ = '+fm(q.mu)+' (g = 10 m/s²; '+ani(q.al)+'). Tính gia tốc (làm tròn 2 chữ số thập phân).',q.a,'m/s²',['N = mg − F·sinα = '+fm(q.N)+' N ; F_ms = '+fm(q.mu*q.N)+' N','a = (F·cosα − F_ms)/m = ('+fm(q.F*q.o.c)+' − '+fm(q.mu*q.N)+')/'+q.m+' = '+fm(q.a)+' m/s²']);},
+function(r){var al=r.p([30,37,53,60]),o=AN[al],m=r.p([5,10,20]),mu=r.p([0.2,0.25,0.3,0.5]),F=mu*m*10/(o.c+mu*o.s);return P('Kéo thùng '+m+' kg chuyển động thẳng đều bằng lực hợp mặt ngang góc '+al+'° hướng lên, μ = '+fm(mu)+' (g = 10 m/s²; '+ani(al)+'). Tính độ lớn lực kéo (làm tròn 2 chữ số thập phân).',F,'N',['F·cosα = μ(mg − F·sinα) ⇒ F = μmg/(cosα + μ·sinα)','F = '+fm(mu*m*10)+'/('+fm(o.c,3)+' + '+fm(mu)+'·'+fm(o.s,3)+') = '+fm(F)+' N'],'F = μmg / (cosα + μ·sinα)');},
+function(r){var al=r.p([30,37,53,60]),o=AN[al],m=r.p([5,10,20]),F=r.p([20,25,30,40,50]),mu=F*o.c/(m*10-F*o.s);return P('Kéo thùng '+m+' kg chuyển động thẳng đều bằng lực '+F+' N hướng lên hợp mặt ngang góc '+al+'° (g = 10 m/s²; '+ani(al)+'). Tính hệ số ma sát trượt (làm tròn 2 chữ số thập phân).',mu,'',['N = mg − F·sinα = '+fm(m*10-F*o.s)+' N','Đều: F·cosα = μN ⇒ μ = '+fm(F*o.c)+'/'+fm(m*10-F*o.s)+' = '+fm(mu)]);},
+function(r){var o2=until(function(){var m=r.p([2,4,5]),F=r.p([10,15,20]),Fms=r.p([2.5,5,7.5]),t=r.p([3,4,5]),a=(F*0.866-Fms)/m;return{m:m,F:F,Fms:Fms,t:t,a:a};},function(o){return o.a>0;});var q=o2;return P('Kéo vật '+q.m+' kg nằm yên trên sàn bằng lực '+q.F+' N hợp mặt ngang góc 30° (cos30° ≈ 0,866). Lực ma sát giữa vật và sàn là '+fm(q.Fms)+' N. Tính tốc độ của vật sau '+q.t+' s (làm tròn 2 chữ số thập phân).',q.a*q.t,'m/s',['Theo phương ngang: F·cos30° − F_ms = ma','a = ('+fm(q.F*0.866)+' − '+fm(q.Fms)+')/'+q.m+' = '+fm(q.a)+' m/s²','v = at = '+fm(q.a)+'·'+q.t+' = '+fm(q.a*q.t)+' m/s']);},
+function(r){var al=r.p([30,37,53,60]),o=AN[al],m=r.p([5,10,15,20]),F=r.p([10,20,25,30,40,50]);return P('Đẩy thùng '+m+' kg bằng lực '+F+' N hướng XUỐNG, hợp với mặt ngang góc '+al+'° (g = 10 m/s²; '+ani(al)+'). Tính phản lực N của sàn.',m*10+F*o.s,'N',['Oy: N = mg + F·sinα','N = '+m*10+' + '+F+'·'+fm(o.s,3)+' = '+fm(m*10+F*o.s)+' N'],'đẩy xuống:  N = mg + F·sinα');},
+function(r){var al=r.p([30,37,53,60]),o=AN[al],m=r.p([5,10,15,20]),F=r.p([10,20,25,30,40]),mu=r.p([0.1,0.2,0.25,0.3]),N=m*10+F*o.s;return P('Đẩy thùng '+m+' kg bằng lực '+F+' N hướng xuống hợp mặt ngang góc '+al+'°, μ = '+fm(mu)+' (g = 10 m/s²; '+ani(al)+'). Tính lực ma sát trượt.',mu*N,'N',['N = mg + F·sinα = '+fm(N)+' N','F_ms = μN = '+fm(mu)+'·'+fm(N)+' = '+fm(mu*N)+' N']);},
+function(r){var al=r.p([30,37,53,60]),o=AN[al],F=r.p([20,30,40,50]),mu=r.p([0.2,0.25,0.3,0.5]);return P('Khi kéo thùng bằng lực '+F+' N hướng lên hợp mặt ngang góc '+al+'° thay vì kéo ngang, lực ma sát trượt giảm đi bao nhiêu so với trường hợp kéo ngang (μ = '+fm(mu)+') ? '+an(al),mu*F*o.s,'N',['Kéo xiên lên làm N giảm đúng F·sinα','Độ giảm ma sát = μ·F·sinα = '+fm(mu)+'·'+F+'·'+fm(o.s,3)+' = '+fm(mu*F*o.s)+' N']);},
+function(r){var al=r.p([30,37,53,60]),o=AN[al],m=r.p([2,4,5,10]),F=m*10/o.s;return P('Phải kéo vật '+m+' kg bằng lực tối thiểu bao nhiêu, hướng lên hợp mặt ngang góc '+al+'°, để vật vừa rời khỏi sàn? (g = 10 m/s² '+an(al)+', làm tròn 2 chữ số thập phân)',F,'N',['Vừa rời sàn: N = 0 ⇒ F·sinα = mg','F = mg/sinα = '+m*10+'/'+fm(o.s,3)+' = '+fm(F)+' N']);}
+]});
+
+/* ---------- CHƯƠNG 5 ---------- */
+add({id:'archimedes',ch:5,name:'Tính lực đẩy Archimedes',cue:'Vật nhúng trong chất lỏng: F_A = ρ·g·V, với V là thể tích phần chìm. Chú ý đổi đơn vị thể tích.',form:'F_A = ρ·g·V = d·V',mn:'Rô Gờ Vê: chất lỏng nào, phần chìm bao nhiêu.',g:[
+function(r){var V=r.p([0.5,1,1.5,2,2.5,3,4,5,6,8]),F=1000*10*V*1e-3;return P('Quả cầu thể tích '+fm(V)+' dm³ nhúng chìm hoàn toàn trong nước (ρ = 1000 kg/m³, g = 10 m/s²). Tính lực đẩy Archimedes.',F,'N',['V = '+fm(V)+' dm³ = '+fm(V*1e-3,4)+' m³','F_A = ρgV = 1000·10·'+fm(V*1e-3,4)+' = '+fm(F)+' N']);},
+function(r){var V=r.p([50,100,150,200,250,300,400,500,800,1000]),F=1000*10*V*1e-6;return P('Vật thể tích '+V+' cm³ nhúng chìm hoàn toàn trong nước (ρ = 1000 kg/m³, g = 10 m/s²). Tính lực đẩy Archimedes.',F,'N',['V = '+V+' cm³ = '+fm(V*1e-6,6)+' m³','F_A = ρgV = 1000·10·'+fm(V*1e-6,6)+' = '+fm(F)+' N']);},
+function(r){var l=r.p([['dầu',800],['nước muối',1200],['xăng',700],['nước',1000]]),V=r.p([0.001,0.002,0.005,0.01]),F=l[1]*10*V;return P('Vật thể tích '+fm(V,3)+' m³ nhúng chìm hoàn toàn trong '+l[0]+' (ρ = '+l[1]+' kg/m³, g = 10 m/s²). Tính lực đẩy Archimedes.',F,'N',['F_A = ρgV = '+l[1]+'·10·'+fm(V,3)+' = '+fm(F)+' N']);},
+function(r){var V=r.p([100,150,200,250,300,400,500,600,800,1000]),F=1000*10*V*1e-6;return P('Vật nhúng chìm hoàn toàn trong nước chịu lực đẩy Archimedes '+fm(F)+' N (ρ = 1000 kg/m³, g = 10 m/s²). Tính thể tích vật (cm³).',V,'cm³',['V = F_A/(ρg) = '+fm(F)+'/(1000·10) = '+fm(F/1e4,6)+' m³','= '+V+' cm³'],'V = F_A / (ρ·g)');},
+function(r){var l=r.p([800,1200,700,1000,1300]),V=r.p([2,4,5,10]),F=l*10*V*1e-3;return P('Vật thể tích '+V+' dm³ nhúng chìm hoàn toàn trong một chất lỏng, chịu lực đẩy '+fm(F)+' N (g = 10 m/s²). Tính khối lượng riêng của chất lỏng (kg/m³).',l,'kg/m³',['V = '+V+' dm³ = '+fm(V*1e-3,3)+' m³','ρ = F_A/(gV) = '+fm(F)+'/(10·'+fm(V*1e-3,3)+') = '+l+' kg/m³'],'ρ = F_A / (g·V)');},
+function(r){var V=r.p([200,400,500,800,1000]),k=r.p([0.25,0.5,0.75]),F=1000*10*V*k*1e-6;return P('Khối gỗ thể tích '+V+' cm³ nổi trong nước, '+fm(k*100,0)+'% thể tích chìm trong nước (ρ = 1000 kg/m³, g = 10 m/s²). Tính lực đẩy Archimedes.',F,'N',['V chìm = '+fm(k)+'·'+V+' = '+fm(k*V)+' cm³','F_A = ρg·V_chìm = 1000·10·'+fm(k*V*1e-6,6)+' = '+fm(F)+' N'],'V trong công thức là thể tích PHẦN CHÌM');},
+function(r){var a=r.p([4,5,6,8,10]),b=r.p([5,10,20]),c=r.p([5,10]),V=a*b*c,F=1000*10*V*1e-6;return P('Khối hộp '+a+' cm × '+b+' cm × '+c+' cm nhúng chìm hoàn toàn trong nước (ρ = 1000 kg/m³, g = 10 m/s²). Tính lực đẩy Archimedes.',F,'N',['V = '+a+'·'+b+'·'+c+' = '+V+' cm³ = '+fm(V*1e-6,6)+' m³','F_A = 1000·10·'+fm(V*1e-6,6)+' = '+fm(F)+' N']);},
+function(r){var Fw=r.p([2,3,4,5,6,8,10,12,15,20]);return P('Một vật nhúng chìm hoàn toàn trong nước chịu lực đẩy '+Fw+' N. Nếu nhúng chìm hoàn toàn cùng vật đó vào dầu (ρ = 800 kg/m³) thì lực đẩy là bao nhiêu? (nước 1000 kg/m³)',Fw*0.8,'N',['Cùng V, F_A tỉ lệ với ρ','F_A,dầu = '+Fw+'·800/1000 = '+fm(Fw*.8)+' N'],'cùng V:  F_A ∝ ρ');},
+function(r){var a=r.p([4,5,6,8,10,12,15,20,25,30]),F=1000*10*a*a*a*1e-6;return P('Khối lập phương cạnh '+a+' cm nhúng chìm hoàn toàn trong nước (ρ = 1000 kg/m³, g = 10 m/s²). Tính lực đẩy Archimedes.',F,'N',['V = '+a+'³ = '+a*a*a+' cm³ = '+fm(a*a*a*1e-6,6)+' m³','F_A = '+fm(F)+' N']);},
+function(r){var d=r.p([7000,8000,9000,10000,11000,12000,13000]),V=r.p([0.0005,0.001,0.0015,0.002,0.003,0.004,0.005]),F=d*V;return P('Vật thể tích '+fm(V,4)+' m³ nhúng chìm hoàn toàn trong chất lỏng có trọng lượng riêng '+d+' N/m³. Tính lực đẩy Archimedes.',F,'N',['F_A = d·V = '+d+'·'+fm(V,4)+' = '+fm(F)+' N'],'F_A = d·V  (d = ρg)');}
+]});
+
+add({id:'luc-ke',ch:5,name:'Lực kế và lực đẩy Archimedes',cue:'Treo vật vào lực kế rồi nhúng nước: số chỉ giảm; F + F_A = P.',form:'F_A = P − F  ;  V = F_A/d  ;  ρ_vật = ρ_nước·P/F_A',mn:'Nhẹ đi bao nhiêu thì lực đẩy bấy nhiêu.',g:[
+function(r){var P0=r.p([1.7,2.13,3,4.5,5,6.4]),FA=r.p([0.3,0.5,0.8,1,1.2,1.8]);return P('Treo vật vào lực kế ngoài không khí lực kế chỉ '+fm(P0)+' N; nhúng chìm trong nước lực kế chỉ '+fm(P0-FA)+' N. Tính lực đẩy Archimedes.',FA,'N',['F_A = P − F = '+fm(P0)+' − '+fm(P0-FA)+' = '+fm(FA)+' N']);},
+function(r){var FA=r.p([0.3,0.5,0.8,1,1.2,2]),P0=r.p([3,4,5,6]);return P('Vật treo vào lực kế chỉ '+fm(P0)+' N ngoài không khí và '+fm(P0-FA)+' N khi nhúng chìm hoàn toàn trong nước (d = 10000 N/m³). Tính thể tích vật (cm³).',FA*100,'cm³',['F_A = '+fm(P0)+' − '+fm(P0-FA)+' = '+fm(FA)+' N','V = F_A/d = '+fm(FA)+'/10000 = '+fm(FA/1e4,6)+' m³ = '+fm(FA*100)+' cm³']);},
+function(r){var V=r.p([0.2,0.5,1,2]),F=r.p([3,4,5,6]),FA=10000*V*1e-3;return P('Vật có thể tích '+fm(V)+' dm³ treo vào lực kế, nhúng chìm hoàn toàn trong nước (d = 10000 N/m³) thì lực kế chỉ '+fm(F)+' N. Tính trọng lượng của vật.',F+FA,'N',['F_A = dV = 10000·'+fm(V*1e-3,4)+' = '+fm(FA)+' N','P = F + F_A = '+fm(F)+' + '+fm(FA)+' = '+fm(F+FA)+' N'],'P = F + F_A');},
+function(r){var V=r.p([20,30,50,80,100]),P0=r.p([2,3,5,8,10]),FA=V*0.01;return P('Vật nặng '+P0+' N có thể tích '+V+' cm³. Khi nhúng chìm hoàn toàn trong nước (d = 10000 N/m³), lực kế chỉ bao nhiêu?',P0-FA,'N',['F_A = dV = 10000·'+V+'·10⁻⁶ = '+fm(FA)+' N','F = P − F_A = '+P0+' − '+fm(FA)+' = '+fm(P0-FA)+' N']);},
+function(r){var o=until(function(){var rv=r.p([2700,7800,8900,11300,2500]),FA=r.p([0.5,1,2,3,4,5]);var P0=rv/1000*FA;return{rv:rv,FA:FA,P0:P0};},function(o){return isn(o.P0,2);});return P('Vật treo vào lực kế chỉ '+fm(o.P0)+' N ngoài không khí và '+fm(o.P0-o.FA)+' N khi nhúng chìm hoàn toàn trong nước (ρ = 1000 kg/m³). Tính khối lượng riêng của vật (kg/m³).',o.rv,'kg/m³',['F_A = '+fm(o.P0)+' − '+fm(o.P0-o.FA)+' = '+fm(o.FA)+' N','ρ_vật = ρ_nước·P/F_A = 1000·'+fm(o.P0)+'/'+fm(o.FA)+' = '+fm(o.rv,0)+' kg/m³'],'ρ_vật = ρ_nước · P / F_A');},
+function(r){var o=until(function(){var l=r.p([800,1200,1300,700]),FAw=r.p([1,2,3,4]),P0=r.p([5,6,8,10]);return{l:l,FAw:FAw,P0:P0,FAl:FAw*l/1000};},function(o){return isn(o.FAl,2)&&o.P0>o.FAw&&o.P0>o.FAl;});return P('Vật treo vào lực kế chỉ '+o.P0+' N ngoài không khí; nhúng chìm trong nước chỉ '+fm(o.P0-o.FAw)+' N; nhúng chìm trong một chất lỏng X chỉ '+fm(o.P0-o.FAl)+' N. Tính khối lượng riêng của chất lỏng X (nước 1000 kg/m³).',o.l,'kg/m³',['F_A,nước = '+fm(o.FAw)+' N ; F_A,X = '+fm(o.FAl)+' N','ρ_X = ρ_nước·F_A,X/F_A,nước = 1000·'+fm(o.FAl)+'/'+fm(o.FAw)+' = '+fm(o.l,0)+' kg/m³'],'cùng V:  ρ ∝ F_A');},
+function(r){var P0=r.p([4,5,8,10]),FA=r.p([1,2,2.5,4]);return P('Vật nặng '+P0+' N, khi nhúng chìm trong nước chịu lực đẩy '+fm(FA)+' N. Số chỉ lực kế giảm đi bao nhiêu phần trăm so với ngoài không khí?',FA/P0*100,'%',['Số chỉ giảm đúng bằng F_A','% = F_A/P·100 = '+fm(FA)+'/'+P0+'·100 = '+fm(FA/P0*100)+' %']);},
+function(r){var V=r.p([100,200,400,500]),P0=r.p([5,8,10,12]),k=r.p([0.5,0.25]),FA=V*0.01*k;return P('Vật nặng '+P0+' N, thể tích '+V+' cm³, được nhúng chìm '+fm(k*100,0)+'% thể tích trong nước (d = 10000 N/m³). Tính số chỉ lực kế.',P0-FA,'N',['V chìm = '+fm(k*V)+' cm³','F_A = 10000·'+fm(k*V*1e-6,6)+' = '+fm(FA)+' N','F = P − F_A = '+P0+' − '+fm(FA)+' = '+fm(P0-FA)+' N']);},
+function(r){var o=until(function(){var P0=r.p([2,3,5,8]),FA=r.p([0.5,1,1.5,2]);return{P0:P0,FA:FA,F:P0-FA};},function(o){return o.F>0;});return P('Vật khối lượng '+fm(o.P0/10)+' kg (g = 10 m/s²) treo vào lực kế, nhúng chìm trong nước thì lực kế chỉ '+fm(o.F)+' N. Tính thể tích vật (cm³, d nước = 10000 N/m³).',o.FA*100,'cm³',['P = mg = '+fm(o.P0)+' N','F_A = P − F = '+fm(o.FA)+' N','V = F_A/d = '+fm(o.FA*100)+' cm³']);},
+function(r){var V=r.p([50,100,200,300]),P0=r.p([5,8,10]),FAw=V*0.01,FAo=FAw*0.8;return P('Vật nặng '+P0+' N, thể tích '+V+' cm³. Nhúng chìm hoàn toàn trong dầu (ρ = 800 kg/m³, g = 10 m/s²) thì lực kế chỉ bao nhiêu?',P0-FAo,'N',['F_A,dầu = ρgV = 800·10·'+fm(V*1e-6,6)+' = '+fm(FAo)+' N','F = P − F_A = '+P0+' − '+fm(FAo)+' = '+fm(P0-FAo)+' N']);}
+]});
+
+add({id:'vat-noi',ch:5,name:'Vật nổi cân bằng',cue:'Vật nổi (không chìm hẳn): lực đẩy bằng trọng lượng, F_A = P.',form:'ρ·S·x = m  ⇒  x = m/(ρ·S)  ;  phần nổi = h − x',mn:'Nổi thì F_A bằng P: phần chìm x bằng m chia (rô S).',g:[
+function(r){var o=until(function(){var m=r.p([120,150,160,200,240,300]),S=r.p([20,30,40,50,60]);return{m:m,S:S,x:m/S};},function(o){return isn(o.x,2)&&o.x<10;});return P('Khối gỗ hộp có tiết diện đáy '+o.S+' cm², khối lượng '+o.m+' g, nổi thẳng đứng trong nước (ρ = 1 g/cm³). Tính chiều cao phần chìm (cm).',o.x,'cm',['F_A = P ⇒ ρ·S·x = m','x = m/(ρS) = '+o.m+'/(1·'+o.S+') = '+fm(o.x)+' cm']);},
+function(r){var o=until(function(){var m=r.p([120,150,160,200,240,300]),S=r.p([20,30,40,50,60]),h=r.p([10,12,15]);return{m:m,S:S,h:h,x:m/S};},function(o){return isn(o.x,2)&&o.x<o.h;});return P('Khối gỗ hộp tiết diện '+o.S+' cm², cao '+o.h+' cm, khối lượng '+o.m+' g, nổi thẳng đứng trong nước (ρ = 1 g/cm³). Tính chiều cao phần gỗ nhô lên khỏi mặt nước (cm).',o.h-o.x,'cm',['Phần chìm x = m/(ρS) = '+o.m+'/'+o.S+' = '+fm(o.x)+' cm','Phần nổi = h − x = '+o.h+' − '+fm(o.x)+' = '+fm(o.h-o.x)+' cm']);},
+function(r){var rg=r.p([500,600,700,750,800,900]),h=r.p([10,20,25,30,40]),x=h*rg/1000;return P('Khối gỗ hình hộp cao '+h+' cm, khối lượng riêng '+rg+' kg/m³, nổi thẳng đứng trong nước (1000 kg/m³). Tính chiều cao phần chìm (cm).',x,'cm',['F_A = P ⇒ ρ_nước·x = ρ_gỗ·h','x = h·ρ_gỗ/ρ_nước = '+h+'·'+rg+'/1000 = '+fm(x)+' cm'],'x / h = ρ_vật / ρ_chất lỏng');},
+function(r){var rg=r.p([500,600,700,750,800,900]),h=r.p([10,20,25,30,40]),no=h*(1-rg/1000);return P('Khối gỗ hộp cao '+h+' cm nổi thẳng đứng trong nước, phần nhô lên khỏi mặt nước cao '+fm(no)+' cm. Tính khối lượng riêng của gỗ (kg/m³).',rg,'kg/m³',['Phần chìm x = '+h+' − '+fm(no)+' = '+fm(h-no)+' cm','ρ_gỗ = ρ_nước·x/h = 1000·'+fm(h-no)+'/'+h+' = '+fm(rg,0)+' kg/m³']);},
+function(r){var rg=r.p([500,600,700,800,900]),a=r.p([10,20,30]),no=a*(1-rg/1000);return P('Khối lập phương gỗ cạnh '+a+' cm có khối lượng riêng '+rg+' kg/m³ nổi trong nước (1000 kg/m³), một mặt song song mặt nước. Tính chiều cao phần nổi (cm).',no,'cm',['x = a·ρ_gỗ/ρ_nước = '+fm(a*rg/1000)+' cm','Phần nổi = a − x = '+a+' − '+fm(a*rg/1000)+' = '+fm(no)+' cm']);},
+function(r){var m=r.p([0.2,0.3,0.5,0.8,1,1.5,2,2.5,3,5]);return P('Vật khối lượng '+fm(m)+' kg nổi cân bằng trên mặt nước (g = 10 m/s²). Tính lực đẩy Archimedes tác dụng lên vật.',m*10,'N',['Nổi cân bằng ⇒ F_A = P = mg','F_A = '+fm(m)+'·10 = '+fm(m*10)+' N']);},
+function(r){var m=r.p([160,200,240,320,400,480,500,640,800,1000]);return P('Khối gỗ khối lượng '+m+' g nổi trong dầu (ρ = 0,8 g/cm³). Tính thể tích phần chìm trong dầu (cm³).',m/0.8,'cm³',['F_A = P ⇒ ρ·V_chìm = m','V_chìm = m/ρ = '+m+'/0,8 = '+fm(m/.8)+' cm³']);},
+function(r){var x=r.p([2,3,4,5,6,7,8,9,10,12]);return P('Khối gỗ nổi thẳng đứng trong nước, phần chìm cao '+x+' cm. Thả cùng khối gỗ đó vào dầu (800 kg/m³), phần chìm cao bao nhiêu cm? (nước 1000 kg/m³)',x*1.25,'cm',['x·ρ = const ⇒ x_dầu = x_nước·1000/800','x_dầu = '+x+'·1,25 = '+fm(x*1.25)+' cm'],'x ∝ 1/ρ_chất lỏng');},
+function(r){var S=r.p([20,40,50,100]),dx=r.p([0.5,1,2,3]);return P('Khối gỗ có tiết diện đáy '+S+' cm² nổi thẳng đứng trong nước. Đặt thêm một vật lên trên thì khối gỗ chìm thêm '+fm(dx)+' cm. Tính khối lượng vật đặt thêm (g, ρ nước = 1 g/cm³).',S*dx,'g',['Δm = ρ·S·Δx = 1·'+S+'·'+fm(dx)+' = '+fm(S*dx)+' g'],'Δm = ρ·S·Δx');},
+function(r){var f=r.p([0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.6]);return P('Một khối gỗ nổi trong nước, phần nhô lên chiếm '+fm(f*100,0)+'% thể tích. Tính khối lượng riêng của gỗ (kg/m³, nước 1000 kg/m³).',1000*(1-f),'kg/m³',['Phần chìm = 1 − '+fm(f)+' = '+fm(1-f)+' thể tích','ρ_gỗ = ρ_nước·(1 − '+fm(f)+') = '+fm(1000*(1-f),0)+' kg/m³']);}
+]});
+
+/* ---------- NGÂN HÀNG BÀI: mỗi (dạng, bài) có 10 biến thể khác nhau ---------- */
+var BANK={};
+function bank(di,b){var k=di*10+b;if(BANK[k])return BANK[k];var seen={},out=[];
+ for(var v=0;v<10;v++){var p=null;
+  for(var salt=0;salt<40;salt++){
+   var r=mkR(Math.imul(di*1000+b*10+v+1+salt*104729,2654435761)>>>0),q;
+   try{q=D[di].g[b](r);}catch(e){continue;}
+   p=q;if(!seen[q.q])break;}
+  seen[p.q]=1;out.push(p);}
+ BANK[k]=out;return out;}
+function make(di,b,v){var p=bank(di,b)[v],d=D[di];return{q:p.q,a:p.a,u:p.u,work:p.work,form:p.form||d.form,cue:d.cue,mn:d.mn,d:di,b:b,v:v};}
+function checkAns(p,s){var x=parseFloat(String(s).trim().replace(/−/g,'-').replace(',','.'));if(isNaN(x))return null;return Math.abs(x-p.a)<=Math.max(0.015*Math.abs(p.a),0.006);}
+
+/* ===================== GIAO DIỆN: HỌC THUỘC · LUYỆN DẠNG · THI THỬ ===================== */
+var KEY2="vl10-luyen-v1";
+var S={p:{},c:{},x:{best:0,hist:[]},plan:{}};
+try{var raw2=localStorage.getItem(KEY2);if(raw2){var pp=JSON.parse(raw2);if(pp&&pp.p&&pp.c)S=pp;}}catch(e){}
+if(!S.x)S.x={best:0,hist:[]};if(!S.plan)S.plan={};
+function persist2(){try{localStorage.setItem(KEY2,JSON.stringify(S));}catch(e){}}
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+var CHN=["","Chương 1 · Động học","Chương 2 · Tổng hợp lực","Chương 3 · Newton","Chương 4 · Ma sát","Chương 5 · Archimedes"];
+var CHS=["","Động học","Tổng hợp lực","Newton","Ma sát","Archimedes"];
+function K(di,b,v){return di+"-"+b+"-"+v;}
+function dStat(di){var ok=0,bad=0;for(var b=0;b<10;b++)for(var v=0;v<10;v++){var s=S.p[K(di,b,v)];if(s===1)ok++;else if(s===2)bad++;}return{ok:ok,bad:bad};}
+function totals(){var ok=0,bad=0;for(var k in S.p){if(S.p[k]===1)ok++;else if(S.p[k]===2)bad++;}return{ok:ok,bad:bad};}
+function dIndex(id){for(var i=0;i<D.length;i++)if(D[i].id===id)return i;return -1;}
+function rnd(n){return Math.floor(Math.random()*n);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function go(h){location.hash=h;}
+function ansTxt(p){return fm(p.a,3)+" "+p.u;}
+
+/* ---------- Dữ liệu học thuộc ---------- */
+var CONCEPT=[
+ {ch:1,q:"54 km/h bằng bao nhiêu m/s? Quy tắc đổi?",a:"Chia cho 3,6: 54 km/h = 15 m/s. Ngược lại nhân 3,6. Luôn đổi về m/s trước khi thế số."},
+ {ch:1,q:"Nhanh dần đều và chậm dần đều: dấu của a?",a:"Nhanh dần: a cùng chiều v (a·v > 0). Chậm dần: a ngược chiều v (a·v < 0). Chọn chiều dương theo chiều chuyển động thì chậm dần có a < 0."},
+ {ch:1,q:"Cho d = 6t + 2t². Tìm v₀ và a?",a:"So với d = v₀t + ½at²: v₀ = 6 m/s, ½a = 2 nên a = 4 m/s². Gia tốc gấp đôi hệ số của t²."},
+ {ch:1,q:"Đồ thị v–t: độ dốc và diện tích cho biết gì?",a:"Độ dốc = gia tốc a. Diện tích dưới đồ thị = độ dịch chuyển d."},
+ {ch:1,q:"Ném ngang: hai thành phần chuyển động là gì?",a:"Ngang: chuyển động đều (vₓ = v₀). Đứng: rơi tự do (v_y = gt ; y = ½gt²). Thời gian rơi không phụ thuộc v₀."},
+ {ch:2,q:"Hợp lực của hai lực F₁, F₂ nằm trong khoảng nào?",a:"|F₁ − F₂| ≤ F ≤ F₁ + F₂. Lớn nhất khi cùng chiều, nhỏ nhất khi ngược chiều."},
+ {ch:2,q:"Hai lực bằng nhau F₁ hợp nhau góc 120°. Hợp lực?",a:"F = 2F₁·cos60° = F₁. (Dùng F² = 2F₁² + 2F₁²·cos120° = F₁² vì cos120° = −0,5.)"},
+ {ch:2,q:"Điều kiện cân bằng của vật chịu nhiều lực?",a:"Hợp lực bằng 0: ΣF = 0. Chiếu lên Ox và Oy: ΣFₓ = 0 và ΣF_y = 0."},
+ {ch:3,q:"Quán tính là gì? Khối lượng đo đại lượng nào?",a:"Quán tính là xu hướng giữ nguyên vận tốc. Khối lượng là số đo mức quán tính: m càng lớn càng khó đổi vận tốc."},
+ {ch:3,q:"Lực và phản lực có đặc điểm gì?",a:"Cùng độ lớn, cùng phương, ngược chiều, xuất hiện và mất đi cùng lúc, đặt lên hai vật khác nhau nên không triệt tiêu nhau."},
+ {ch:3,q:"Xe phanh gấp thì người chúi về đâu? Xe rẽ phải thì người nghiêng về đâu?",a:"Phanh gấp: chúi về phía trước. Xe rẽ phải: người nghiêng sang trái. Cả hai do quán tính."},
+ {ch:4,q:"Trọng lực: điểm đặt, phương, chiều, công thức?",a:"Đặt ở trọng tâm, phương thẳng đứng, chiều hướng xuống, P = m·g (g ≈ 10 hoặc 9,8 m/s²)."},
+ {ch:4,q:"Ma sát trượt phụ thuộc những gì?",a:"F_ms = μ·N: tỉ lệ với áp lực N và hệ số μ của hai bề mặt. Không phụ thuộc diện tích tiếp xúc."},
+ {ch:4,q:"Lực căng dây có phương, chiều thế nào? Dây nhẹ thì sao?",a:"Phương dọc theo dây, chiều từ vật hướng vào trong dây (kéo vật về phía dây). Dây nhẹ: lực căng hai đầu bằng nhau."},
+ {ch:5,q:"Lực đẩy Archimedes: phương, chiều, độ lớn?",a:"Thẳng đứng, hướng từ dưới lên, F_A = ρ·g·V với V là thể tích phần vật chìm trong chất lỏng."},
+ {ch:5,q:"Đổi: 1 lít, 1 cm³, 1 g/cm³ sang đơn vị SI?",a:"1 lít = 1 dm³ = 10⁻³ m³. 1 cm³ = 10⁻⁶ m³. 1 g/cm³ = 1000 kg/m³."},
+ {ch:5,q:"So sánh ρ vật với ρ chất lỏng để biết chìm, lơ lửng, nổi?",a:"ρ vật > ρ lỏng: chìm. ρ vật = ρ lỏng: lơ lửng. ρ vật < ρ lỏng: nổi (F_A = P)."},
+ {ch:1,q:"Năm bước giải một bài lực – chuyển động?",a:"1) Vẽ và gọi tên lực. 2) Chọn trục, chiếu lực. 3) ΣF = m·a. 4) Dùng công thức động học. 5) Đổi đơn vị, kiểm tra dấu."}
+];
+var CARDS=[];
+D.forEach(function(d,i){
+ CARDS.push({id:"r"+i,ch:d.ch,di:i,q:"Đề nói: “"+d.cue+"” Dùng công thức nào?",a:"<b>"+esc(d.name)+"</b><br><code class='f'>"+esc(d.form)+"</code><br><span class='mn'>"+esc(d.mn)+"</span>"});
+ CARDS.push({id:"w"+i,ch:d.ch,di:i,q:"Viết công thức dạng “"+d.name+"”.",a:"<code class='f'>"+esc(d.form)+"</code><br><span class='mn'>"+esc(d.mn)+"</span>"});
+});
+CONCEPT.forEach(function(c,i){CARDS.push({id:"k"+i,ch:c.ch,di:-1,q:c.q,a:esc(c.a)});});
+
+var NHAN=[
+ ["Cho vận tốc đầu, vận tốc sau, thời gian; hỏi gia tốc",0],["Hỏi vận tốc sau t giây; hoặc bao lâu thì đạt vận tốc v",1],
+ ["Hỏi đi được bao nhiêu mét trong t giây",2],["Không cho thời gian; có quãng đường, hỏi v hoặc a",3],
+ ["Hãm phanh, dừng hẳn, quãng đường hãm",4],["Quãng đường trong giây thứ n, giây cuối",5],
+ ["Ném ngang từ độ cao h; hỏi thời gian rơi, tầm xa",6],["Hai lực hợp góc α; hỏi hợp lực",7],
+ ["Hợp lực lớn nhất, nhỏ nhất, có thể bằng bao nhiêu",8],["Mặt phẳng nghiêng; thành phần song song hoặc vuông góc mặt dốc",9],
+ ["Đèn treo, giá đỡ, vật treo bằng dây, lực căng",10],["Biết hai trong ba đại lượng F, m, a",11],
+ ["Có lực tác dụng; hỏi quãng đường hoặc vận tốc sau t giây",12],["Cùng một lực; khối lượng thay đổi hoặc gắn thêm vật",13],
+ ["Hai vật va chạm, tương tác; so sánh vận tốc hoặc khối lượng",14],["Kéo hoặc đẩy vật trên sàn ngang, có hệ số ma sát",15],
+ ["Tắt máy, vật trượt rồi dừng vì ma sát",16],["Vật trượt xuống dốc, hỏi a hoặc hệ số ma sát",17],
+ ["Lực kéo hợp góc α với phương ngang",18],["Vật nhúng trong nước hoặc dầu; hỏi lực đẩy",19],
+ ["Lực kế chỉ bao nhiêu khi nhúng chìm; tìm thể tích, khối lượng riêng",20],["Khối gỗ nổi; phần chìm, phần nổi",21]
+];
+var PLAN=[
+ {t:"Buổi 1 · Động học (Chương 1)",items:[["Đọc Kiến thức chương 1, xem phần “Cách tính ra công thức”","#kien-thuc"],["Học thẻ nhớ chương 1 đến khi hết thẻ đến hạn","#hoc-thuoc"],["Luyện 7 dạng chương 1: mỗi dạng làm trọn Bài 1–3","#luyen-dang"]]},
+ {t:"Buổi 2 · Lực và Newton (Chương 2–3)",items:[["Đọc Kiến thức chương 2 và 3","#kien-thuc"],["Học thẻ nhớ chương 2 và 3","#hoc-thuoc"],["Luyện 7 dạng chương 2–3: mỗi dạng Bài 1–3","#luyen-dang"]]},
+ {t:"Buổi 3 · Ma sát và Archimedes (Chương 4–5)",items:[["Đọc Kiến thức chương 4 và 5","#kien-thuc"],["Học thẻ nhớ chương 4 và 5","#hoc-thuoc"],["Luyện 8 dạng chương 4–5: mỗi dạng Bài 1–3","#luyen-dang"]]},
+ {t:"Buổi 4 · Đề cương và sổ lỗi sai",items:[["Làm trắc nghiệm đề cương, xem lại câu sai","#trac-nghiem"],["Làm tự luận đề cương, tự giải rồi mới xem lời giải","#tu-luan"],["Mở Luyện dạng, bấm “Sổ lỗi sai” và làm lại đến khi hết lỗi","#luyen-dang"]]},
+ {t:"Buổi 5 · Tổng duyệt",items:[["Thi thử đề 20 câu 30 phút lần 1","#thi-thu"],["Sửa lỗi theo gợi ý dạng yếu, rồi thi thử lần 2","#thi-thu"],["Che công thức trên Tờ 1 trang, tự đọc lại toàn bộ","#hoc-thuoc"]]}
+];
+var CHECK=["Đổi đơn vị chưa: km/h chia 3,6, tấn nhân 1000, cm³ và lít sang m³?","Đã chọn chiều dương chưa? Chậm dần đều thì a mang dấu âm.","g dùng 10 hay 9,8 m/s² theo đề?","Kéo xiên lên: N = mg − F·sinα, không phải mg.","Hợp lực: dấu của cosα khi góc lớn hơn 90°.","Làm tròn đúng số chữ số, ghi đơn vị đáp số."];
+
+/* ---------- HỌC THUỘC ---------- */
+var ht={tab:"the",ch:0,queue:[],flip:false,done:0,hide:false,rev:{}};
+var HT_TABS=[["the","Thẻ nhớ"],["to","Tờ 1 trang"],["nd","Nhận dạng đề"],["qt","Quy trình"],["lich","Lịch 5 buổi"]];
+var INT=[0,1,2,4,7,14];
+function today(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000);}
+function cardState(id){var c=S.c[id];return c||{b:0,due:0};}
+function buildQueue(){
+ var t=today(),q=[];
+ CARDS.forEach(function(c){if(ht.ch&&c.ch!==ht.ch)return;var s=cardState(c.id);if(s.due<=t)q.push(c.id);});
+ ht.queue=shuffle(q);ht.flip=false;ht.done=0;
+}
+function cardById(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
+function boxCounts(){
+ var n=[0,0,0,0,0,0],due=0,t=today();
+ CARDS.forEach(function(c){if(ht.ch&&c.ch!==ht.ch)return;var s=cardState(c.id);n[s.b]++;if(s.due<=t)due++;});
+ return{n:n,due:due};
+}
+function renderHT(){
+ var h='<div class="chips" role="tablist">'+HT_TABS.map(function(t){return '<button class="chip" type="button" role="tab" data-ht="'+t[0]+'" aria-pressed="'+(ht.tab===t[0])+'">'+t[1]+'</button>';}).join("")+'</div>';
+ if(ht.tab==="the")h+=htThe();else if(ht.tab==="to")h+=htTo();else if(ht.tab==="nd")h+=htNd();else if(ht.tab==="qt")h+=htQt();else h+=htLich();
+ $("#htBody").innerHTML=h;
+}
+function chipsCh(cur,attr){
+ var h='<div class="chips"><button class="chip" type="button" data-'+attr+'="0" aria-pressed="'+(cur===0)+'">Tất cả</button>';
+ for(var i=1;i<=5;i++)h+='<button class="chip c'+i+'" type="button" data-'+attr+'="'+i+'" aria-pressed="'+(cur===i)+'">Ch.'+i+' '+CHS[i]+'</button>';
+ return h+'</div>';
+}
+function htThe(){
+ var bc=boxCounts(),h='<p class="lead">Thẻ nhớ chia hộp: nhớ thì thẻ lên hộp cao và đến hạn thưa dần (1, 2, 4, 7, 14 ngày), quên thì quay về hộp 1 và hiện lại ngay. Mỗi ngày chỉ cần ôn thẻ đến hạn.</p>'+chipsCh(ht.ch,"hch");
+ h+='<div class="boxes">';
+ for(var i=0;i<=5;i++)h+='<div class="bx"><b>'+bc.n[i]+'</b><span>'+(i===0?"Mới":"Hộp "+i)+'</span></div>';
+ h+='</div>';
+ if(!ht.queue.length){
+  h+='<div class="result"><b>'+(ht.done?"Xong lượt này: "+ht.done+" thẻ.":"Không có thẻ nào đến hạn.")+'</b><br>'+(bc.due?'Còn '+bc.due+' thẻ đến hạn.':'Quay lại ngày mai để ôn thẻ tiếp theo, hoặc sang Luyện dạng.')+'</div>';
+  h+='<button class="btn" type="button" data-act="hstart">'+(bc.due?"Học "+bc.due+" thẻ":"Làm mới danh sách")+'</button>';
+  return h;
+ }
+ var c=cardById(ht.queue[0]),s=cardState(c.id);
+ h+='<div class="fc ch'+c.ch+'"><div class="fc-top"><span>'+CHN[c.ch]+'</span><span>Còn '+ht.queue.length+' thẻ · hộp '+s.b+'</span></div>';
+ h+='<div class="fc-q">'+esc(c.q)+'</div>';
+ if(ht.flip){
+  h+='<div class="fc-a">'+c.a+'</div><div class="fc-btns"><button class="btn bad" type="button" data-act="hno">Quên</button><button class="btn good" type="button" data-act="hyes">Nhớ</button></div>';
+  if(c.di>=0)h+='<p class="go"><a href="#d-'+D[c.di].id+'">Luyện dạng này</a></p>';
+ }else h+='<p class="go">Nhớ lại trong đầu trước khi lật thẻ.</p><button class="btn" type="button" data-act="hflip">Lật thẻ</button>';
+ return h+'</div>';
+}
+function htTo(){
+ var h='<p class="lead">Toàn bộ công thức trên một trang, tô màu theo chương. Bấm “Che công thức” rồi tự nhớ lại từng dòng, chạm vào dòng để xem đáp án.</p>';
+ h+='<div class="chips"><button class="chip" type="button" data-act="hhide" aria-pressed="'+ht.hide+'">'+(ht.hide?"Đang che công thức":"Che công thức")+'</button></div>';
+ for(var ch=1;ch<=5;ch++){
+  h+='<div class="sheet ch'+ch+'"><div class="sh-t">'+CHN[ch]+'</div>';
+  D.forEach(function(d,i){
+   if(d.ch!==ch)return;
+   var hid=ht.hide&&!ht.rev[i];
+   h+='<button type="button" class="sh-r'+(hid?" hid":"")+'" data-rev="'+i+'"><span class="sh-n">'+esc(d.name)+'</span><code class="f">'+esc(d.form)+'</code><span class="mn">'+esc(d.mn)+'</span></button>';
+  });
+  h+='</div>';
+ }
+ return h;
+}
+function htNd(){
+ var h='<p class="lead">Đọc đề, tìm cụm từ khóa ở cột trái để biết ngay dạng và công thức. Nhận ra dạng đúng là đã xong một nửa bài.</p><div class="nd">';
+ NHAN.forEach(function(r){var d=D[r[1]];h+='<div class="nd-r ch'+d.ch+'"><div class="nd-k">'+esc(r[0])+'</div><div class="nd-d"><b>'+esc(d.name)+'</b><code class="f">'+esc(d.form)+'</code></div><a class="btn ghost" href="#d-'+d.id+'">Luyện</a></div>';});
+ return h+'</div>';
+}
+function htQt(){
+ var h='<p class="lead">Mọi bài tính toán đều viết theo bốn dòng này. Chấm điểm thường cho từng dòng, nên viết đủ cả khi bạn tính nhẩm được.</p><div class="flow">';
+ [["1","Nhận dạng","Đề cho gì, hỏi gì, thuộc dạng nào."],["2","Công thức","Viết công thức gốc trước khi thế số."],["3","Thế số","Đổi đơn vị rồi thay số, giữ nguyên đơn vị."],["4","Đáp số","Ghi kết quả, làm tròn đúng, kèm đơn vị."]].forEach(function(s,i){
+  if(i)h+='<div class="arr" aria-hidden="true">↓</div>';
+  h+='<div class="step"><span class="tg">Bước '+s[0]+'</span><b>'+s[1]+'</b><span class="d">'+s[2]+'</span></div>';
+ });
+ h+='</div><h3>Kiểm tra trước khi nộp</h3><ul class="pts">'+CHECK.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>';
+ return h;
+}
+function htLich(){
+ var h='<p class="lead">Năm buổi, mỗi buổi khoảng 60 – 90 phút. Tích vào việc đã làm, bấm liên kết để nhảy tới phần cần học.</p>',done=0,tot=0;
+ PLAN.forEach(function(s,si){
+  h+='<div class="plan"><h3>'+s.t+'</h3>';
+  s.items.forEach(function(it,ii){var k=si+"-"+ii,c=S.plan[k];tot++;if(c)done++;h+='<label class="pl"><input type="checkbox" data-pl="'+k+'"'+(c?" checked":"")+'><span>'+it[0]+' <a href="'+it[1]+'">Mở</a></span></label>';});
+  h+='</div>';
+ });
+ return '<div class="stats"><div><b>'+done+'/'+tot+'</b><span>việc đã xong</span></div></div>'+h;
+}
+$("#htBody").addEventListener("click",function(e){
+ var b=e.target.closest("[data-ht],[data-hch],[data-act],[data-rev]");if(!b)return;
+ if(b.hasAttribute("data-ht")){ht.tab=b.getAttribute("data-ht");if(ht.tab==="the")buildQueue();renderHT();return;}
+ if(b.hasAttribute("data-hch")){ht.ch=parseInt(b.getAttribute("data-hch"),10);buildQueue();renderHT();return;}
+ if(b.hasAttribute("data-rev")){var i=b.getAttribute("data-rev");ht.rev[i]=!ht.rev[i];renderHT();return;}
+ var a=b.getAttribute("data-act");
+ if(a==="hstart"){buildQueue();renderHT();}
+ else if(a==="hflip"){ht.flip=true;renderHT();}
+ else if(a==="hhide"){ht.hide=!ht.hide;ht.rev={};renderHT();}
+ else if(a==="hyes"||a==="hno"){
+  var id=ht.queue.shift(),s=cardState(id);
+  if(a==="hyes"){var nb=Math.min(5,s.b+1);S.c[id]={b:nb,due:today()+INT[nb]};}
+  else{S.c[id]={b:1,due:today()};ht.queue.push(id);}
+  ht.done++;ht.flip=false;persist2();renderHT();
+ }
+});
+$("#htBody").addEventListener("change",function(e){
+ var c=e.target.closest("[data-pl]");if(!c)return;
+ var k=c.getAttribute("data-pl");if(c.checked)S.plan[k]=1;else delete S.plan[k];
+ persist2();renderHT();
+});
+
+/* ---------- LUYỆN DẠNG ---------- */
+var ld={view:"list",ch:0,filter:"all",di:0,b:0,v:0,val:"",res:null,h:0,sol:false,queue:[],cur:null};
+function startCell(di){
+ for(var b=0;b<10;b++)for(var v=0;v<10;v++){if(S.p[K(di,b,v)]!==1)return[b,v];}
+ return[0,0];
+}
+function openDang(di){var s=startCell(di);ld.view="dang";ld.di=di;ld.b=s[0];ld.v=s[1];resetP();}
+function resetP(){ld.val="";ld.res=null;ld.h=0;ld.sol=false;}
+function errKeys(di){
+ var out=[];
+ for(var k in S.p){if(S.p[k]!==2)continue;var a=k.split("-").map(Number);if(di===undefined||a[0]===di)out.push(a);}
+ return out;
+}
+function pickMix(){
+ for(var t=0;t<40;t++){var di=rnd(D.length),b=rnd(10),v=rnd(10);if(ld.ch&&D[di].ch!==ld.ch)continue;if(S.p[K(di,b,v)]!==1)return[di,b,v];}
+ var di2=rnd(D.length);return[di2,rnd(10),rnd(10)];
+}
+function nextMix(){var c=pickMix();ld.cur=c;resetP();}
+function startErr(di){
+ var ks=shuffle(errKeys(di));if(!ks.length)return;
+ ld.view="err";ld.queue=ks;ld.cur=ld.queue.shift();resetP();
+}
+function curCell(){
+ if(ld.view==="dang")return[ld.di,ld.b,ld.v];
+ return ld.cur;
+}
+function renderLD(){
+ var el=$("#ldBody");
+ if(ld.view==="list")el.innerHTML=ldList();
+ else el.innerHTML=ldPractice();
+ if(ld.view!=="list"){var inp=$("#ldIn");if(inp&&!ld.res&&!ld.sol)inp.focus({preventScroll:true});}
+}
+function ldList(){
+ var t=totals(),pct=Math.round(t.ok/22);
+ var h='<div class="stats"><div><b>'+t.ok+'/2200</b><span>biến thể đúng</span></div><div><b>'+t.bad+'</b><span>đang sai</span></div><div><b>'+Math.round(t.ok/22*10)/10+'%</b><span>hoàn thành</span></div></div>';
+ h+='<div class="bar" aria-hidden="true"><i style="width:'+(t.ok/22)+'%"></i></div>';
+ h+='<div class="chips" style="margin-top:16px"><button class="btn" type="button" data-ld="mix">Trộn ngẫu nhiên</button><button class="btn ghost" type="button" data-ld="errall"'+(t.bad?"":" disabled")+'>Làm lại lỗi sai ('+t.bad+')</button></div>';
+ h+='<div class="chips"><button class="chip" type="button" data-lch="0" aria-pressed="'+(ld.ch===0)+'">Tất cả</button>';
+ for(var i=1;i<=5;i++)h+='<button class="chip c'+i+'" type="button" data-lch="'+i+'" aria-pressed="'+(ld.ch===i)+'">Ch.'+i+' '+CHS[i]+'</button>';
+ h+='<button class="chip" type="button" data-lch="e" aria-pressed="'+(ld.ch==="e")+'">Có lỗi sai</button></div>';
+ h+='<div class="dl">';
+ D.forEach(function(d,i){
+  if(ld.ch==="e"){if(!dStat(i).bad)return;}else if(ld.ch&&d.ch!==ld.ch)return;
+  var s=dStat(i);
+  h+='<div class="dc ch'+d.ch+'"><div class="dc-h"><span class="tag">'+CHN[d.ch]+'</span><span class="dc-p">'+s.ok+'/100'+(s.bad?' · '+s.bad+' sai':'')+'</span></div><b class="dc-n">'+esc(d.name)+'</b><code class="f">'+esc(d.form)+'</code><div class="bar"><i style="width:'+s.ok+'%"></i></div><div class="dc-b"><a class="btn" href="#d-'+d.id+'">Luyện</a>'+(s.bad?'<button class="btn ghost" type="button" data-ld="err" data-di="'+i+'">Lỗi sai</button>':'')+'</div></div>';
+ });
+ return h+'</div>';
+}
+function ldPractice(){
+ var c=curCell(),di=c[0],b=c[1],v=c[2],p=make(di,b,v),d=D[di],h="";
+ var back=ld.view==="dang"?'<a class="back-l" href="#luyen-dang">← Tất cả dạng</a>':'<button class="back-l" type="button" data-ld="list">← Tất cả dạng</button>';
+ h+=back;
+ var label=ld.view==="mix"?"Trộn ngẫu nhiên":ld.view==="err"?"Làm lại lỗi sai · còn "+(ld.queue.length+1):"";
+ h+='<div class="pr ch'+d.ch+'"><div class="pr-top"><span class="tag">'+CHN[d.ch]+'</span>'+(label?'<span class="pr-m">'+label+'</span>':'')+'</div><h2>'+esc(d.name)+'</h2>';
+ h+='<div class="mnb"><span>Thần chú</span>'+esc(d.mn)+'</div>';
+ h+='<div class="pq"><div class="pq-t">Bài '+(b+1)+' · Biến thể '+(v+1)+(ld.view!=="dang"?' · '+esc(d.name):'')+'</div><p class="pq-q">'+esc(p.q)+'</p>';
+ var locked=ld.res==="ok";
+ h+='<form class="ans" data-form="1"><input id="ldIn" type="text" inputmode="decimal" autocomplete="off" placeholder="Đáp số" value="'+esc(ld.val)+'"'+(locked?" readonly":"")+' aria-label="Đáp số"><span class="un">'+esc(p.u)+'</span>'+(locked?'':'<button class="btn" type="submit">Kiểm tra</button>')+'</form>';
+ if(ld.res==="ok")h+='<div class="fb ok"><b>Đúng.</b> Đáp số '+esc(ansTxt(p))+'.</div>';
+ else if(ld.res==="bad")h+='<div class="fb no"><b>Chưa đúng.</b> Thử lại, hoặc mở gợi ý bên dưới.</div>';
+ else if(ld.res==="nan")h+='<div class="fb no">Nhập một số, ví dụ 12,5.</div>';
+ if(ld.h>=1)h+='<div class="hint"><span>Gợi ý 1 · Nhận dạng</span>'+esc(p.cue)+'</div>';
+ if(ld.h>=2)h+='<div class="hint"><span>Gợi ý 2 · Công thức</span><code class="f">'+esc(p.form)+'</code></div>';
+ if(ld.sol||ld.res==="ok"){
+  h+='<div class="sol"><div class="s"><span>1 · Nhận dạng</span>'+esc(p.cue)+'</div><div class="s"><span>2 · Công thức</span><code class="f">'+esc(p.form)+'</code></div><div class="s"><span>3 · Thế số</span>'+p.work.map(function(w){return '<div>'+esc(w)+'</div>';}).join("")+'</div><div class="s fin"><span>4 · Đáp số</span><b>'+esc(ansTxt(p))+'</b></div></div>';
+ }
+ h+='<div class="pq-b">';
+ if(!locked){
+  if(ld.h<2)h+='<button class="btn ghost" type="button" data-ld="hint">Gợi ý '+(ld.h+1)+'</button>';
+  if(!ld.sol)h+='<button class="btn ghost" type="button" data-ld="sol">Xem lời giải</button>';
+ }
+ h+='<button class="btn" type="button" data-ld="next">'+(ld.view==="err"&&!ld.queue.length?"Xong lượt":"Biến thể tiếp theo")+'</button></div></div>';
+ if(ld.view==="dang"){
+  h+='<h3>Bảng tiến độ 10 bài × 10 biến thể</h3><div class="mg" role="grid">';
+  for(var bb=0;bb<10;bb++){
+   h+='<div class="mg-l">Bài '+(bb+1)+'</div>';
+   for(var vv=0;vv<10;vv++){var st=S.p[K(di,bb,vv)];h+='<button type="button" class="mc'+(st===1?" ok":st===2?" no":"")+((bb===b&&vv===v)?" cur":"")+'" data-cell="'+bb+'-'+vv+'" aria-label="Bài '+(bb+1)+' biến thể '+(vv+1)+'">'+(vv+1)+'</button>';}
+  }
+  h+='</div><p class="go">Xanh: đã đúng. Đỏ: đã sai hoặc xem lời giải. Trống: chưa làm. Mỗi hàng là một kiểu bài, mỗi cột là một bộ số khác.</p>';
+ }
+ return h+'</div>';
+}
+function mark(c,val){var k=K(c[0],c[1],c[2]);if(val===1)S.p[k]=1;else if(S.p[k]!==1)S.p[k]=2;persist2();}
+function ldCheck(){
+ var c=curCell(),p=make(c[0],c[1],c[2]),inp=$("#ldIn");ld.val=inp?inp.value:ld.val;
+ var r=checkAns(p,ld.val);
+ if(r===null){ld.res="nan";renderLD();return;}
+ if(r){ld.res="ok";mark(c,1);}else{ld.res="bad";mark(c,2);}
+ renderLD();
+ var nx=$("[data-ld='next']");if(nx&&ld.res==="ok")nx.focus({preventScroll:true});
+}
+function ldNext(){
+ if(ld.view==="dang"){ld.v++;if(ld.v>9){ld.v=0;ld.b=(ld.b+1)%10;}resetP();}
+ else if(ld.view==="mix"){nextMix();}
+ else if(ld.view==="err"){if(!ld.queue.length){ld.view="list";}else{ld.cur=ld.queue.shift();resetP();}}
+ renderLD();
+ if(ld.view!=="list")window.scrollTo({top:$("#ldBody").getBoundingClientRect().top+window.scrollY-60,behavior:"smooth"});
+}
+$("#ldBody").addEventListener("click",function(e){
+ var b=e.target.closest("[data-ld],[data-lch],[data-cell]");if(!b)return;
+ if(b.hasAttribute("data-lch")){var x=b.getAttribute("data-lch");ld.ch=x==="e"?"e":parseInt(x,10);renderLD();return;}
+ if(b.hasAttribute("data-cell")){var a=b.getAttribute("data-cell").split("-");ld.b=+a[0];ld.v=+a[1];resetP();renderLD();window.scrollTo({top:$("#ldBody").getBoundingClientRect().top+window.scrollY-60,behavior:"smooth"});return;}
+ var act=b.getAttribute("data-ld");
+ if(act==="mix"){ld.view="mix";nextMix();renderLD();}
+ else if(act==="errall"){startErr();renderLD();}
+ else if(act==="err"){startErr(parseInt(b.getAttribute("data-di"),10));renderLD();}
+ else if(act==="list"){ld.view="list";renderLD();}
+ else if(act==="hint"){ld.h=Math.min(2,ld.h+1);var iv=$("#ldIn");if(iv)ld.val=iv.value;renderLD();}
+ else if(act==="sol"){var iv2=$("#ldIn");if(iv2)ld.val=iv2.value;ld.sol=true;mark(curCell(),2);renderLD();}
+ else if(act==="next")ldNext();
+});
+$("#ldBody").addEventListener("submit",function(e){e.preventDefault();ldCheck();});
+
+/* ---------- THI THỬ ---------- */
+var ex={phase:"menu",qs:[],end:0,n:20,min:30,timer:null};
+function buildExam(n){
+ var dist=n===20?[5,4,4,4,3]:[2,2,2,2,2],qs=[];
+ for(var ch=1;ch<=5;ch++){
+  var pool=shuffle(D.map(function(d,i){return d.ch===ch?i:-1;}).filter(function(i){return i>=0;}));
+  for(var k=0;k<dist[ch-1];k++){
+   var di=pool[k%pool.length],b=rnd(10),v=rnd(10);
+   for(var t=0;t<12&&S.p[K(di,b,v)]===1;t++){b=rnd(10);v=rnd(10);}
+   qs.push({c:[di,b,v],val:"",ok:null});
+  }
+ }
+ return qs;
+}
+function startExam(n){
+ ex.n=n;ex.min=n===20?30:15;ex.qs=buildExam(n);ex.end=Date.now()+ex.min*60000;ex.phase="run";
+ clearInterval(ex.timer);ex.timer=setInterval(tick,1000);renderTT();window.scrollTo(0,0);
+}
+function tick(){
+ var left=Math.max(0,Math.round((ex.end-Date.now())/1000)),el=$("#exT");
+ if(el){el.textContent=Math.floor(left/60)+":"+("0"+(left%60)).slice(-2);el.classList.toggle("low",left<=300);}
+ if(left<=0&&ex.phase==="run")submitExam();
+}
+function submitExam(){
+ clearInterval(ex.timer);var ok=0;
+ ex.qs.forEach(function(q){var p=make(q.c[0],q.c[1],q.c[2]),r=checkAns(p,q.val);q.ok=r===true;if(q.ok){ok++;mark(q.c,1);}else mark(q.c,2);});
+ ex.score=ok;ex.phase="done";
+ var sc=Math.round(ok/ex.qs.length*100)/10;
+ S.x.hist.push({n:ex.qs.length,ok:ok,t:Date.now()});S.x.hist=S.x.hist.slice(-8);
+ if(ex.qs.length===20&&sc>S.x.best)S.x.best=sc;
+ persist2();renderTT();window.scrollTo(0,0);
+}
+function renderTT(){
+ var h="";
+ if(ex.phase==="menu"){
+  h+='<p class="lead">Làm như thi thật: không gợi ý, không xem lời giải, bấm nộp hoặc hết giờ mới chấm. Mỗi đề lấy ngẫu nhiên các dạng theo tỉ lệ 5 – 4 – 4 – 4 – 3 câu cho từng chương.</p>';
+  h+='<div class="stats"><div><b>'+(S.x.best||"–")+'</b><span>điểm cao nhất đề 20 câu</span></div><div><b>'+S.x.hist.length+'</b><span>lượt đã thi</span></div></div>';
+  h+='<div class="chips" style="margin-top:16px"><button class="btn" type="button" data-ex="s20">Đề 20 câu · 30 phút</button><button class="btn ghost" type="button" data-ex="s10">Đề nhanh 10 câu · 15 phút</button></div>';
+  if(S.x.hist.length){h+='<h3>Các lượt gần đây</h3><ul class="pts">'+S.x.hist.slice().reverse().map(function(r){return '<li>'+r.ok+'/'+r.n+' câu · '+(Math.round(r.ok/r.n*100)/10)+' điểm</li>';}).join("")+'</ul>';}
+  h+='<p class="go">Muốn thi trắc nghiệm theo đề cương: mở tab Đề cương TN rồi chọn “Đề thử”.</p>';
+ }else if(ex.phase==="run"){
+  h+='<div class="exbar"><span>Còn lại <b id="exT">--:--</b></span><button class="btn" type="button" data-ex="submit">Nộp bài</button></div><div class="exl">';
+  ex.qs.forEach(function(q,i){var p=make(q.c[0],q.c[1],q.c[2]);h+='<div class="exq ch'+D[q.c[0]].ch+'"><div class="pq-t">Câu '+(i+1)+' · '+CHS[D[q.c[0]].ch]+'</div><p class="pq-q">'+esc(p.q)+'</p><div class="ans"><input type="text" inputmode="decimal" autocomplete="off" data-q="'+i+'" value="'+esc(q.val)+'" placeholder="Đáp số" aria-label="Đáp số câu '+(i+1)+'"><span class="un">'+esc(p.u)+'</span></div></div>';});
+  h+='</div><button class="btn" type="button" data-ex="submit">Nộp bài</button>';
+ }else{
+  var n=ex.qs.length,sc=Math.round(ex.score/n*100)/10,per=[0,0,0,0,0,0],tot=[0,0,0,0,0,0],weak={};
+  ex.qs.forEach(function(q){var ch=D[q.c[0]].ch;tot[ch]++;if(q.ok)per[ch]++;else weak[q.c[0]]=1;});
+  h+='<div class="result"><b>'+ex.score+'/'+n+' câu đúng · '+sc+' điểm</b></div><h3>Theo chương</h3>';
+  for(var ch=1;ch<=5;ch++)if(tot[ch])h+='<div class="pc ch'+ch+'"><span>'+CHN[ch]+'</span><div class="bar"><i style="width:'+(per[ch]/tot[ch]*100)+'%"></i></div><b>'+per[ch]+'/'+tot[ch]+'</b></div>';
+  var wk=Object.keys(weak);
+  if(wk.length){h+='<h3>Dạng cần luyện lại</h3><div class="chips">'+wk.map(function(i){return '<a class="chip" href="#d-'+D[i].id+'">'+esc(D[i].name)+'</a>';}).join("")+'</div>';}
+  h+='<h3>Chi tiết từng câu</h3>';
+  ex.qs.forEach(function(q,i){var p=make(q.c[0],q.c[1],q.c[2]);h+='<details class="exr '+(q.ok?"ok":"no")+'"><summary>Câu '+(i+1)+' · '+(q.ok?"đúng":"sai")+' · '+esc(D[q.c[0]].name)+'</summary><p class="pq-q">'+esc(p.q)+'</p><p>Bạn trả lời: '+(q.val?esc(q.val):"bỏ trống")+' · Đáp số: <b>'+esc(ansTxt(p))+'</b></p><div class="sol"><div class="s"><span>Công thức</span><code class="f">'+esc(p.form)+'</code></div><div class="s"><span>Thế số</span>'+p.work.map(function(w){return '<div>'+esc(w)+'</div>';}).join("")+'</div></div></details>';});
+  h+='<div class="chips" style="margin-top:16px"><button class="btn" type="button" data-ex="menu">Thi lại</button><a class="btn ghost" href="#luyen-dang">Sổ lỗi sai</a></div>';
+ }
+ $("#ttBody").innerHTML=h;
+ if(ex.phase==="run")tick();
+}
+$("#ttBody").addEventListener("click",function(e){
+ var b=e.target.closest("[data-ex]");if(!b)return;var a=b.getAttribute("data-ex");
+ if(a==="s20")startExam(20);else if(a==="s10")startExam(10);else if(a==="submit")submitExam();else if(a==="menu"){ex.phase="menu";renderTT();}
+});
+$("#ttBody").addEventListener("input",function(e){var i=e.target.getAttribute("data-q");if(i!==null)ex.qs[+i].val=e.target.value;});
+
+/* ---------- ĐIỀU HƯỚNG ---------- */
+function onRoute(){
+ var h=(location.hash||"").replace("#","");
+ if(h.indexOf("d-")===0){var di=dIndex(h.slice(2));if(di>=0){openDang(di);renderLD();}}
+ else if(h==="luyen-dang"){ld.view="list";renderLD();}
+ else if(h==="hoc-thuoc"){if(ht.tab==="the"&&!ht.queue.length&&!ht.done)buildQueue();renderHT();}
+ else if(h==="thi-thu"){if(ex.phase==="done")ex.phase="menu";renderTT();}
+ var a=document.querySelector("nav.tabs a[aria-current='page']");
+ if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest",inline:"center"});
+}
+window.addEventListener("hashchange",onRoute);
+document.addEventListener("click",function(e){
+ var nv=e.target.closest("nav.tabs a[data-view='luyen-dang']");if(nv&&ld.view!=="list"){ld.view="list";renderLD();}
+ var a=e.target.closest("a[data-ch]");if(!a)return;
+ ld.ch=parseInt(a.getAttribute("data-ch"),10);ld.view="list";
+});
+buildQueue();renderHT();renderLD();renderTT();onRoute();
+
 })();
 </script>
 
